@@ -1,5 +1,20 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    // PATH ALIASES: 
+    // Por qué: Aísla la estructura de carpetas. Si el día de mañana movemos un componente, 
+    // no tenemos que actualizar cientos de rutas relativas.
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@components/*": ["src/components/*"],
+      "@ui/*": ["src/components/ui/*"],
+      "@canvas/*": ["src/components/canvas/*"],
+      "@hooks/*": ["src/hooks/*"],
+      "@store/*": ["src/store/*"],
+      "@data/*": ["src/data/*"]
+    }
+  }
 }

@@ -2,19 +2,18 @@ import { useMemo, useCallback, useEffect } from 'react';
 import ReactFlow, { 
   Background,
   BackgroundVariant,
-  Controls, 
   useNodesState, 
   useEdgesState,
-  ConnectionMode,
-  PanOnScrollMode,
   type Node
 } from 'reactflow';
-import { motion } from 'framer-motion'; // <-- IMPORTANTE: Importamos framer-motion para la flecha
+import { motion } from 'framer-motion';
 import 'reactflow/dist/style.css';
+
 import SliderEdge from './edges/SliderEdge';
-import HoldNode from './nodes/HoldNode'; // <-- Agrega esta importación
+import HoldNode from './nodes/HoldNode';
 import HitCircle from './nodes/HitCircle';
 import SliderNode from './nodes/SliderNode';
+import CameraController from './CameraController'; // <-- Importamos el controlador
 
 import { initialNodes, initialEdges, projectNodes, projectEdges } from '@/data/portfolioData';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
@@ -24,7 +23,6 @@ export default function CanvasBoard() {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
-  const resetCombo = usePortfolioStore((state) => state.resetCombo);
   const incrementCombo = usePortfolioStore((state) => state.incrementCombo);
   const setActiveProject = usePortfolioStore((state) => state.setActiveProject);
   const triggerParticleBurst = usePortfolioStore((state) => state.triggerParticleBurst);
@@ -35,7 +33,7 @@ export default function CanvasBoard() {
   const nodeTypes = useMemo(() => ({ 
     hitCircle: HitCircle, 
     sliderNode: SliderNode,
-    holdNode: HoldNode // <-- Lo registramos aquí
+    holdNode: HoldNode
   }), []);
   const edgeTypes = useMemo(() => ({ default: SliderEdge }), []);
 
@@ -51,11 +49,6 @@ export default function CanvasBoard() {
       });
     }
   }, [isProjectsUnlocked, setNodes, setEdges]);
-
-  const handlePaneClick = useCallback(() => {
-    resetCombo();
-    setActiveProject(null);
-  }, [resetCombo, setActiveProject]);
 
   const handleNodeClick = useCallback((event: React.MouseEvent, node: Node) => {
     const projectId = node.data.projectId;
@@ -74,10 +67,11 @@ export default function CanvasBoard() {
         edges={edges}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
+        onNodeClick={handleNodeClick}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         
-        // BLOQUEAMOS LA CÁMARA
+        // RESTRICCIÓN TOTAL: El usuario no puede mover el mapa
         panOnDrag={false}          
         panOnScroll={false}         
         zoomOnScroll={false}       
@@ -86,14 +80,10 @@ export default function CanvasBoard() {
         nodesDraggable={false}     
         nodesConnectable={false}   
         
-        // TRUCO CINEMÁTICO: Solo enfoca los 3 nodos iniciales al cargar
-        fitView                    
-        fitViewOptions={{ 
-          padding: 0.5, 
-          nodes: [{ id: 'sobre-mi' }, { id: 'proyectos-slider' }, { id: 'contacto' }] 
-        }} 
         proOptions={{ hideAttribution: true }} 
       >
+        <CameraController /> {/* <-- Inyectamos la lógica de cámara aquí */}
+        
         <Background 
           variant={BackgroundVariant.Dots} 
           gap={24} 
@@ -103,24 +93,16 @@ export default function CanvasBoard() {
         />
       </ReactFlow>
 
-      {/* --- EL INDICADOR VISUAL PARA IR A LA DERECHA --- */}
       {isProjectsUnlocked && (
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
+          transition={{ duration: 0.5, delay: 1.5 }} // Aparece después de que termina el zoom out
           className="absolute bottom-12 right-12 flex items-center gap-3 text-pink-400 font-bold z-40 pointer-events-none drop-shadow-[0_0_10px_rgba(244,143,177,0.8)]"
         >
           <span className="uppercase tracking-widest text-sm bg-slate-900/80 px-4 py-2 rounded-full border border-pink-400/30 backdrop-blur-sm">
-            Desliza para explorar
+            Selecciona un proyecto
           </span>
-          <motion.div
-            animate={{ x: [0, 15, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-            className="text-4xl"
-          >
-            »
-          </motion.div>
         </motion.div>
       )}
     </div>

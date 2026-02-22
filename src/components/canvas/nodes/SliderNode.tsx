@@ -1,83 +1,78 @@
-import { memo, useState } from 'react';
-// IMPORTAMOS useReactFlow para controlar la cámara
-import { Handle, Position, type NodeProps, useReactFlow } from 'reactflow';
-import { motion, useAnimation } from 'framer-motion';
+import { Handle, Position } from 'reactflow';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 
-const SliderNode = ({ data, isConnectable }: NodeProps) => {
+export default function SliderNode({ data }: { data: any }) {
   const unlockProjects = usePortfolioStore((state) => state.unlockProjects);
+  const lockProjects = usePortfolioStore((state) => state.lockProjects); // <-- Nueva función
   const isUnlocked = usePortfolioStore((state) => state.unlockedSections.projects);
-  const isBgPlaying = usePortfolioStore((state) => state.isBgPlaying);
+  const [isDragging, setIsDragging] = useState(false);
 
-  const controls = useAnimation();
-  const [completed, setCompleted] = useState(isUnlocked);
-  const beatDuration = 1.33; 
-
-  // HOOK DE LA CÁMARA CINEMÁTICA
-  const { fitView } = useReactFlow();
+  const color = data.color || '#E1BEE7'; 
 
   const handleDragEnd = (event: any, info: any) => {
-    if (info.offset.x > 140 && !completed) {
-      setCompleted(true);
+    setIsDragging(false);
+    
+    // Si estaba bloqueado y se deslizó fuerte hacia la DERECHA
+    if (!isUnlocked && info.offset.x > 80) {
       unlockProjects();
-      controls.start({ x: 176 });
-
-      // EFECTO REVELACIÓN: Se va la cámara para atrás para mostrar todo
-      setTimeout(() => {
-        fitView({ duration: 2500, padding: 0.2 }); 
-      }, 500);
-
-    } else if (!completed) {
-      controls.start({ x: 0 });
+    } 
+    // Si estaba desbloqueado y se deslizó fuerte hacia la IZQUIERDA
+    else if (isUnlocked && info.offset.x < -80) {
+      lockProjects();
     }
   };
 
   return (
-    // LA CLASE 'nodrag' ES VITAL: Evita que al arrastrar el slider, se arrastre el canvas
-    <div className="nodrag relative flex items-center w-64 h-24 bg-slate-900/90 rounded-full border-[4px] border-slate-700 p-2 shadow-[0_0_20px_rgba(0,0,0,0.6)] backdrop-blur-md overflow-hidden">
-      
-      {/* Texto centrado con colores Neón */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-        <span className={`font-black tracking-widest text-sm uppercase transition-colors duration-500 drop-shadow-[0_2px_4px_rgba(0,0,0,1)] ${completed ? 'text-cyan-400' : 'text-slate-400'}`}>
-          {completed ? 'Desbloqueado' : 'Desliza »'}
-        </span>
+    <div 
+      className="relative flex items-center p-2 rounded-full shadow-[0_0_25px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors"
+      style={{ 
+        width: 250, 
+        height: 80,
+        backgroundColor: `${color}15`,
+        border: `2px solid ${color}40`
+      }}
+    >
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <motion.span 
+          animate={{ opacity: isDragging ? 0.3 : 0.8 }}
+          className="font-bold uppercase tracking-widest text-sm"
+          style={{ color: color }}
+        >
+          {/* Cambia el texto dependiendo del estado */}
+          {isUnlocked ? '<- Volver' : 'Explorar ->'}
+        </motion.span>
       </div>
 
-      {/* Contenedor Draggable */}
       <motion.div
-        drag={completed ? false : "x"}
-        dragConstraints={{ left: 0, right: 176 }}
+        drag="x"
+        // Los límites de arrastre se mantienen iguales, pero ahora el drag siempre está activo
+        dragConstraints={{ left: 0, right: 170 }}
         dragElastic={0.1}
+        onDragStart={() => setIsDragging(true)}
         onDragEnd={handleDragEnd}
-        // ESTO TAMBIÉN AYUDA: Evita que el clic se filtre al canvas de atrás
-        onPointerDown={(e) => e.stopPropagation()} 
-        animate={controls}
-        initial={{ x: completed ? 176 : 0 }}
-        className="z-10 relative flex items-center justify-center w-16 h-16"
+        // Fuerza a la burbuja a estar en la derecha o izquierda según el estado
+        animate={{ x: isUnlocked ? 170 : 0 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        className="w-16 h-16 rounded-full flex items-center justify-center z-10 shadow-lg cursor-grab active:cursor-grabbing"
+        style={{ 
+          backgroundColor: color,
+          boxShadow: `0 0 20px ${color}80`
+        }}
       >
-        <motion.div
-          animate={{ scale: isBgPlaying && !completed ? [1, 1.05, 1] : 1 }}
-          transition={{ repeat: isBgPlaying && !completed ? Infinity : 0, duration: beatDuration, ease: "easeInOut" }}
-          whileHover={!completed ? { scale: 1.1 } : {}}
-          whileTap={!completed ? { scale: 0.9, cursor: "grabbing" } : {}}
-          className={`w-16 h-16 rounded-full border-[4px] flex flex-col items-center justify-center transition-all duration-300
-            ${completed 
-              ? 'bg-cyan-500 border-cyan-300 shadow-[0_0_25px_rgba(34,211,238,0.6)] cursor-default' 
-              : 'bg-slate-900 border-pink-400 shadow-[0_0_15px_rgba(244,143,177,0.4)] cursor-grab'
-            }
-          `}
+        <motion.span 
+          // Rota la flecha 180 grados de forma fluida cuando se desbloquea
+          animate={{ rotate: isUnlocked ? 180 : 0 }}
+          className="text-slate-900 font-black text-xl select-none"
         >
-          <div className="absolute top-0 left-0 w-full h-1/2 bg-white/10 rounded-t-full pointer-events-none"></div>
-          <span className="text-white font-black text-2xl drop-shadow-md pointer-events-none">
-            {completed ? '✦' : '»'}
-          </span>
-        </motion.div>
+          »
+        </motion.span>
       </motion.div>
 
-      <Handle type="target" position={Position.Left} isConnectable={isConnectable} className="opacity-0" />
-      <Handle type="source" position={Position.Right} isConnectable={isConnectable} className="opacity-0" />
+      <Handle type="target" position={Position.Left} className="opacity-0" />
+      <Handle type="source" position={Position.Right} className="opacity-0" />
     </div>
   );
-};
-
-export default memo(SliderNode);
+}

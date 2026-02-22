@@ -31,7 +31,17 @@ const HitCircle = ({ data, isConnectable }: NodeProps) => {
           }}
         />
       )}
-
+{/* Flecha Tutorial Solo para el primer nodo si no hay combo */}
+      {data.id === 'sobre-mi' && usePortfolioStore(s => s.combo) === 0 && (
+        <motion.div 
+          initial={{ y: -10, opacity: 0 }}
+          animate={{ y: [0, 10, 0], opacity: 1 }}
+          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+          className="absolute -top-12 text-pink-400 text-2xl font-black z-40 drop-shadow-[0_0_10px_rgba(244,143,177,0.8)] pointer-events-none"
+        >
+          ↓
+        </motion.div>
+      )}
       {/* EL NODO PRINCIPAL SÓLIDO (Jamás se vuelve invisible) */}
       <motion.div
         initial={{ scale: 0 }}
@@ -56,9 +66,20 @@ const HitCircle = ({ data, isConnectable }: NodeProps) => {
         </span>
       </motion.div>
 
-      {/* Título flotante */}
-      <div className="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-pink-200 font-bold tracking-wider text-sm whitespace-nowrap drop-shadow-md pointer-events-none z-30">
-        {data.title || 'PROYECTO'}
+      {/* Título y Helper de Acción Persistente */}
+      {/* Le quitamos el opacity-0 y el group-hover para que siempre se vea */}
+      <div className="absolute -bottom-14 flex flex-col items-center pointer-events-none z-30">
+        
+        {/* Nombre del Proyecto */}
+        <span className="text-pink-200 font-bold tracking-wider text-sm whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+          {data.title || 'PROYECTO'}
+        </span>
+        
+        {/* Indicador visual de acción */}
+        <span className="text-slate-400 text-[10px] uppercase tracking-widest mt-1 animate-pulse bg-slate-900/50 px-2 py-0.5 rounded-full border border-slate-700/50 backdrop-blur-sm">
+          [ Haz Clic ]
+        </span>
+
       </div>
 
       <Handle type="target" position={Position.Left} isConnectable={isConnectable} className="opacity-0 w-10 h-10" />

@@ -4,19 +4,14 @@ interface PortfolioState {
   combo: number;
   activeProject: string | null;
   
-  // Audio & Game State
   hasStarted: boolean;
   isMuted: boolean;
   isBgPlaying: boolean;
   bgVolume: number;
   
   particleBurst: { x: number; y: number; timestamp: number } | null;
-  unlockedSections: {
-    projects: boolean;
-    contact: boolean;
-  };
+  unlockedSections: { projects: boolean; contact: boolean };
 
-  // Actions
   startGame: () => void;
   incrementCombo: () => void;
   resetCombo: () => void;
@@ -37,13 +32,10 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   hasStarted: false,
   isMuted: false,
   isBgPlaying: false,
-  bgVolume: 0.15, // Empieza en 15% para que sea música ambiental
+  bgVolume: 0.15,
   
   particleBurst: null,
-  unlockedSections: {
-    projects: false,
-    contact: false,
-  },
+  unlockedSections: { projects: false, contact: false },
 
   startGame: () => set({ hasStarted: true, isBgPlaying: true }),
   incrementCombo: () => set((state) => ({ combo: state.combo + 1 })),

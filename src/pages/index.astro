@@ -15,11 +15,8 @@ import StartScreen from '../components/ui/StartScreen.tsx';
   <div class="w-full h-screen overflow-hidden bg-slate-950 flex flex-col font-sans text-slate-200 cursor-none md:cursor-none selection:bg-pink-500/30 relative">
     
     <StartScreen client:only="react" />
-
     <BGMPlayer client:only="react" />
-
     <ParticlesEffect client:only="react" />
-
     <TopBar client:only="react" />
 
     <main class="flex-1 flex overflow-hidden relative z-10 p-4 gap-4">
@@ -32,14 +29,15 @@ import StartScreen from '../components/ui/StartScreen.tsx';
         
         <CanvasBoard client:only="react" />
         
-        <div class="absolute inset-0 pointer-events-none shadow-[inset_0_0_100px_rgba(244,143,177,0.03)] z-10"></div>
+        <ProjectModal client:only="react" />
+        
+        <div class="absolute inset-0 pointer-events-none shadow-[inset_0_0_100px_rgba(244,143,177,0.03)] z-[60]"></div>
       </section>
 
     </main>
 
     <BottomLog client:only="react" />
 
-    <ProjectModal client:only="react" />
     <CustomCursor client:only="react" />
     
   </div>

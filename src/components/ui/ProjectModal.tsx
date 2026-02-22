@@ -15,7 +15,7 @@ const projectsData: Record<string, any> = {
     subtitle: "E-Commerce & Gestión Técnica",
     description: "Plataforma integral para mi marca de servicio técnico de PC. Incluye un sistema de gestión de clientes, seguimiento de reparaciones y una interfaz de usuario fluida inspirada en el ritmo y la velocidad.",
     tags: ["React", "Tailwind", "Node.js", "PostgreSQL"],
-    link: "https://tubit.pc" // Reemplazar con el real luego
+    link: "https://tubit.pc"
   },
   electroviale: {
     title: "electroviale",
@@ -44,13 +44,13 @@ export default function ProjectModal() {
   const activeProject = usePortfolioStore((state) => state.activeProject);
   const setActiveProject = usePortfolioStore((state) => state.setActiveProject);
 
-  // Obtenemos la data del proyecto activo
   const data = activeProject ? projectsData[activeProject] : null;
 
   return (
     <AnimatePresence>
       {activeProject && data && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8">
+        // EL SECRETO ESTÁ ACÁ: 'absolute' en lugar de 'fixed'
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 md:p-8">
           
           {/* Fondo oscuro desenfocado que cierra el modal al hacer clic */}
           <motion.div
@@ -72,7 +72,6 @@ export default function ProjectModal() {
             {/* Encabezado decorativo */}
             <div className="h-32 bg-gradient-to-br from-pink-500/20 to-purple-600/20 relative overflow-hidden">
               <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
-              {/* Botón de Cerrar (X) */}
               <button 
                 onClick={() => setActiveProject(null)}
                 className="absolute top-4 right-4 w-10 h-10 bg-black/40 hover:bg-pink-500/80 text-white rounded-full flex items-center justify-center transition-colors border border-white/10"
@@ -84,7 +83,6 @@ export default function ProjectModal() {
             {/* Contenido del Modal */}
             <div className="p-8 -mt-12 relative z-10">
               
-              {/* Título y Subtítulo */}
               <div className="mb-6">
                 <span className="inline-block px-3 py-1 mb-3 bg-pink-500/20 border border-pink-500/50 text-pink-300 text-xs font-bold tracking-widest uppercase rounded-full">
                   {data.subtitle}
@@ -94,12 +92,10 @@ export default function ProjectModal() {
                 </h2>
               </div>
 
-              {/* Descripción */}
               <p className="text-slate-300 text-lg leading-relaxed mb-8">
                 {data.description}
               </p>
 
-              {/* Stack Tecnológico (Tags) */}
               <div className="mb-8">
                 <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Tech Stack / Info</h3>
                 <div className="flex flex-wrap gap-2">
@@ -111,7 +107,6 @@ export default function ProjectModal() {
                 </div>
               </div>
 
-              {/* Botón de Acción / Link */}
               {data.link && (
                 <a 
                   href={data.link} 

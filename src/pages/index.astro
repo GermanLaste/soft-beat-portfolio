@@ -2,13 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import CanvasBoard from '../components/canvas/CanvasBoard.tsx';
 import ProjectModal from '../components/ui/ProjectModal.tsx';
-import CustomCursor from '../components/ui/CustomCursor.tsx'; 
+import CustomCursor from '../components/ui/CustomCursor.tsx';
+import ParticlesEffect from '../components/ui/ParticlesEffect.tsx'; // <-- Nueva importación
 ---
 
 <Layout title="German Laste | Soft Beat Flow">
   <main class="w-full h-screen overflow-hidden bg-background relative cursor-none md:cursor-none">
     
     <CanvasBoard client:only="react" />
+
+    <ParticlesEffect client:only="react" />
 
     <ProjectModal client:only="react" />
 

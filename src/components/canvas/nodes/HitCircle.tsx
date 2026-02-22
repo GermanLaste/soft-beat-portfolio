@@ -1,38 +1,41 @@
+import { memo } from 'react';
 import { Handle, Position, type NodeProps } from 'reactflow';
 import { motion } from 'framer-motion';
 
-export type HitCircleData = {
-  label: string;
-  projectId: string;
-};
-
-export default function HitCircle({ data, isConnectable }: NodeProps<HitCircleData>) {
+const HitCircle = ({ data, isConnectable }: NodeProps) => {
   return (
-    <div className="relative flex items-center justify-center w-24 h-24">
-      <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="opacity-0" />
+    <div className="relative flex items-center justify-center group">
+      {/* Anillo de aproximación (Approach Circle) latiendo en el fondo */}
+      <div 
+        className="absolute inset-0 rounded-full border-2 border-pink-300 animate-ping opacity-60" 
+        style={{ animationDuration: '1.5s' }}
+      ></div>
 
+      {/* Círculo principal interactivo */}
       <motion.div
-        className="absolute w-full h-full rounded-full border-4 border-accent/50 pointer-events-none"
-        initial={{ scale: 1.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
-      />
-
-      {/* * PREVENCIÓN DE ERRORES: Quitamos el onClick nativo.
-        * React Flow manejará el evento desde el componente padre. 
-        */}
-      <motion.button
-        className="relative z-10 w-20 h-20 bg-primary border-4 border-white rounded-full flex items-center justify-center shadow-lg cursor-pointer"
         whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        transition={{ type: "spring", stiffness: 400, damping: 17 }}
+        whileTap={{ scale: 0.85 }}
+        className="w-24 h-24 rounded-full bg-slate-900 border-[6px] border-pink-300 flex flex-col items-center justify-center shadow-[0_0_25px_rgba(244,143,177,0.5)] z-10 relative overflow-hidden"
       >
-        <span className="text-text font-bold text-sm text-center leading-tight p-1 select-none pointer-events-none">
-          {data.label}
+        {/* Reflejo superior para darle un sutil efecto de volumen/cristal */}
+        <div className="absolute top-0 left-0 w-full h-1/2 bg-white/10 rounded-t-full"></div>
+        
+        {/* Número de Combo o ID del proyecto */}
+        <span className="text-4xl font-black text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] z-20">
+          {data.label || '1'}
         </span>
-      </motion.button>
+      </motion.div>
 
-      <Handle type="source" position={Position.Bottom} isConnectable={isConnectable} className="opacity-0" />
+      {/* Etiqueta flotante con el nombre del proyecto (aparece en hover) */}
+      <div className="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-pink-200 font-bold tracking-wider text-sm whitespace-nowrap drop-shadow-md">
+        {data.title || 'PROYECTO'}
+      </div>
+
+      {/* Handles invisibles pero masivos para facilitar la conexión por debajo */}
+      <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="opacity-0 w-10 h-10" />
+      <Handle type="source" position={Position.Bottom} isConnectable={isConnectable} className="opacity-0 w-10 h-10" />
     </div>
   );
-}
+};
+
+export default memo(HitCircle);

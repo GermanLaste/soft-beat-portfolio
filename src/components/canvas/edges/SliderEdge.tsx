@@ -1,10 +1,5 @@
 import { getBezierPath, type EdgeProps } from 'reactflow';
 
-/**
- * * PATRÓN DE DISEÑO: Custom SVG Edge
- * Reemplazamos la línea estática por un grupo de elementos SVG.
- * Un path para el fondo (el riel) y otro para la animación (la energía).
- */
 export default function SliderEdge({
   id,
   sourceX,
@@ -14,9 +9,7 @@ export default function SliderEdge({
   sourcePosition,
   targetPosition,
   style = {},
-  markerEnd,
 }: EdgeProps) {
-  // Calculamos el camino curvo tipo Bezier automáticamente
   const [edgePath] = getBezierPath({
     sourceX,
     sourceY,
@@ -28,23 +21,40 @@ export default function SliderEdge({
 
   return (
     <>
-      {/* El "Riel": La línea base de color pastel muy suave */}
+      {/* Borde exterior translúcido del Slider */}
       <path
-        id={id}
-        style={style}
-        className="react-flow__edge-path stroke-secondary/30 stroke-[4px] fill-none"
+        id={`${id}-outer`}
+        className="react-flow__edge-path"
         d={edgePath}
-        markerEnd={markerEnd}
+        strokeWidth={28}
+        stroke="#fbcfe8" /* Tailwind pink-200 */
+        strokeOpacity={0.15}
+        strokeLinecap="round"
+        fill="none"
       />
       
-      {/* La "Energía": Una línea punteada que se desplaza */}
+      {/* Relleno interior sólido del Slider */}
+      <path
+        id={`${id}-inner`}
+        d={edgePath}
+        strokeWidth={14}
+        stroke="#f472b6" /* Tailwind pink-400 */
+        strokeOpacity={0.9}
+        strokeLinecap="round"
+        fill="none"
+        style={style}
+      />
+      
+      {/* Línea central punteada y animada indicando el flujo de lectura */}
       <path
         d={edgePath}
-        fill="none"
         strokeWidth={4}
-        strokeDasharray="10, 15" // Define el largo de los puntos y el espacio entre ellos
+        stroke="#ffffff"
+        strokeOpacity={0.8}
         strokeLinecap="round"
-        className="stroke-primary animate-edge-flow" // Clase personalizada de CSS
+        fill="none"
+        strokeDasharray="12 18"
+        className="animate-[flow_1s_linear_infinite]"
       />
     </>
   );

@@ -34,8 +34,9 @@ export function useAudio(src: string, volume: number = 0.5) {
   }, [isMuted]);
 
   // Función para reproducir el sonido de forma controlada
+  // Función para reproducir el sonido de forma controlada
   const playSound = useCallback(() => {
-    if (soundRef.current && !soundRef.current.playing() && !isMuted) {
+    if (soundRef.current && !isMuted) { // <-- Quitamos el check de .playing()
       soundRef.current.play();
     }
   }, [isMuted]);

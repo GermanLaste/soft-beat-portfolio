@@ -35,8 +35,19 @@ const HitCircle = ({ data, isConnectable }: NodeProps) => {
       </div>
 
       {/* Handles invisibles pero masivos para facilitar la conexión por debajo */}
-      <Handle type="target" position={Position.Top} isConnectable={isConnectable} className="opacity-0 w-10 h-10" />
-      <Handle type="source" position={Position.Bottom} isConnectable={isConnectable} className="opacity-0 w-10 h-10" />
+      {/* Handles invisibles (Puntos de anclaje) */}
+      <Handle 
+        type="target" 
+        position={Position.Left} /* Mejor que salgan de los costados en un flow horizontal */
+        isConnectable={isConnectable} 
+        className="opacity-0" 
+      />
+      <Handle 
+        type="source" 
+        position={Position.Right} 
+        isConnectable={isConnectable} 
+        className="opacity-0" 
+      />
     </div>
   );
 };

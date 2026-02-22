@@ -5,19 +5,19 @@ export const initialNodes: Node[] = [
   {
     id: 'sobre-mi',
     type: 'hitCircle',
-    position: { x: 0, y: -150 },
+    position: { x: 250, y: -150 }, // Antes era 0
     data: { label: '1', title: 'SOBRE MÍ', projectId: 'about' },
   },
   {
     id: 'proyectos-slider',
     type: 'sliderNode',
-    position: { x: -80, y: 0 }, // En el medio
+    position: { x: 170, y: 0 }, // Antes era -80
     data: { title: 'PROYECTOS' },
   },
   {
     id: 'contacto',
-    type: 'hitCircle', // Luego lo cambiaremos al nodo de mantener presionado
-    position: { x: 0, y: 150 },
+    type: 'holdNode', 
+    position: { x: 250, y: 150 }, // Antes era 0
     data: { label: '3', title: 'CONTACTO', projectId: 'contact' },
   }
 ];
@@ -33,19 +33,19 @@ export const projectNodes: Node[] = [
   {
     id: 'proj-tubit',
     type: 'hitCircle',
-    position: { x: 450, y: 0 }, 
+    position: { x: 700, y: 0 }, 
     data: { label: '2', title: 'tubit.pc', projectId: 'tubit' },
   },
   {
     id: 'proj-electroviale',
     type: 'hitCircle',
-    position: { x: 750, y: 0 }, 
+    position: { x: 1000, y: 0 }, 
     data: { label: '3', title: 'electroviale', projectId: 'electroviale' },
   },
   {
     id: 'proj-rtek',
     type: 'hitCircle',
-    position: { x: 1050, y: 0 }, 
+    position: { x: 1300, y: 0 }, 
     data: { label: '4', title: 'rtek.development', projectId: 'rtek' },
   }
 ];

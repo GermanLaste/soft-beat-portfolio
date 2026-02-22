@@ -11,6 +11,7 @@ import ReactFlow, {
 import { motion } from 'framer-motion'; // <-- IMPORTANTE: Importamos framer-motion para la flecha
 import 'reactflow/dist/style.css';
 import SliderEdge from './edges/SliderEdge';
+import HoldNode from './nodes/HoldNode'; // <-- Agrega esta importación
 import HitCircle from './nodes/HitCircle';
 import SliderNode from './nodes/SliderNode';
 import { initialNodes, initialEdges, projectNodes, projectEdges } from '@/data/portfolioData';
@@ -29,7 +30,11 @@ export default function CanvasBoard() {
 
   const playHitSound = useAudio('/sounds/hit-sound.mp3', 0.6); 
 
-  const nodeTypes = useMemo(() => ({ hitCircle: HitCircle, sliderNode: SliderNode }), []);
+  const nodeTypes = useMemo(() => ({ 
+    hitCircle: HitCircle, 
+    sliderNode: SliderNode,
+    holdNode: HoldNode // <-- Lo registramos aquí
+  }), []);
   const edgeTypes = useMemo(() => ({ default: SliderEdge }), []);
 
   useEffect(() => {

@@ -3,18 +3,20 @@ import Layout from '../layouts/Layout.astro';
 import CanvasBoard from '../components/canvas/CanvasBoard.tsx';
 import ProjectModal from '../components/ui/ProjectModal.tsx';
 import CustomCursor from '../components/ui/CustomCursor.tsx';
-import ParticlesEffect from '../components/ui/ParticlesEffect.tsx'; // <-- Nueva importación
+import ParticlesEffect from '../components/ui/ParticlesEffect.tsx';
+import HUD from '../components/ui/HUD.tsx'; // <-- Importaremos el nuevo HUD
 ---
 
 <Layout title="German Laste | Soft Beat Flow">
-  <main class="w-full h-screen overflow-hidden bg-background relative cursor-none md:cursor-none">
+  <main class="w-full h-screen overflow-hidden relative cursor-none md:cursor-none bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-800 via-slate-900 to-black">
     
     <CanvasBoard client:only="react" />
 
     <ParticlesEffect client:only="react" />
 
-    <ProjectModal client:only="react" />
+    <HUD client:only="react" />
 
+    <ProjectModal client:only="react" />
     <CustomCursor client:only="react" />
     
   </main>

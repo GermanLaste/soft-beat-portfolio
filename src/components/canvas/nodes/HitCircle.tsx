@@ -13,6 +13,9 @@ const HitCircle = ({ data, isConnectable }: NodeProps) => {
 
       {/* Círculo principal interactivo */}
       <motion.div
+        initial={{ scale: 0, opacity: 0 }} // Empieza invisible y pequeño
+        animate={{ scale: 1, opacity: 1 }} // Crece hasta su tamaño normal
+        transition={{ type: 'spring', bounce: 0.6, duration: 0.8 }} // Efecto rebote suave
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.85 }}
         className="w-24 h-24 rounded-full bg-slate-900 border-[6px] border-pink-300 flex flex-col items-center justify-center shadow-[0_0_25px_rgba(244,143,177,0.5)] z-10 relative overflow-hidden"

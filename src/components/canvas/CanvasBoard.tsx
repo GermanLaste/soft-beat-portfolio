@@ -1,18 +1,21 @@
-import { useMemo, useCallback } from 'react';
+import { useMemo, useCallback, useEffect } from 'react';
 import ReactFlow, { 
   Background, 
   Controls, 
   useNodesState, 
   useEdgesState,
   ConnectionMode,
+  PanOnScrollMode,
   type Node
 } from 'reactflow';
+import { motion } from 'framer-motion'; // <-- IMPORTANTE: Importamos framer-motion para la flecha
 import 'reactflow/dist/style.css';
 import SliderEdge from './edges/SliderEdge';
 import HitCircle from './nodes/HitCircle';
-import { initialNodes, initialEdges } from '@/data/portfolioData';
+import SliderNode from './nodes/SliderNode';
+import { initialNodes, initialEdges, projectNodes, projectEdges } from '@/data/portfolioData';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
-import { useAudio } from '@/hooks/useAudio'; // <-- 1. Importamos el hook
+import { useAudio } from '@/hooks/useAudio';
 
 export default function CanvasBoard() {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
@@ -22,12 +25,25 @@ export default function CanvasBoard() {
   const incrementCombo = usePortfolioStore((state) => state.incrementCombo);
   const setActiveProject = usePortfolioStore((state) => state.setActiveProject);
   const triggerParticleBurst = usePortfolioStore((state) => state.triggerParticleBurst);
+  const isProjectsUnlocked = usePortfolioStore((state) => state.unlockedSections.projects);
 
-  // <-- 2. Inicializamos el sonido apuntando a la carpeta public
   const playHitSound = useAudio('/sounds/hit-sound.mp3', 0.6); 
 
-  const nodeTypes = useMemo(() => ({ hitCircle: HitCircle }), []);
+  const nodeTypes = useMemo(() => ({ hitCircle: HitCircle, sliderNode: SliderNode }), []);
   const edgeTypes = useMemo(() => ({ default: SliderEdge }), []);
+
+  useEffect(() => {
+    if (isProjectsUnlocked) {
+      setNodes((nds) => {
+        if (nds.find((n) => n.id === 'proj-tubit')) return nds; 
+        return [...nds, ...projectNodes];
+      });
+      setEdges((eds) => {
+        if (eds.find((e) => e.id === 'edge-p1')) return eds;
+        return [...eds, ...projectEdges];
+      });
+    }
+  }, [isProjectsUnlocked, setNodes, setEdges]);
 
   const handlePaneClick = useCallback(() => {
     resetCombo();
@@ -40,14 +56,12 @@ export default function CanvasBoard() {
       incrementCombo();
       setActiveProject(projectId);
       triggerParticleBurst(event.clientX, event.clientY);
-      
-      // <-- 3. Reproducimos el sonido al acertar el clic
       playHitSound(); 
     }
   }, [incrementCombo, setActiveProject, triggerParticleBurst, playHitSound]);
 
   return (
-    <div className="w-full h-full bg-background relative cursor-crosshair">
+    <div className="w-full h-full bg-background relative cursor-crosshair overflow-hidden">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -59,13 +73,45 @@ export default function CanvasBoard() {
         onNodeClick={handleNodeClick}
         connectionMode={ConnectionMode.Loose}
         fitView
-        minZoom={0.5}
-        maxZoom={2}
+        
+        // --- CONTROLES DE NAVEGACIÓN CORREGIDOS ---
+        panOnDrag={isProjectsUnlocked} // Ahora SÍ podés hacer clic y arrastrar el fondo
+        panOnScroll={isProjectsUnlocked} // Ahora SÍ funciona la rueda del ratón
+        panOnScrollMode={PanOnScrollMode.Horizontal} // La rueda solo mueve en horizontal
+        
+        // Esto crea paredes invisibles arriba y abajo para que sea un pasillo estricto
+        translateExtent={[[-500, -300], [3000, 300]]} 
+        
+        zoomOnScroll={false}
+        zoomOnDoubleClick={false}
+        nodesDraggable={false}
+        elementsSelectable={false}
         proOptions={{ hideAttribution: true }}
       >
         <Background color="#E0F2F1" gap={24} size={2} />
-        <Controls className="fill-primary border-none shadow-md" showInteractive={false} />
+        <Controls className="fill-primary border-none shadow-md opacity-0 pointer-events-none" showInteractive={false} />
       </ReactFlow>
+
+      {/* --- EL INDICADOR VISUAL PARA IR A LA DERECHA --- */}
+      {isProjectsUnlocked && (
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="absolute bottom-12 right-12 flex items-center gap-3 text-pink-400 font-bold z-40 pointer-events-none drop-shadow-[0_0_10px_rgba(244,143,177,0.8)]"
+        >
+          <span className="uppercase tracking-widest text-sm bg-slate-900/80 px-4 py-2 rounded-full border border-pink-400/30 backdrop-blur-sm">
+            Desliza para explorar
+          </span>
+          <motion.div
+            animate={{ x: [0, 15, 0] }}
+            transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+            className="text-4xl"
+          >
+            »
+          </motion.div>
+        </motion.div>
+      )}
     </div>
   );
 }

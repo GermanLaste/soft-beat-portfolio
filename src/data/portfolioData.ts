@@ -1,48 +1,57 @@
-import { type Node, type Edge } from 'reactflow';
-import type { HitCircleData } from '@/components/canvas/nodes/HitCircle';
+import type { Node, Edge } from 'reactflow';
 
-export const initialNodes: Node<HitCircleData>[] = [
+// Las 3 opciones principales centradas al inicio
+export const initialNodes: Node[] = [
   {
-    id: 'node-tubit',
+    id: 'sobre-mi',
     type: 'hitCircle',
-    position: { x: 0, y: 0 }, // El centro lógico
-    data: { label: 'Tubit PC', projectId: 'tubit-pc' },
+    position: { x: 0, y: -150 },
+    data: { label: '1', title: 'SOBRE MÍ', projectId: 'about' },
   },
   {
-    id: 'node-electroviale',
-    type: 'hitCircle',
-    position: { x: -200, y: 150 }, // Abajo a la izquierda
-    data: { label: 'ElectroViale', projectId: 'electroviale' },
+    id: 'proyectos-slider',
+    type: 'sliderNode',
+    position: { x: -80, y: 0 }, // En el medio
+    data: { title: 'PROYECTOS' },
   },
   {
-    id: 'node-rtek',
-    type: 'hitCircle',
-    position: { x: 200, y: 150 }, // Abajo a la derecha
-    data: { label: 'Rtek Dev', projectId: 'rtek-development' },
+    id: 'contacto',
+    type: 'hitCircle', // Luego lo cambiaremos al nodo de mantener presionado
+    position: { x: 0, y: 150 },
+    data: { label: '3', title: 'CONTACTO', projectId: 'contact' },
   }
 ];
 
+// Solo conectamos el Sobre Mi con el Slider por ahora, para guiar el ojo
 export const initialEdges: Edge[] = [
-  { id: 'edge-1', source: 'node-tubit', target: 'node-electroviale', animated: true },
-  { id: 'edge-2', source: 'node-tubit', target: 'node-rtek', animated: true },
+  { id: 'edge-1', source: 'sobre-mi', target: 'proyectos-slider', type: 'default' },
+  { id: 'edge-2', source: 'proyectos-slider', target: 'contacto', type: 'default' },
 ];
-// * PATRÓN DE DISEÑO: Diccionario de Búsqueda O(1)
-// Usamos un objeto en lugar de un array para que buscar el proyecto activo 
-// sea instantáneo por su clave (ID), sin tener que iterar con un .find()
-export const projectsData: Record<string, { title: string; description: string; tags: string[] }> = {
-  'tubit-pc': {
-    title: 'Tubit PC',
-    description: 'Servicio técnico de PC y desarrollo web. Diagnóstico, reparación de hardware, resolución de problemas de software (como bypass de BitLocker o conflictos de drivers) y armado de equipos a medida.',
-    tags: ['Hardware', 'Astro', 'React', 'Soporte Técnico']
+
+// El pasillo horizontal de proyectos (desplazado bien a la derecha)
+export const projectNodes: Node[] = [
+  {
+    id: 'proj-tubit',
+    type: 'hitCircle',
+    position: { x: 450, y: 0 }, 
+    data: { label: '2', title: 'tubit.pc', projectId: 'tubit' },
   },
-  'electroviale': {
-    title: 'ElectroViale',
-    description: 'Desarrollo y diseño de sitio web profesional para un cliente del sector eléctrico. Construido con un enfoque en rendimiento y SEO.',
-    tags: ['Desarrollo Web', 'Frontend', 'Vercel']
+  {
+    id: 'proj-electroviale',
+    type: 'hitCircle',
+    position: { x: 750, y: 0 }, 
+    data: { label: '3', title: 'electroviale', projectId: 'electroviale' },
   },
-  'rtek-development': {
-    title: 'Rtek Development',
-    description: 'Agencia de desarrollo de software. Creación de marca, presencia digital y arquitectura de soluciones tecnológicas, orientando los servicios hacia la automatización de procesos.',
-    tags: ['Arquitectura', 'Node.js', 'Automatización', 'n8n']
+  {
+    id: 'proj-rtek',
+    type: 'hitCircle',
+    position: { x: 1050, y: 0 }, 
+    data: { label: '4', title: 'rtek.development', projectId: 'rtek' },
   }
-};
+];
+
+export const projectEdges: Edge[] = [
+  { id: 'edge-p1', source: 'proyectos-slider', target: 'proj-tubit', type: 'default' },
+  { id: 'edge-p2', source: 'proj-tubit', target: 'proj-electroviale', type: 'default' },
+  { id: 'edge-p3', source: 'proj-electroviale', target: 'proj-rtek', type: 'default' },
+];

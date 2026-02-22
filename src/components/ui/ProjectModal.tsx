@@ -50,7 +50,7 @@ export default function ProjectModal() {
     <AnimatePresence>
       {activeProject && data && (
         // EL SECRETO ESTÁ ACÁ: 'absolute' en lugar de 'fixed'
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 md:p-8">
+        <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 md:p-8">
           
           {/* Fondo oscuro desenfocado que cierra el modal al hacer clic */}
           <motion.div

@@ -8,7 +8,7 @@ export default function TopBar() {
   const setBgVolume = usePortfolioStore((state) => state.setBgVolume);
 
   return (
-    <header className="w-full h-16 bg-slate-900/40 backdrop-blur-md border-b border-white/10 flex items-center justify-between px-8 z-40 shadow-md">
+    <header className="h-14 bg-slate-900/60 backdrop-blur-md border border-white/10 flex items-center justify-between px-6 z-40 shadow-[0_0_30px_rgba(0,0,0,0.5)] rounded-full gap-8">
       
       {/* IZQUIERDA: Logo / Status */}
       <div className="flex items-center gap-4">

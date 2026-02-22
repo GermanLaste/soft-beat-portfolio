@@ -83,14 +83,10 @@ const holdTimeout = useRef<number | null>(null);
 
       {/* Círculo interior interactivo */}
       {/* Círculo interior interactivo */}
+      {/* Círculo interior interactivo (AHORA GIGANTE) */}
       <motion.div
         animate={{ scale: isHolding && !isUnlocked ? 0.85 : 1 }}
-        className={`w-24 h-24 rounded-full border-[6px] flex flex-col items-center justify-center z-10 relative overflow-hidden cursor-pointer transition-all duration-300
-          ${isUnlocked 
-            ? 'bg-cyan-500 border-cyan-300 shadow-[0_0_30px_rgba(34,211,238,0.6)]' 
-            : 'bg-slate-900 border-pink-400 shadow-[0_0_20px_rgba(244,143,177,0.5)]'
-          }
-        `}
+        className={`w-36 h-36 rounded-full border-[6px] flex flex-col items-center justify-center z-10 relative overflow-hidden cursor-pointer transition-all duration-300 ... `}
       >
         <div className="absolute top-0 left-0 w-full h-1/2 bg-white/10 rounded-t-full pointer-events-none"></div>
         <span className={`font-black drop-shadow-md z-20 ${isUnlocked ? 'text-white text-4xl' : 'text-pink-200 text-sm tracking-widest'}`}>

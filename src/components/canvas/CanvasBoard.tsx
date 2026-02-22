@@ -76,34 +76,31 @@ export default function CanvasBoard() {
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
-        onPaneClick={handlePaneClick}
-        onNodeClick={handleNodeClick}
-        connectionMode={ConnectionMode.Loose}
-        fitView
         
-        // --- CONTROLES DE NAVEGACIÓN CORREGIDOS ---
-        panOnDrag={isProjectsUnlocked} // Ahora SÍ podés hacer clic y arrastrar el fondo
-        panOnScroll={isProjectsUnlocked} // Ahora SÍ funciona la rueda del ratón
-        panOnScrollMode={PanOnScrollMode.Horizontal} // La rueda solo mueve en horizontal
+        // BLOQUEAMOS LA CÁMARA
+        panOnDrag={false}          
+        panOnScroll={false}         
+        zoomOnScroll={false}       
+        zoomOnPinch={false}        
+        zoomOnDoubleClick={false}  
+        nodesDraggable={false}     
+        nodesConnectable={false}   
         
-        // Esto crea paredes invisibles arriba y abajo para que sea un pasillo estricto
-        translateExtent={[[-500, -300], [3000, 300]]} 
-        
-        zoomOnScroll={false}
-        zoomOnDoubleClick={false}
-        nodesDraggable={false}
-        elementsSelectable={false}
-        proOptions={{ hideAttribution: true }}
+        // TRUCO CINEMÁTICO: Solo enfoca los 3 nodos iniciales al cargar
+        fitView                    
+        fitViewOptions={{ 
+          padding: 0.5, 
+          nodes: [{ id: 'sobre-mi' }, { id: 'proyectos-slider' }, { id: 'contacto' }] 
+        }} 
+        proOptions={{ hideAttribution: true }} 
       >
-        {/* Fondo transparente con puntos sutiles para que el gradiente de Astro brille */}
-<Background 
-  variant={BackgroundVariant.Dots} /* <-- ¡Acá está la magia! */
-  gap={24} 
-  size={2} 
-  color="#334155" 
-  style={{ backgroundColor: 'transparent' }} 
-/>
-        <Controls className="fill-primary border-none shadow-md opacity-0 pointer-events-none" showInteractive={false} />
+        <Background 
+          variant={BackgroundVariant.Dots} 
+          gap={24} 
+          size={2} 
+          color="#334155" 
+          style={{ backgroundColor: 'transparent' }} 
+        />
       </ReactFlow>
 
       {/* --- EL INDICADOR VISUAL PARA IR A LA DERECHA --- */}

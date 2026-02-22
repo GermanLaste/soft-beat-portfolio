@@ -25,9 +25,9 @@ const SliderNode = ({ data, isConnectable }: NodeProps) => {
   return (
     <div className="relative flex items-center w-64 h-24 bg-slate-900/90 rounded-full border-[4px] border-slate-700 p-2 shadow-[0_0_20px_rgba(0,0,0,0.6)] backdrop-blur-md overflow-hidden">
       
-      {/* Texto centrado con mejor contraste */}
+      {/* Texto centrado */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-        <span className={`font-black tracking-widest text-sm uppercase transition-colors duration-500 drop-shadow-[0_2px_4px_rgba(0,0,0,1)] ${completed ? 'text-green-400' : 'text-slate-400'}`}>
+        <span className={`font-black tracking-widest text-sm uppercase transition-colors duration-500 drop-shadow-[0_2px_4px_rgba(0,0,0,1)] ${completed ? 'text-cyan-400' : 'text-slate-400'}`}>
           {completed ? 'Desbloqueado' : 'Desliza »'}
         </span>
       </div>
@@ -42,19 +42,22 @@ const SliderNode = ({ data, isConnectable }: NodeProps) => {
         initial={{ x: completed ? 176 : 0 }}
         className="z-10 relative flex items-center justify-center w-16 h-16"
       >
-        {/* La burbuja con la nueva física sólida */}
         <motion.div
           animate={{ scale: isBgPlaying && !completed ? [1, 1.05, 1] : 1 }}
           transition={{ repeat: isBgPlaying && !completed ? Infinity : 0, duration: beatDuration, ease: "easeInOut" }}
           whileHover={!completed ? { scale: 1.1 } : {}}
           whileTap={!completed ? { scale: 0.9, cursor: "grabbing" } : {}}
-          className={`w-16 h-16 rounded-full border-[4px] flex flex-col items-center justify-center cursor-grab shadow-[0_0_15px_rgba(244,143,177,0.4)] transition-colors duration-300
-            ${completed ? 'bg-green-400 border-green-200' : 'bg-slate-900 border-pink-400'}
+          className={`w-16 h-16 rounded-full border-[4px] flex flex-col items-center justify-center cursor-grab transition-all duration-300
+            ${completed 
+              ? 'bg-cyan-500 border-cyan-300 shadow-[0_0_25px_rgba(34,211,238,0.6)]' 
+              : 'bg-slate-900 border-pink-400 shadow-[0_0_15px_rgba(244,143,177,0.4)]'
+            }
           `}
         >
-          <div className="absolute top-0 left-0 w-full h-1/2 bg-white/5 rounded-t-full pointer-events-none"></div>
+          <div className="absolute top-0 left-0 w-full h-1/2 bg-white/10 rounded-t-full pointer-events-none"></div>
+          {/* Cambiamos el tilde aburrido por un rombo de desbloqueo */}
           <span className="text-white font-black text-2xl drop-shadow-md pointer-events-none">
-            {completed ? '✓' : '»'}
+            {completed ? '✦' : '»'}
           </span>
         </motion.div>
       </motion.div>
@@ -63,6 +66,7 @@ const SliderNode = ({ data, isConnectable }: NodeProps) => {
       <Handle type="source" position={Position.Right} isConnectable={isConnectable} className="opacity-0" />
     </div>
   );
+  
 };
 
 export default memo(SliderNode);

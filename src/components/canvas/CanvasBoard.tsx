@@ -1,6 +1,7 @@
 import { useMemo, useCallback, useEffect } from 'react';
 import ReactFlow, { 
-  Background, 
+  Background,
+  BackgroundVariant,
   Controls, 
   useNodesState, 
   useEdgesState,
@@ -14,6 +15,7 @@ import SliderEdge from './edges/SliderEdge';
 import HoldNode from './nodes/HoldNode'; // <-- Agrega esta importación
 import HitCircle from './nodes/HitCircle';
 import SliderNode from './nodes/SliderNode';
+
 import { initialNodes, initialEdges, projectNodes, projectEdges } from '@/data/portfolioData';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
 import { useAudio } from '@/hooks/useAudio';
@@ -93,7 +95,14 @@ export default function CanvasBoard() {
         elementsSelectable={false}
         proOptions={{ hideAttribution: true }}
       >
-        <Background color="#E0F2F1" gap={24} size={2} />
+        {/* Fondo transparente con puntos sutiles para que el gradiente de Astro brille */}
+<Background 
+  variant={BackgroundVariant.Dots} /* <-- ¡Acá está la magia! */
+  gap={24} 
+  size={2} 
+  color="#334155" 
+  style={{ backgroundColor: 'transparent' }} 
+/>
         <Controls className="fill-primary border-none shadow-md opacity-0 pointer-events-none" showInteractive={false} />
       </ReactFlow>
 

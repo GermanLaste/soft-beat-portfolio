@@ -69,12 +69,27 @@ export default function ProjectModal() {
             transition={{ type: "spring", bounce: 0.4, duration: 0.6 }}
             className="relative w-full max-w-2xl bg-slate-900 border border-white/10 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden ring-1 ring-pink-500/30 z-10"
           >
-            {/* Encabezado decorativo */}
-            <div className="h-32 bg-gradient-to-br from-pink-500/20 to-purple-600/20 relative overflow-hidden">
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+           {/* ENCABEZADO CON IMAGEN DE PORTADA */}
+            <div className="h-48 relative overflow-hidden bg-slate-950">
+              
+              {/* Imagen del proyecto */}
+              {data.image ? (
+                <img 
+                  src={data.image} 
+                  alt={data.title} 
+                  className="absolute inset-0 w-full h-full object-cover opacity-60"
+                />
+              ) : (
+                <div className="absolute inset-0 bg-gradient-to-br from-pink-500/20 to-purple-600/20"></div>
+              )}
+
+              {/* Degradado para que se funda suavemente con el contenido de abajo */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+
+              {/* Botón de Cerrar (X) */}
               <button 
                 onClick={() => setActiveProject(null)}
-                className="absolute top-4 right-4 w-10 h-10 bg-black/40 hover:bg-pink-500/80 text-white rounded-full flex items-center justify-center transition-colors border border-white/10"
+                className="absolute top-4 right-4 w-10 h-10 bg-black/60 hover:bg-pink-500 text-white rounded-full flex items-center justify-center transition-colors border border-white/20 z-20 backdrop-blur-sm"
               >
                 ✕
               </button>

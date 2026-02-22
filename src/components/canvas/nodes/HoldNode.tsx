@@ -68,7 +68,7 @@ const holdTimeout = useRef<number | null>(null);
           cx="64"
           cy="64"
           r="58"
-          stroke={isUnlocked ? "#4ade80" : "#f472b6"} // Cambia a verde al completarse
+          stroke={isUnlocked ? "#22d3ee" : "#f472b6"} // #22d3ee es Tailwind cyan-400
           strokeWidth="8"
           fill="none"
           strokeLinecap="round"
@@ -82,15 +82,19 @@ const holdTimeout = useRef<number | null>(null);
       </svg>
 
       {/* Círculo interior interactivo */}
+      {/* Círculo interior interactivo */}
       <motion.div
         animate={{ scale: isHolding && !isUnlocked ? 0.85 : 1 }}
-        className={`w-24 h-24 rounded-full border-[6px] flex flex-col items-center justify-center z-10 relative overflow-hidden cursor-pointer shadow-[0_0_20px_rgba(244,143,177,0.5)] transition-colors duration-300
-          ${isUnlocked ? 'bg-green-400 border-green-200' : 'bg-slate-900 border-pink-300'}
+        className={`w-24 h-24 rounded-full border-[6px] flex flex-col items-center justify-center z-10 relative overflow-hidden cursor-pointer transition-all duration-300
+          ${isUnlocked 
+            ? 'bg-cyan-500 border-cyan-300 shadow-[0_0_30px_rgba(34,211,238,0.6)]' 
+            : 'bg-slate-900 border-pink-400 shadow-[0_0_20px_rgba(244,143,177,0.5)]'
+          }
         `}
       >
         <div className="absolute top-0 left-0 w-full h-1/2 bg-white/10 rounded-t-full pointer-events-none"></div>
-        <span className={`font-black drop-shadow-md z-20 ${isUnlocked ? 'text-white text-3xl' : 'text-pink-200 text-sm tracking-widest'}`}>
-          {isUnlocked ? '✓' : 'HOLD'}
+        <span className={`font-black drop-shadow-md z-20 ${isUnlocked ? 'text-white text-4xl' : 'text-pink-200 text-sm tracking-widest'}`}>
+          {isUnlocked ? '✦' : 'HOLD'}
         </span>
       </motion.div>
 

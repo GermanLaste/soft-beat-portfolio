@@ -52,3 +52,11 @@ export const projectEdges: Edge[] = [
   { id: 'edge-p3', source: 'proj-tubit', target: 'proj-rtek', animated: true, style: { stroke: '#A7FFEB', strokeWidth: 4 } },
   { id: 'edge-p4', source: 'proj-electro', target: 'proj-rtek', animated: true, style: { stroke: '#A7FFEB', strokeWidth: 4 } },
 ];
+// Base de datos compartida para el Modal y la Preview
+export const projectsInfo: Record<string, any> = {
+  about: { title: "Sobre Mí", subtitle: "Desarrollador React & Node.js", color: "#FFD1DC", tags: ["React", "Node.js", "TypeScript"] },
+  tubit: { title: "tubit.pc", subtitle: "E-Commerce", color: "#F8BBD0", tags: ["React", "Tailwind", "Node.js"] },
+  electro: { title: "ElectroViale", subtitle: "Landing Page", color: "#FFF59D", tags: ["Astro", "Framer Motion"] },
+  rtek: { title: "Rtek Dev", subtitle: "Agencia de Software", color: "#A7FFEB", tags: ["Next.js", "Prisma"] },
+  contact: { title: "Contacto", subtitle: "¿Hablamos?", color: "#E0F2F1", tags: ["Email", "LinkedIn"] }
+};

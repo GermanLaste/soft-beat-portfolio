@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
-interface PortfolioState {
-  // ... (deja lo que ya tenías)
+export interface PortfolioState {
+  // Estados Base
   combo: number;
   activeProject: string | null;
   hasStarted: boolean;
@@ -10,8 +10,12 @@ interface PortfolioState {
   bgVolume: number;
   particleBurst: { x: number; y: number; timestamp: number } | null;
   unlockedSections: { projects: boolean; contact: boolean };
+  
+  // Nuevos estados para interactividad (Preview y Latidos)
+  hoveredProject: string | null;
+  viewedProjects: Set<string>;
 
-  // ... (tus otras funciones)
+  // Funciones Base
   startGame: () => void;
   incrementCombo: () => void;
   resetCombo: () => void;
@@ -23,13 +27,15 @@ interface PortfolioState {
   clearParticleBurst: () => void;
   unlockProjects: () => void;
   unlockContact: () => void;
+  lockProjects: () => void;
   
-  // ---> AGREGAR ESTA LÍNEA <---
-  lockProjects: () => void; 
+  // Nuevas funciones
+  setHoveredProject: (id: string | null) => void;
+  markProjectAsViewed: (id: string) => void;
 }
 
 export const usePortfolioStore = create<PortfolioState>((set) => ({
-  // ... (tus estados iniciales)
+  // Inicialización de Estados Base
   combo: 0,
   activeProject: null,
   hasStarted: false,
@@ -38,8 +44,12 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   bgVolume: 0.15,
   particleBurst: null,
   unlockedSections: { projects: false, contact: false },
+  
+  // Inicialización de Nuevos Estados
+  hoveredProject: null,
+  viewedProjects: new Set(),
 
-  // ... (tus funciones anteriores)
+  // Lógica de Funciones Base
   startGame: () => set({ hasStarted: true, isBgPlaying: true }),
   incrementCombo: () => set((state) => ({ combo: state.combo + 1 })),
   resetCombo: () => set({ combo: 0 }),
@@ -51,7 +61,11 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   clearParticleBurst: () => set({ particleBurst: null }),
   unlockProjects: () => set((state) => ({ unlockedSections: { ...state.unlockedSections, projects: true } })),
   unlockContact: () => set((state) => ({ unlockedSections: { ...state.unlockedSections, contact: true } })),
-  
-  // ---> AGREGAR ESTA FUNCIÓN <---
   lockProjects: () => set((state) => ({ unlockedSections: { ...state.unlockedSections, projects: false } })),
+  
+  // Lógica de Nuevas Funciones
+  setHoveredProject: (id) => set({ hoveredProject: id }),
+  markProjectAsViewed: (id) => set((state) => ({
+    viewedProjects: new Set(state.viewedProjects).add(id)
+  })),
 }));

@@ -9,6 +9,8 @@ import TopBar from '../components/ui/TopBar.tsx';
 import BottomLog from '../components/ui/BottomLog.tsx';
 import BGMPlayer from '../components/audio/BGMPlayer.tsx';
 import StartScreen from '../components/ui/StartScreen.tsx';
+// 1. AQUI IMPORTAMOS LA PREVIEW
+import ProjectPreview from '../components/ui/ProjectPreview.tsx'; 
 ---
 
 <Layout title="German Laste | Soft Beat Flow">
@@ -40,6 +42,8 @@ import StartScreen from '../components/ui/StartScreen.tsx';
 
     <div class="pointer-events-auto relative z-50">
       <ProjectModal client:only="react" />
+      
+      <ProjectPreview client:only="react" />
     </div>
     
     <div class="pointer-events-none absolute inset-0 z-[100] shadow-[inset_0_0_150px_rgba(0,0,0,0.9)] mix-blend-overlay opacity-30 bg-[url('https://www.transparenttextures.com/patterns/black-paper.png')]"></div>

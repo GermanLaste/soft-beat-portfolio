@@ -1,42 +1,66 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
 
-// Base de datos local de tus proyectos para el modal
-const projectsData: Record<string, any> = {
+// Base de datos de proyectos (exportada por si la necesitas para la Preview flotante)
+export const projectsData: Record<string, any> = {
   about: {
     title: "Sobre Mí",
     subtitle: "Desarrollador React & Node.js",
     description: "Soy un desarrollador apasionado por crear interfaces inmersivas y sistemas eficientes. Me especializo en ecosistemas JavaScript/TypeScript y disfruto resolviendo problemas complejos de automatización y rendimiento.",
     tags: ["React", "Node.js", "TypeScript", "Astro", "Zustand"],
-    link: null
+    link: null,
+    color: "#FFD1DC" // Rosa pastel
   },
   tubit: {
     title: "tubit.pc",
     subtitle: "E-Commerce & Gestión Técnica",
     description: "Plataforma integral para mi marca de servicio técnico de PC. Incluye un sistema de gestión de clientes, seguimiento de reparaciones y una interfaz de usuario fluida inspirada en el ritmo y la velocidad.",
     tags: ["React", "Tailwind", "Node.js", "PostgreSQL"],
-    link: "https://tubit.pc"
+    link: "https://tubit.pc",
+    color: "#F8BBD0" // Rosa oscuro
   },
-  electroviale: {
+  electro: { // Asegúrate de que el ID coincida con tu nodo (electro o electroviale)
     title: "electroviale",
     subtitle: "Landing Page Corporativa",
     description: "Sitio web profesional desarrollado para un negocio de servicios eléctricos. Optimizado para SEO, carga ultrarrápida y diseño responsive para captar clientes en dispositivos móviles.",
     tags: ["Astro", "React", "Framer Motion", "Tailwind"],
-    link: "#"
+    link: "#",
+    color: "#FFF59D" // Amarillo pastel
   },
   rtek: {
     title: "rtek.development",
     subtitle: "Agencia de Software",
     description: "Plataforma de servicios de desarrollo de software B2B enfocada en automatización de procesos y creación de herramientas digitales a medida para empresas.",
     tags: ["Next.js", "TypeScript", "Prisma", "AWS"],
-    link: "#"
+    link: "#",
+    color: "#A7FFEB" // Menta fuerte
   },
   contact: {
     title: "Contacto",
     subtitle: "¿Hablamos?",
     description: "Actualmente estoy disponible para nuevos desafíos, proyectos freelance o posiciones a tiempo completo. ¡Conectemos!",
     tags: ["german.laste@email.com", "LinkedIn", "GitHub"],
-    link: "mailto:tu-email@gmail.com"
+    link: "mailto:tu-email@gmail.com",
+    color: "#E0F2F1" // Menta pastel
+  }
+};
+
+// Variantes tipadas estrictamente para que TypeScript no tire error
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.2 }
+  }
+};
+
+const itemVariants: Variants = {
+  // Quitamos el blur() por si tu versión de framer-motion era la que se quejaba de eso
+  hidden: { opacity: 0, x: -20 },
+  visible: { 
+    opacity: 1, 
+    x: 0, 
+    transition: { type: "spring", stiffness: 300, damping: 20 } 
   }
 };
 
@@ -49,89 +73,128 @@ export default function ProjectModal() {
   return (
     <AnimatePresence>
       {activeProject && data && (
-        // EL SECRETO ESTÁ ACÁ: 'absolute' en lugar de 'fixed'
         <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 md:p-8">
           
-          {/* Fondo oscuro desenfocado que cierra el modal al hacer clic */}
+          {/* OVERLAY: Fondo oscuro */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
             onClick={() => setActiveProject(null)}
-            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm cursor-pointer"
+            className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-crosshair"
           />
 
-          {/* Tarjeta del Proyecto */}
+          {/* CONTENEDOR PRINCIPAL */}
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ type: "spring", bounce: 0.4, duration: 0.6 }}
-            className="relative w-full max-w-2xl bg-slate-900 border border-white/10 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden ring-1 ring-pink-500/30 z-10"
+            initial={{ opacity: 0, scale: 0.9, y: 20, rotateX: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -20, transition: { duration: 0.2 } }}
+            transition={{ type: "spring", bounce: 0.4, duration: 0.7 }}
+            className="relative w-full max-w-3xl rounded-3xl z-10 perspective-[1000px]"
           >
-           {/* ENCABEZADO CON IMAGEN DE PORTADA */}
-            <div className="h-48 relative overflow-hidden bg-slate-950">
+            {/* Tarjeta Glassmorphism */}
+            <div 
+              className="relative bg-slate-900/80 backdrop-blur-2xl border-2 rounded-3xl shadow-2xl overflow-visible p-8 md:p-12"
+              style={{ 
+                borderColor: `${data.color}40`,
+                boxShadow: `0 20px 50px rgba(0,0,0,0.5), inset 0 0 40px ${data.color}15` 
+              }}
+            >
               
-              {/* Imagen del proyecto */}
-              {data.image ? (
-                <img 
-                  src={data.image} 
-                  alt={data.title} 
-                  className="absolute inset-0 w-full h-full object-cover opacity-60"
-                />
-              ) : (
-                <div className="absolute inset-0 bg-gradient-to-br from-pink-500/20 to-purple-600/20"></div>
-              )}
+              {/* ORBE DE LUZ DE FONDO (Glow) */}
+              <motion.div 
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 0.15 }}
+                transition={{ duration: 1, ease: "easeOut" }}
+                className="absolute -top-32 -right-32 w-96 h-96 rounded-full pointer-events-none"
+                style={{ backgroundColor: data.color, filter: "blur(80px)" }}
+              />
 
-              {/* Degradado para que se funda suavemente con el contenido de abajo */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
-
-              {/* Botón de Cerrar (X) */}
-              <button 
+              {/* BOTÓN DE CIERRE TIPO "HIT CIRCLE" */}
+              <motion.button 
+                whileHover={{ scale: 1.1, rotate: 90 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={() => setActiveProject(null)}
-                className="absolute top-4 right-4 w-10 h-10 bg-black/60 hover:bg-pink-500 text-white rounded-full flex items-center justify-center transition-colors border border-white/20 z-20 backdrop-blur-sm"
+                className="absolute -top-4 -right-4 md:-top-6 md:-right-6 w-14 h-14 rounded-full border-[3px] bg-slate-900 flex items-center justify-center text-xl font-black z-50 cursor-pointer shadow-lg transition-colors hover:text-white"
+                style={{ 
+                  borderColor: data.color, 
+                  color: data.color,
+                  boxShadow: `0 0 20px ${data.color}50`
+                }}
               >
                 ✕
-              </button>
-            </div>
+              </motion.button>
 
-            {/* Contenido del Modal */}
-            <div className="p-8 -mt-12 relative z-10">
-              
-              <div className="mb-6">
-                <span className="inline-block px-3 py-1 mb-3 bg-pink-500/20 border border-pink-500/50 text-pink-300 text-xs font-bold tracking-widest uppercase rounded-full">
-                  {data.subtitle}
-                </span>
-                <h2 className="text-4xl font-black text-white tracking-tight drop-shadow-md">
-                  {data.title}
-                </h2>
-              </div>
+              {/* CONTENIDO ANIMADO EN CASCADA */}
+              <motion.div 
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="relative z-10"
+              >
+                <motion.div variants={itemVariants} className="mb-6 flex flex-col items-start gap-2">
+                  <span 
+                    className="inline-block px-4 py-1.5 bg-black/40 border text-[10px] font-black tracking-[0.2em] uppercase rounded-full backdrop-blur-md"
+                    style={{ borderColor: `${data.color}50`, color: data.color }}
+                  >
+                    {data.subtitle}
+                  </span>
+                  <h2 className="text-5xl md:text-7xl font-black text-white tracking-tighter italic drop-shadow-md">
+                    {data.title}
+                  </h2>
+                </motion.div>
 
-              <p className="text-slate-300 text-lg leading-relaxed mb-8">
-                {data.description}
-              </p>
+                <motion.p variants={itemVariants} className="text-slate-300 text-lg md:text-xl font-medium leading-relaxed mb-10 max-w-2xl">
+                  {data.description}
+                </motion.p>
 
-              <div className="mb-8">
-                <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Tech Stack / Info</h3>
-                <div className="flex flex-wrap gap-2">
-                  {data.tags.map((tag: string, i: number) => (
-                    <span key={i} className="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                <motion.div variants={itemVariants} className="mb-10">
+                  <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: data.color }}></span>
+                    Tech Stack
+                  </h3>
+                  <div className="flex flex-wrap gap-3">
+                    {data.tags.map((tag: string, i: number) => (
+                      <motion.span 
+                        key={i} 
+                        whileHover={{ y: -3, scale: 1.05 }}
+                        className="px-4 py-2 bg-slate-950/50 border text-slate-200 text-sm font-bold tracking-wide rounded-lg cursor-default shadow-sm transition-colors hover:bg-white/5"
+                        style={{ borderColor: `${data.color}30` }}
+                      >
+                        {tag}
+                      </motion.span>
+                    ))}
+                  </div>
+                </motion.div>
 
-              {data.link && (
-                <a 
-                  href={data.link} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3 bg-pink-500 hover:bg-pink-400 text-white font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(236,72,153,0.4)] hover:shadow-[0_0_30px_rgba(236,72,153,0.6)]"
-                >
-                  Visitar Proyecto <span className="text-xl">»</span>
-                </a>
-              )}
+                {/* BOTÓN CTA REACTIVO */}
+                {data.link && (
+                  <motion.div variants={itemVariants}>
+                    <motion.a 
+                      href={data.link} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="group relative inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 bg-slate-950 font-black text-white rounded-xl overflow-hidden shadow-xl"
+                    >
+                      {/* Fondo de color que se desliza al hacer hover */}
+                      <span 
+                        className="absolute inset-0 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-out"
+                        style={{ backgroundColor: data.color }}
+                      ></span>
+                      
+                      <span className="relative z-10 tracking-widest uppercase text-sm group-hover:text-slate-950 transition-colors duration-300">
+                        Iniciar Proyecto
+                      </span>
+                      <span className="relative z-10 text-xl group-hover:text-slate-950 transition-colors duration-300">
+                        »
+                      </span>
+                    </motion.a>
+                  </motion.div>
+                )}
+              </motion.div>
 
             </div>
           </motion.div>

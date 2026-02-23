@@ -1,11 +1,11 @@
+// src/components/ui/ProjectPreview.tsx
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
-import { projectsData } from './ProjectModal'; // Aprovechamos la base de datos que ya tienes en el modal!
+import { projectsInfo } from '@/data/portfolioData'; // <-- Leemos de la base central
 
 export default function ProjectPreview() {
   const hoveredProject = usePortfolioStore((state) => state.hoveredProject);
-  // Leemos de projectsData usando el ID
-  const data = hoveredProject ? projectsData[hoveredProject] : null;
+  const data = hoveredProject ? projectsInfo[hoveredProject] : null;
 
   return (
     <AnimatePresence>
@@ -15,11 +15,10 @@ export default function ProjectPreview() {
           animate={{ opacity: 1, x: 0, scale: 1 }}
           exit={{ opacity: 0, x: -10, scale: 0.95 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-          // AQUI ESTA LA MAGIA: Cambiamos 'absolute' por 'fixed'
           className="fixed bottom-10 left-10 z-[100] pointer-events-none" 
         >
           <div 
-            className="bg-slate-900/80 backdrop-blur-xl border-l-4 p-5 rounded-r-2xl shadow-[0_15px_40px_rgba(0,0,0,0.6)] w-72"
+            className="bg-slate-900/90 backdrop-blur-xl border-l-4 p-5 rounded-r-2xl shadow-[0_15px_40px_rgba(0,0,0,0.6)] w-72"
             style={{ borderColor: data.color }}
           >
             <div className="flex items-center gap-3 mb-1">

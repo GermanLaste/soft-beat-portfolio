@@ -1,22 +1,26 @@
+// src/components/canvas/nodes/HitCircle.tsx
 import { Handle, Position } from 'reactflow';
 import { motion, type Variants } from 'framer-motion';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
 
 export default function HitCircle({ data }: { data: any }) {
+  // Estados y acciones para el Hover y lo "Visto"
   const setHoveredProject = usePortfolioStore((state) => state.setHoveredProject);
   const viewedProjects = usePortfolioStore((state) => state.viewedProjects);
   const markProjectAsViewed = usePortfolioStore((state) => state.markProjectAsViewed);
   
+  // ¡AQUÍ ESTÁ LA MAGIA! Traemos las acciones clave para abrir el Modal y el Combo
+  const setActiveProject = usePortfolioStore((state) => state.setActiveProject);
+  const incrementCombo = usePortfolioStore((state) => state.incrementCombo);
+  const triggerParticleBurst = usePortfolioStore((state) => state.triggerParticleBurst);
+
   const isViewed = data.projectId && viewedProjects.has(data.projectId);
-  // Detectamos si es un proyecto verificando si tiene ID de proyecto y no es las secciones base
   const isProject = data.projectId && !['about', 'contact'].includes(data.projectId);
 
-  // Escalar los proyectos un 30% extra
   const size = isProject ? (data.size || 150) * 1.3 : (data.size || 150); 
   const color = data.color || '#FFD1DC'; 
   const labelSize = size > 200 ? 'text-3xl md:text-4xl' : 'text-xl md:text-2xl';
 
-  // Resplandor potenciado si es un proyecto
   const baseGlow = isProject 
     ? `0 0 40px ${color}80, inset 0 0 20px ${color}50` 
     : `0 0 20px ${color}40, inset 0 0 10px ${color}20`;
@@ -38,9 +42,17 @@ export default function HitCircle({ data }: { data: any }) {
     }
   };
 
-  const handleClick = () => {
+  const handleClick = (e: React.MouseEvent) => {
+    // Evitamos que el clic se escape al fondo del mapa
+    e.stopPropagation(); 
+    
     if (data.projectId) {
       markProjectAsViewed(data.projectId);
+      
+      // DISPARAMOS TODAS LAS INTERACCIONES DEL JUEGO:
+      setActiveProject(data.projectId); // <-- ESTO ABRE EL MODAL AL INSTANTE
+      incrementCombo();
+      triggerParticleBurst(e.clientX, e.clientY);
     }
   };
 
@@ -52,7 +64,6 @@ export default function HitCircle({ data }: { data: any }) {
       variants={pulseVariant}
       initial="idle"
       animate={!isViewed ? "attention" : "idle"}
-      // Animación Hover reforzada: Crece y engrosa el borde
       whileHover={{ 
         scale: 1.08, 
         borderWidth: '6px', 
@@ -65,7 +76,7 @@ export default function HitCircle({ data }: { data: any }) {
         width: size, 
         height: size, 
         borderColor: color,
-        borderWidth: isProject ? '5px' : '4px', // Borde base más grueso para proyectos
+        borderWidth: isProject ? '5px' : '4px', 
         backgroundColor: `${color}25`, 
       }}
     >
@@ -81,7 +92,6 @@ export default function HitCircle({ data }: { data: any }) {
         <span className={`font-black text-slate-900 ${labelSize} tracking-tight text-center px-4 drop-shadow-sm`}>
           {data.label}
         </span>
-        {/* Subtítulo dinámico para los proyectos */}
         {data.subtitle && (
           <span className="text-slate-800 text-sm font-bold opacity-75 mt-1 text-center px-2">
             {data.subtitle}

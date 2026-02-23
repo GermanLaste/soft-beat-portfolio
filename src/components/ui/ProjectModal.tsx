@@ -1,51 +1,8 @@
+// src/components/ui/ProjectModal.tsx
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
+import { projectsInfo } from '@/data/portfolioData'; // <-- Importamos los datos centralizados
 
-// Base de datos de proyectos (exportada por si la necesitas para la Preview flotante)
-export const projectsData: Record<string, any> = {
-  about: {
-    title: "Sobre Mí",
-    subtitle: "Desarrollador React & Node.js",
-    description: "Soy un desarrollador apasionado por crear interfaces inmersivas y sistemas eficientes. Me especializo en ecosistemas JavaScript/TypeScript y disfruto resolviendo problemas complejos de automatización y rendimiento.",
-    tags: ["React", "Node.js", "TypeScript", "Astro", "Zustand"],
-    link: null,
-    color: "#FFD1DC" // Rosa pastel
-  },
-  tubit: {
-    title: "tubit.pc",
-    subtitle: "E-Commerce & Gestión Técnica",
-    description: "Plataforma integral para mi marca de servicio técnico de PC. Incluye un sistema de gestión de clientes, seguimiento de reparaciones y una interfaz de usuario fluida inspirada en el ritmo y la velocidad.",
-    tags: ["React", "Tailwind", "Node.js", "PostgreSQL"],
-    link: "https://tubit.pc",
-    color: "#F8BBD0" // Rosa oscuro
-  },
-  electro: { // Asegúrate de que el ID coincida con tu nodo (electro o electroviale)
-    title: "electroviale",
-    subtitle: "Landing Page Corporativa",
-    description: "Sitio web profesional desarrollado para un negocio de servicios eléctricos. Optimizado para SEO, carga ultrarrápida y diseño responsive para captar clientes en dispositivos móviles.",
-    tags: ["Astro", "React", "Framer Motion", "Tailwind"],
-    link: "#",
-    color: "#FFF59D" // Amarillo pastel
-  },
-  rtek: {
-    title: "rtek.development",
-    subtitle: "Agencia de Software",
-    description: "Plataforma de servicios de desarrollo de software B2B enfocada en automatización de procesos y creación de herramientas digitales a medida para empresas.",
-    tags: ["Next.js", "TypeScript", "Prisma", "AWS"],
-    link: "#",
-    color: "#A7FFEB" // Menta fuerte
-  },
-  contact: {
-    title: "Contacto",
-    subtitle: "¿Hablamos?",
-    description: "Actualmente estoy disponible para nuevos desafíos, proyectos freelance o posiciones a tiempo completo. ¡Conectemos!",
-    tags: ["german.laste@email.com", "LinkedIn", "GitHub"],
-    link: "mailto:tu-email@gmail.com",
-    color: "#E0F2F1" // Menta pastel
-  }
-};
-
-// Variantes tipadas estrictamente para que TypeScript no tire error
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -55,7 +12,6 @@ const containerVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  // Quitamos el blur() por si tu versión de framer-motion era la que se quejaba de eso
   hidden: { opacity: 0, x: -20 },
   visible: { 
     opacity: 1, 
@@ -68,7 +24,7 @@ export default function ProjectModal() {
   const activeProject = usePortfolioStore((state) => state.activeProject);
   const setActiveProject = usePortfolioStore((state) => state.setActiveProject);
 
-  const data = activeProject ? projectsData[activeProject] : null;
+  const data = activeProject ? projectsInfo[activeProject] : null;
 
   return (
     <AnimatePresence>
@@ -168,34 +124,56 @@ export default function ProjectModal() {
                   </div>
                 </motion.div>
 
-                {/* BOTÓN CTA REACTIVO */}
-                {data.link && (
-                  <motion.div variants={itemVariants}>
+                {/* BOTONES CTA (Call To Action) */}
+                <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mt-8">
+                  
+                  {/* BOTÓN: VISITAR PROYECTO */}
+                  {data.link && (
                     <motion.a 
                       href={data.link} 
                       target="_blank" 
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="group relative inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 bg-slate-950 font-black text-white rounded-xl overflow-hidden shadow-xl"
+                      className="group relative flex items-center justify-center gap-3 px-8 py-4 bg-slate-950 font-black text-white rounded-xl overflow-hidden shadow-xl"
                     >
-                      {/* Fondo de color que se desliza al hacer hover */}
                       <span 
                         className="absolute inset-0 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-out"
                         style={{ backgroundColor: data.color }}
                       ></span>
-                      
                       <span className="relative z-10 tracking-widest uppercase text-sm group-hover:text-slate-950 transition-colors duration-300">
-                        Iniciar Proyecto
+                        Ver Proyecto
                       </span>
                       <span className="relative z-10 text-xl group-hover:text-slate-950 transition-colors duration-300">
                         »
                       </span>
                     </motion.a>
-                  </motion.div>
-                )}
-              </motion.div>
+                  )}
 
+                  {/* BOTÓN: GITHUB (Solo aparece si existe la propiedad 'github' en la data) */}
+                  {data.github && (
+                    <motion.a 
+                      href={data.github} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="group flex items-center justify-center gap-3 px-8 py-4 bg-transparent border-2 text-white rounded-xl transition-all hover:bg-white/5"
+                      style={{ borderColor: `${data.color}50` }}
+                    >
+                      {/* Icono de GitHub en SVG puro para no depender de librerías extra */}
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 transition-transform group-hover:scale-110" style={{ color: data.color }}>
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                      </svg>
+                      <span className="tracking-widest uppercase text-sm font-bold">
+                        Código
+                      </span>
+                    </motion.a>
+                  )}
+
+                </motion.div>
+
+              </motion.div>
             </div>
           </motion.div>
 

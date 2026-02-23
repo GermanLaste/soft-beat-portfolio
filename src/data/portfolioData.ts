@@ -111,15 +111,16 @@ export const projectNodes: Node[] = MY_PROJECTS.map((proj, index) => {
   };
 });
 
-// 🚀 MAGIA: Conecta los nodos automáticamente como una red
 export const projectEdges: Edge[] = MY_PROJECTS.map((proj, index) => {
   // Los primeros dos proyectos se conectan a la raíz. Los demás se conectan a la columna anterior.
   const sourceId = index < 2 ? 'proyectos-slider' : `proj-${MY_PROJECTS[index - 2].id}`;
+  const targetId = `proj-${proj.id}`;
 
   return { 
-    id: `edge-${proj.id}`, 
+    // Ahora el ID es único y describe exactamente la conexión (ej: edge-proyectos-slider-to-proj-tubit)
+    id: `edge-${sourceId}-to-${targetId}`, 
     source: sourceId, 
-    target: `proj-${proj.id}`, 
+    target: targetId, 
     animated: true, 
     style: { stroke: proj.color, strokeWidth: 4 } 
   };

@@ -51,43 +51,48 @@ export default function CanvasBoard() {
     setMousePos({ x, y });
   }, []);
 
-  // --- DESBLOQUEO DE PROYECTOS ---
+ // --- DESBLOQUEO DE PROYECTOS ---
   useEffect(() => {
     if (isProjectsUnlocked) {
-      setNodes((nds) => {
-        if (nds.find((n) => n.id === 'proj-tubit')) return nds; 
-        return [...nds, ...projectNodes];
+      
+      setNodes((currentNodes) => {
+        const uniqueNewNodes = projectNodes.filter(
+          (newNode) => !currentNodes.some((existingNode) => existingNode.id === newNode.id)
+        );
+        
+        if (uniqueNewNodes.length === 0) return currentNodes; 
+        
+        return [...currentNodes, ...uniqueNewNodes];
       });
-      setEdges((eds) => {
-        if (eds.find((e) => e.id === 'edge-p1')) return eds;
-        return [...eds, ...projectEdges];
+
+      setEdges((currentEdges) => {
+        const uniqueNewEdges = projectEdges.filter(
+          (newEdge) => !currentEdges.some((existingEdge) => existingEdge.id === newEdge.id)
+        );
+        
+        if (uniqueNewEdges.length === 0) return currentEdges;
+        
+        return [...currentEdges, ...uniqueNewEdges];
       });
+      
     }
   }, [isProjectsUnlocked, setNodes, setEdges]);
 
-  // --- GENERADOR DE NODOS DECORATIVOS INFINITOS ---
-  // --- GENERADOR DE NODOS DECORATIVOS (GHOST NOTES) ---
   useEffect(() => {
-    // Genera un nodo cada 1 segundo exacto (ajusta el ritmo aquí)
     const interval = setInterval(() => {
       setNodes((currentNodes) => {
         const decoNodes = currentNodes.filter((n) => n.type === 'decorative');
         
-        // Mantenemos un máximo de 6 en pantalla para que no se vea desordenado
-        if (decoNodes.length >= 1) return currentNodes;
+        if (decoNodes.length >= 2) return currentNodes;
 
         const uniqueId = `deco-${Date.now()}`;
         
-        // ÁREA DE JUEGO RESTRINGIDA: Aseguramos que caigan donde la cámara está mirando
-        // X: entre -100 y 1300 | Y: entre 50 y 600
         const randomX = Math.floor(Math.random() * 1400) - 100; 
         const randomY = Math.floor(Math.random() * 550) + 50;
         
-        // Paleta pastel brillante (Rosa, Menta, Lavanda, Amarillo suave)
         const hitColors = ['#FFD1DC', '#A7FFEB', '#E1BEE7', '#FFF59D'];
         const randomColor = hitColors[Math.floor(Math.random() * hitColors.length)];
         
-        // UX: Tamaños clickeables reales (entre 40px y 65px)
         const randomSize = 40 + Math.random() * 25;
 
         const newNode: Node = {

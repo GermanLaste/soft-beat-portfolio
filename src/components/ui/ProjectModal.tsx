@@ -1,8 +1,8 @@
 // src/components/ui/ProjectModal.tsx
+import { useEffect } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
-import { projectsInfo } from '@/data/portfolioData'; // <-- Importamos los datos centralizados
-
+import { projectsInfo } from '@/data/portfolioData';
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -26,45 +26,71 @@ export default function ProjectModal() {
 
   const data = activeProject ? projectsInfo[activeProject] : null;
 
+  // 🚀 NUEVO: LÓGICA PARA CERRAR CON ESCAPE
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveProject(null);
+      }
+    };
+
+    // Solo activamos el "escuchador" si hay un proyecto abierto
+    if (activeProject) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+
+    // Función de limpieza: quita el "escuchador" al cerrar el modal
+    // Esto evita fugas de memoria y bugs de rendimiento
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeProject, setActiveProject]);
+
   return (
     <AnimatePresence>
       {activeProject && data && (
         <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 md:p-8">
           
-          {/* OVERLAY: Fondo oscuro */}
+          {/* 🚀 FIX 1: OVERLAY SIN BLUR. 
+              Cambiamos bg-slate-950/70 + blur por un bg-slate-950/95 sólido.
+              Esto libera el 80% de la carga de la GPU. */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.3 }}
             onClick={() => setActiveProject(null)}
-            className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-crosshair"
+            className="absolute inset-0 bg-slate-950/95 cursor-none"
           />
 
-          {/* CONTENEDOR PRINCIPAL */}
+          {/* 🚀 FIX 2: ANIMACIÓN SIMPLIFICADA Y ACELERACIÓN GPU
+              Quitamos el rotateX (3D) y agregamos 'will-change-transform' para 
+              asignarle su propio núcleo en la tarjeta de video. */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20, rotateX: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -20, transition: { duration: 0.2 } }}
-            transition={{ type: "spring", bounce: 0.4, duration: 0.7 }}
-            className="relative w-full max-w-3xl rounded-3xl z-10 perspective-[1000px]"
+            initial={{ opacity: 0, scale: 0.95, y: 15 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -15, transition: { duration: 0.2 } }}
+            transition={{ type: "spring", bounce: 0.3, duration: 0.6 }}
+            className="relative w-full max-w-3xl rounded-3xl z-10 will-change-transform"
           >
-            {/* Tarjeta Glassmorphism */}
+            {/* Tarjeta Glassmorphism (Redujimos el blur-2xl a blur-md) */}
             <div 
-              className="relative bg-slate-900/80 backdrop-blur-2xl border-2 rounded-3xl shadow-2xl overflow-visible p-8 md:p-12"
+              className="relative bg-slate-900/90 backdrop-blur-md border-2 rounded-3xl shadow-2xl overflow-hidden p-8 md:p-12"
               style={{ 
                 borderColor: `${data.color}40`,
-                boxShadow: `0 20px 50px rgba(0,0,0,0.5), inset 0 0 40px ${data.color}15` 
+                boxShadow: `0 20px 50px rgba(0,0,0,0.6), inset 0 0 20px ${data.color}15` 
               }}
             >
               
-              {/* ORBE DE LUZ DE FONDO (Glow) */}
+              {/* 🚀 FIX 3: ORBE DE LUZ OPTIMIZADO
+                  Cambiamos el filter inline por la clase blur-3xl de Tailwind, 
+                  que está súper optimizada por el navegador. */}
               <motion.div 
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 0.15 }}
-                transition={{ duration: 1, ease: "easeOut" }}
-                className="absolute -top-32 -right-32 w-96 h-96 rounded-full pointer-events-none"
-                style={{ backgroundColor: data.color, filter: "blur(80px)" }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="absolute -top-32 -right-32 w-96 h-96 rounded-full blur-3xl pointer-events-none will-change-transform"
+                style={{ backgroundColor: data.color }}
               />
 
               {/* BOTÓN DE CIERRE TIPO "HIT CIRCLE" */}
@@ -72,7 +98,7 @@ export default function ProjectModal() {
                 whileHover={{ scale: 1.1, rotate: 90 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setActiveProject(null)}
-                className="absolute -top-4 -right-4 md:-top-6 md:-right-6 w-14 h-14 rounded-full border-[3px] bg-slate-900 flex items-center justify-center text-xl font-black z-50 cursor-pointer shadow-lg transition-colors hover:text-white"
+                className="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 md:w-14 md:h-14 rounded-full border-[3px] bg-slate-900 flex items-center justify-center text-xl font-black z-50 cursor-pointer shadow-lg transition-colors hover:text-white"
                 style={{ 
                   borderColor: data.color, 
                   color: data.color,

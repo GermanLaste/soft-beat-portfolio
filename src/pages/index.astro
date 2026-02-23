@@ -22,8 +22,17 @@ import MobileView from '../components/ui/MobileView.tsx';
 
  <div class="hidden xl:block w-full h-screen overflow-hidden bg-slate-950 font-sans text-slate-200 cursor-none selection:bg-pink-500/30 relative"> ```
     
-    <StartScreen client:only="react" />
-    <BGMPlayer client:only="react" />
+   <StartScreen client:only="react" />
+    
+    <div class="absolute inset-0 z-0 ...">
+      <ParticlesEffect client:only="react" />
+      <CanvasBoard client:only="react" />
+    </div>
+
+    <BGMPlayer client:idle /> <div class="pointer-events-auto absolute bottom-6 right-6 z-30">
+      <BottomLog client:idle /> </div>
+    
+    <ProjectModal client:idle />
     
     <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black">
       <ParticlesEffect client:only="react" />

@@ -41,12 +41,8 @@ export default function CustomCursor() {
   }, [cursorX, cursorY, isVisible]);
 
   return (
-    <motion.div
-      // * EDGE CASE: Responsividad (Móviles)
-      // Los cursores personalizados rompen la experiencia táctil. 
-      // Usamos 'hidden sm:block' para que solo exista en escritorio.
-      // 'pointer-events-none' evita que el círculo bloquee los clics en los nodos.
-      className="fixed top-0 left-0 w-8 h-8 rounded-full border-2 border-primary bg-primary/30 pointer-events-none z-[100] hidden sm:block backdrop-blur-[2px]"
+   <motion.div
+      className="fixed top-0 left-0 w-6 h-6 rounded-full border-2 border-pink-400 z-[999] pointer-events-none mix-blend-difference"
       style={{
         x: cursorXSpring,
         y: cursorYSpring,

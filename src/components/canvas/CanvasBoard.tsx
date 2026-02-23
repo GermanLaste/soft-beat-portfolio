@@ -1,3 +1,4 @@
+// src/components/canvas/CanvasBoard.tsx
 import { useMemo, useCallback, useEffect, useState } from 'react';
 import ReactFlow, { 
   Background,
@@ -13,6 +14,7 @@ import SliderEdge from './edges/SliderEdge';
 import HoldNode from './nodes/HoldNode';
 import HitCircle from './nodes/HitCircle';
 import SliderNode from './nodes/SliderNode';
+import DecorativeNode from './nodes/DecorativeNode'; // <-- Importamos el nuevo nodo
 import CameraController from './CameraController';
 
 import { initialNodes, initialEdges, projectNodes, projectEdges } from '@/data/portfolioData';
@@ -30,10 +32,12 @@ export default function CanvasBoard() {
 
   const playHitSound = useAudio('/sounds/hit-sound.mp3', 0.6); 
 
+  // Registramos el DecorativeNode en React Flow
   const nodeTypes = useMemo(() => ({ 
     hitCircle: HitCircle, 
     sliderNode: SliderNode,
-    holdNode: HoldNode
+    holdNode: HoldNode,
+    decorative: DecorativeNode 
   }), []);
   const edgeTypes = useMemo(() => ({ default: SliderEdge }), []);
 
@@ -47,6 +51,7 @@ export default function CanvasBoard() {
     setMousePos({ x, y });
   }, []);
 
+  // --- DESBLOQUEO DE PROYECTOS ---
   useEffect(() => {
     if (isProjectsUnlocked) {
       setNodes((nds) => {
@@ -60,8 +65,52 @@ export default function CanvasBoard() {
     }
   }, [isProjectsUnlocked, setNodes, setEdges]);
 
+  // --- GENERADOR DE NODOS DECORATIVOS INFINITOS ---
+  // --- GENERADOR DE NODOS DECORATIVOS (GHOST NOTES) ---
+  useEffect(() => {
+    // Genera un nodo cada 1 segundo exacto (ajusta el ritmo aquí)
+    const interval = setInterval(() => {
+      setNodes((currentNodes) => {
+        const decoNodes = currentNodes.filter((n) => n.type === 'decorative');
+        
+        // Mantenemos un máximo de 6 en pantalla para que no se vea desordenado
+        if (decoNodes.length >= 1) return currentNodes;
+
+        const uniqueId = `deco-${Date.now()}`;
+        
+        // ÁREA DE JUEGO RESTRINGIDA: Aseguramos que caigan donde la cámara está mirando
+        // X: entre -100 y 1300 | Y: entre 50 y 600
+        const randomX = Math.floor(Math.random() * 1400) - 100; 
+        const randomY = Math.floor(Math.random() * 550) + 50;
+        
+        // Paleta pastel brillante (Rosa, Menta, Lavanda, Amarillo suave)
+        const hitColors = ['#FFD1DC', '#A7FFEB', '#E1BEE7', '#FFF59D'];
+        const randomColor = hitColors[Math.floor(Math.random() * hitColors.length)];
+        
+        // UX: Tamaños clickeables reales (entre 40px y 65px)
+        const randomSize = 40 + Math.random() * 25;
+
+        const newNode: Node = {
+          id: uniqueId,
+          type: 'decorative',
+          position: { x: randomX, y: randomY },
+          // Colores más fuertes para que se vean bien
+          data: { size: randomSize, color: randomColor }, 
+          draggable: false,
+          selectable: false,
+          zIndex: -1 // <--- ESTO ES VITAL: Fuerza al nodo a estar en el fondo
+        };
+
+        return [...currentNodes, newNode];
+      });
+    }, 1000); // 1000ms = 1 beat por segundo
+
+    return () => clearInterval(interval);
+  }, [setNodes]);
+
   const handleNodeClick = useCallback((event: React.MouseEvent, node: Node) => {
     const projectId = node.data.projectId;
+    // Solo disparamos sonido fuerte y abrimos modal si es un proyecto principal
     if (projectId) {
       incrementCombo();
       setActiveProject(projectId);

@@ -8,30 +8,32 @@ export default function HitCircle({ data }: { data: any }) {
   const markProjectAsViewed = usePortfolioStore((state) => state.markProjectAsViewed);
   
   const isViewed = data.projectId && viewedProjects.has(data.projectId);
+  // Detectamos si es un proyecto verificando si tiene ID de proyecto y no es las secciones base
+  const isProject = data.projectId && !['about', 'contact'].includes(data.projectId);
 
-  const size = data.size || 150; 
+  // Escalar los proyectos un 30% extra
+  const size = isProject ? (data.size || 150) * 1.3 : (data.size || 150); 
   const color = data.color || '#FFD1DC'; 
-  // Ajusté ligeramente el tamaño de fuente para que se vea mejor en negrita oscura
   const labelSize = size > 200 ? 'text-3xl md:text-4xl' : 'text-xl md:text-2xl';
 
-  // Animación de pulso (solo si no ha sido visto)
+  // Resplandor potenciado si es un proyecto
+  const baseGlow = isProject 
+    ? `0 0 40px ${color}80, inset 0 0 20px ${color}50` 
+    : `0 0 20px ${color}40, inset 0 0 10px ${color}20`;
+  
+  const activeGlow = isProject
+    ? `0 0 80px ${color}, inset 0 0 40px ${color}80`
+    : `0 0 50px ${color}60, inset 0 0 30px ${color}40`;
+
   const pulseVariant: Variants = {
     attention: {
       scale: [1, 1.05, 1],
-      boxShadow: [
-        `0 0 40px ${color}40, inset 0 0 20px ${color}20`,
-        `0 0 70px ${color}60, inset 0 0 40px ${color}30`,
-        `0 0 40px ${color}40, inset 0 0 20px ${color}20`
-      ],
-      transition: {
-        duration: 2.5,
-        repeat: Infinity,
-        ease: "easeInOut"
-      }
+      boxShadow: [baseGlow, activeGlow, baseGlow],
+      transition: { duration: 2.5, repeat: Infinity, ease: "easeInOut" }
     },
     idle: {
       scale: 1,
-      boxShadow: `0 0 40px ${color}40, inset 0 0 20px ${color}20`,
+      boxShadow: baseGlow,
       transition: { duration: 0.5 }
     }
   };
@@ -50,30 +52,42 @@ export default function HitCircle({ data }: { data: any }) {
       variants={pulseVariant}
       initial="idle"
       animate={!isViewed ? "attention" : "idle"}
-      whileHover={{ scale: 1.08, transition: { duration: 0.2 } }}
+      // Animación Hover reforzada: Crece y engrosa el borde
+      whileHover={{ 
+        scale: 1.08, 
+        borderWidth: '6px', 
+        boxShadow: activeGlow,
+        transition: { type: "spring", stiffness: 300, damping: 15 } 
+      }}
       whileTap={{ scale: 0.95 }}
-      className="relative rounded-full flex items-center justify-center cursor-pointer border-[4px] backdrop-blur-md transition-colors pointer-events-auto z-10 group"
+      className="relative rounded-full flex flex-col items-center justify-center cursor-pointer backdrop-blur-md transition-colors pointer-events-auto z-10 group"
       style={{ 
         width: size, 
         height: size, 
         borderColor: color,
-        backgroundColor: `${color}25`, // Un poco más de opacidad en el fondo para ayudar al contraste
+        borderWidth: isProject ? '5px' : '4px', // Borde base más grueso para proyectos
+        backgroundColor: `${color}25`, 
       }}
     >
       <Handle type="target" position={Position.Left} className="opacity-0" />
       <Handle type="source" position={Position.Right} className="opacity-0" />
 
-      {/* Anillo interior decorativo */}
       <div 
-        className="absolute inset-3 rounded-full border-[2px] opacity-40 group-hover:opacity-60 transition-opacity"
+        className="absolute inset-3 rounded-full border-[2px] opacity-40 group-hover:opacity-80 transition-opacity"
         style={{ borderColor: color }}
       ></div>
 
-      {/* ETIQUETA DE TEXTO CORREGIDA */}
-      {/* Se cambió text-white por text-slate-900 para máximo contraste */}
-      <span className={`font-black text-slate-900 ${labelSize} tracking-tight text-center px-4 z-20 pointer-events-none select-none drop-shadow-sm`}>
-        {data.label}
-      </span>
+      <div className="flex flex-col items-center justify-center z-20 pointer-events-none select-none">
+        <span className={`font-black text-slate-900 ${labelSize} tracking-tight text-center px-4 drop-shadow-sm`}>
+          {data.label}
+        </span>
+        {/* Subtítulo dinámico para los proyectos */}
+        {data.subtitle && (
+          <span className="text-slate-800 text-sm font-bold opacity-75 mt-1 text-center px-2">
+            {data.subtitle}
+          </span>
+        )}
+      </div>
     </motion.div>
   );
 }

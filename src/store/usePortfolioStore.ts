@@ -41,7 +41,7 @@ export const usePortfolioStore = create<PortfolioState>((set) => ({
   hasStarted: false,
   isMuted: false,
   isBgPlaying: false,
-  bgVolume: 0.15,
+  bgVolume: 0.05,
   particleBurst: null,
   unlockedSections: { projects: false, contact: false },
   

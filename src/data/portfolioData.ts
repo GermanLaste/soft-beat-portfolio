@@ -1,17 +1,70 @@
 // src/data/portfolioData.ts
 import type { Node, Edge } from 'reactflow';
 
-// --- NODOS INICIALES ---
+// ============================================================================
+// 1. LA FÁBRICA DE PROYECTOS (El único lugar que vas a editar a partir de ahora)
+// ============================================================================
+// ============================================================================
+// 1. LA FÁBRICA DE PROYECTOS (El único lugar que vas a editar a partir de ahora)
+// ============================================================================
+export const MY_PROJECTS = [
+  {
+    id: 'tubit',
+    title: 'Tubit.PC',
+    subtitle: 'E-Commerce & Servicios',
+    description: 'Plataforma web integral para mi marca de servicio técnico de PC. Arquitectura construida para ser ultrarrápida, SEO-friendly y con una estética limpia.',
+    color: '#F8BBD0', // Rosa oscuro
+    tags: ['Astro', 'React', 'Tailwind CSS'],
+    link: 'https://tubit-web.vercel.app/', // Reemplazar con dominio real si tienes
+    github: 'https://github.com/GermanLaste/tubit.web',
+    size: 200
+  },
+  {
+    id: 'electro',
+    title: 'ElectroViale',
+    subtitle: 'Landing Page Corporativa',
+    description: 'Sitio web profesional desarrollado para un negocio de servicios eléctricos. Optimizado para captar clientes en dispositivos móviles con animaciones fluidas.',
+    color: '#FFF59D', // Amarillo pastel
+    tags: ['Astro', 'Tailwind CSS', 'Framer Motion'],
+    link: 'https://electroviale.com', // Reemplazar con dominio real si tienes
+    github: 'https://github.com/GermanLaste/ElectroViale',
+    size: 200
+  },
+  {
+    id: 'anime',
+    title: 'AnimeTierList',
+    subtitle: 'El sucesor de TierMaker',
+    description: 'Aplicación Full-Stack diseñada para superar las limitaciones de TierMaker. Soluciona el tedioso problema de la carga manual de imágenes consumiendo la API de Jikan (MyAnimeList) en tiempo real. Incluye un sistema drag-and-drop fluido y base de datos (Supabase) para guardar y compartir tus Tier Lists.',
+    color: '#B39DDB', // Violeta pastel
+    tags: ['React', 'Supabase', 'Jikan API', '@dnd-kit'],
+    link: 'https://animetierlist.vercel.app/', // Reemplazar con tu dominio real
+    github: 'https://github.com/GermanLaste/AnimeTierList',
+    size: 230
+  },
+  {
+    id: 'rtek',
+    title: 'Rtek Dev',
+    subtitle: 'Agencia de Software',
+    description: 'Plataforma de servicios B2B enfocada en automatización de procesos y creación de herramientas digitales a medida para empresas.',
+    color: '#A7FFEB', // Menta
+    tags: ['Next.js', 'TypeScript', 'Prisma'],
+    link: null,
+    github: null,
+    size: 260
+  }
+];
+
+// ============================================================================
+// 2. GENERADOR AUTOMÁTICO DE NODOS VISUALES (React Flow)
+// ============================================================================
+
 export const initialNodes: Node[] = [
   {
     id: 'sobre-mi',
     type: 'hitCircle',
     position: { x: -150, y: 50 }, 
     data: { 
-      label: 'Sobre Mí', 
-      projectId: 'about', 
-      size: 320, 
-      color: '#FFD1DC',
+      label: 'Sobre Mí', projectId: 'about', size: 320, color: '#FFD1DC',
       subtitle: 'Especialista en Automatización & Desarrollo Web' 
     },
     zIndex: 100
@@ -21,10 +74,7 @@ export const initialNodes: Node[] = [
     type: 'hitCircle',
     position: { x: -50, y: 500 }, 
     data: { 
-      label: 'Contacto', 
-      projectId: 'contact', 
-      size: 280, 
-      color: '#E0F2F1',
+      label: 'Contacto', projectId: 'contact', size: 280, color: '#E0F2F1',
       subtitle: '¿Hablamos?'
     }, 
     zIndex: 100
@@ -33,130 +83,77 @@ export const initialNodes: Node[] = [
     id: 'proyectos-slider',
     type: 'sliderNode',
     position: { x: 350, y: 300 }, 
-    data: { 
-      label: 'Proyectos', 
-      targetId: 'proj-tubit', 
-      color: '#E1BEE7' 
-    }, 
+    data: { label: 'Proyectos', targetId: `proj-${MY_PROJECTS[0].id}`, color: '#E1BEE7' }, 
     zIndex: 100
   }
 ];
 
-export const initialEdges: Edge[] = [];
+// 🚀 MAGIA: Calcula posiciones en grilla (Columnas) automáticamente
+export const projectNodes: Node[] = MY_PROJECTS.map((proj, index) => {
+  const column = Math.floor(index / 2); // 0, 0, 1, 1, 2, 2...
+  const row = index % 2; // 0, 1, 0, 1...
 
-// --- NODOS REVELADOS (Proyectos - Reorganizados para evitar solapamiento) ---
-export const projectNodes: Node[] = [
-  {
-    id: 'proj-tubit',
-    type: 'hitCircle',
-    position: { x: 750, y: 80 }, // Arriba, primer nivel
-    data: { 
-      label: 'Tubit.PC', 
-      projectId: 'tubit', 
-      size: 200, 
-      color: '#F8BBD0',
-      subtitle: 'E-Commerce' 
-    }, 
-    zIndex: 100
-  },
-  {
-    id: 'proj-electro',
-    type: 'hitCircle',
-    position: { x: 750, y: 520 }, // Abajo, primer nivel
-    data: { 
-      label: 'ElectroViale', 
-      projectId: 'electro', 
-      size: 200, 
-      color: '#FFF59D',
-      subtitle: 'Landing Page' 
-    }, 
-    zIndex: 100
-  },
-  {
-    id: 'proj-rtek',
-    type: 'hitCircle',
-    position: { x: 1200, y: 150 }, // Arriba a la derecha, segundo nivel
-    data: { 
-      label: 'Rtek Dev', 
-      projectId: 'rtek', 
-      size: 260, 
-      color: '#A7FFEB',
-      subtitle: 'Agencia de Software' 
-    }, 
-    zIndex: 100
-  },
-  {
-    id: 'proj-anime',
-    type: 'hitCircle',
-    position: { x: 1200, y: 580 }, // Abajo a la derecha, segundo nivel (Mucho espacio ahora)
-    data: { 
-      label: 'AnimeTierList', 
-      projectId: 'anime', 
-      size: 230, 
-      color: '#B39DDB', 
-      subtitle: 'App Drag & Drop' 
-    }, 
-    zIndex: 100
-  }
-];
+  const xPos = 750 + (column * 450); // Cada columna se mueve 450px a la derecha
+  const yPos = 80 + (row * 400) + (column * 70); // Desfase vertical en escalera
 
-// --- CONEXIONES (Generando un patrón de expansión fluido) ---
-export const projectEdges: Edge[] = [
-  { id: 'edge-p1', source: 'proyectos-slider', target: 'proj-tubit', animated: true, style: { stroke: '#F8BBD0', strokeWidth: 4 } },
-  { id: 'edge-p2', source: 'proyectos-slider', target: 'proj-electro', animated: true, style: { stroke: '#FFF59D', strokeWidth: 4 } },
-  { id: 'edge-p3', source: 'proj-tubit', target: 'proj-rtek', animated: true, style: { stroke: '#A7FFEB', strokeWidth: 4 } },
-  // Conectamos Electro con Anime
-  { id: 'edge-p4', source: 'proj-electro', target: 'proj-anime', animated: true, style: { stroke: '#B39DDB', strokeWidth: 4 } },
-  // Conectamos Rtek con Anime para cerrar la red visualmente
-  { id: 'edge-p5', source: 'proj-rtek', target: 'proj-anime', animated: true, style: { stroke: '#B39DDB', strokeWidth: 4 } },
-];
+  return {
+    id: `proj-${proj.id}`,
+    type: 'hitCircle',
+    position: { x: xPos, y: yPos },
+    data: { 
+      label: proj.title, 
+      projectId: proj.id, 
+      size: proj.size, 
+      color: proj.color,
+      subtitle: proj.subtitle 
+    }, 
+    zIndex: 100
+  };
+});
 
-// --- BASE DE DATOS DEL MODAL ---
-export const projectsInfo: Record<string, any> = {
+// 🚀 MAGIA: Conecta los nodos automáticamente como una red
+export const projectEdges: Edge[] = MY_PROJECTS.map((proj, index) => {
+  // Los primeros dos proyectos se conectan a la raíz. Los demás se conectan a la columna anterior.
+  const sourceId = index < 2 ? 'proyectos-slider' : `proj-${MY_PROJECTS[index - 2].id}`;
+
+  return { 
+    id: `edge-${proj.id}`, 
+    source: sourceId, 
+    target: `proj-${proj.id}`, 
+    animated: true, 
+    style: { stroke: proj.color, strokeWidth: 4 } 
+  };
+});
+
+// ============================================================================
+// 3. BASE DE DATOS DEL MODAL Y PREVIEW (Generada dinámicamente)
+// ============================================================================
+
+// Nodos estáticos
+const staticInfo = {
   about: { 
     title: "Sobre Mí", 
     subtitle: "Especialista en Automatización & Desarrollo Web", 
     description: "Soy un desarrollador apasionado por crear interfaces inmersivas y sistemas eficientes. Me especializo en ecosistemas JavaScript/TypeScript y disfruto resolviendo problemas complejos de automatización y rendimiento.",
     tags: ["React", "Node.js", "Python", "Automatización"], 
-    link: null,
     color: "#FFD1DC" 
-  },
-  tubit: { 
-    title: "tubit.pc", 
-    subtitle: "E-Commerce", 
-    color: "#F8BBD0", 
-    tags: ["React", "Tailwind", "Node.js"],
-    link: null // O tu link si lo tienes
-  },
-  electro: { 
-    title: "ElectroViale", 
-    subtitle: "Landing Page", 
-    color: "#FFF59D", 
-    tags: ["Astro", "Framer Motion"],
-    link: "https://electroviale.com" // Ejemplo
-  },
-  rtek: { 
-    title: "Rtek Dev", 
-    subtitle: "Agencia de Software", 
-    color: "#A7FFEB", 
-    tags: ["Next.js", "Prisma"],
-    link: null
-  },
-  anime: { 
-    title: "AnimeTierList", 
-    subtitle: "Aplicación Interactiva DND", 
-    description: "Plataforma Full-Stack para crear, guardar y compartir Tier Lists. Implementa un sistema de drag-and-drop súper fluido usando @dnd-kit y almacenamiento de datos persistente en Supabase.",
-    color: "#B39DDB", 
-    tags: ["React", "Supabase", "Tailwind CSS", "DND-Kit"],
-    // ¡AQUÍ ESTÁ EL ENLACE AL MODAL!
-    link: "https://github.com/GermanLaste/AnimeTierList",
-    github: "https://github.com/GermanLaste/AnimeTierList"
   },
   contact: { 
     title: "Contacto", 
     subtitle: "¿Hablamos?", 
+    description: "Actualmente estoy disponible para nuevos desafíos, proyectos freelance o posiciones a tiempo completo. ¡Conectemos a través de LinkedIn o envíame un correo!",
     color: "#E0F2F1", 
-    tags: ["Email", "LinkedIn"],
-    link: null
+    tags: ["german.laste@email.com", "LinkedIn", "GitHub"] // Cambia tu correo si quieres
   }
 };
+
+// 🚀 MAGIA: Combina la info estática con el mapeo de tus proyectos
+export const projectsInfo: Record<string, any> = {
+  ...staticInfo,
+  ...MY_PROJECTS.reduce((acc, proj) => {
+    acc[proj.id] = proj; // Transforma el array en un objeto indexado por ID
+    return acc;
+  }, {} as Record<string, any>)
+};
+
+export const initialEdges: Edge[] = [];

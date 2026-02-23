@@ -9,12 +9,18 @@ import TopBar from '../components/ui/TopBar.tsx';
 import BottomLog from '../components/ui/BottomLog.tsx';
 import BGMPlayer from '../components/audio/BGMPlayer.tsx';
 import StartScreen from '../components/ui/StartScreen.tsx';
-// 1. AQUI IMPORTAMOS LA PREVIEW
 import ProjectPreview from '../components/ui/ProjectPreview.tsx'; 
+
+// Importamos la nueva vista móvil
+import MobileView from '../components/ui/MobileView.tsx';
 ---
 
-<Layout title="German Laste | Soft Beat Flow">
-  <div class="w-full h-screen overflow-hidden bg-slate-950 font-sans text-slate-200 cursor-none md:cursor-none selection:bg-pink-500/30 relative">
+<Layout title="German Laste | Full-Stack Developer">
+  
+  <div class="block xl:hidden"> <MobileView client:load />
+  </div>
+
+ <div class="hidden xl:block w-full h-screen overflow-hidden bg-slate-950 font-sans text-slate-200 cursor-none selection:bg-pink-500/30 relative"> ```
     
     <StartScreen client:only="react" />
     <BGMPlayer client:only="react" />
@@ -42,7 +48,6 @@ import ProjectPreview from '../components/ui/ProjectPreview.tsx';
 
     <div class="pointer-events-auto relative z-50">
       <ProjectModal client:only="react" />
-      
       <ProjectPreview client:only="react" />
     </div>
     
@@ -51,4 +56,5 @@ import ProjectPreview from '../components/ui/ProjectPreview.tsx';
 
     <CustomCursor client:only="react" />
   </div>
+
 </Layout>

@@ -138,6 +138,11 @@ export default function CanvasBoard() {
           nodeTypes={nodeTypes}
           edgeTypes={edgeTypes}
           
+          // --- MAGIA RESPONSIVE ---
+          // Esto auto-escala y centra el mapa entero dependiendo del monitor
+          fitView
+          fitViewOptions={{ padding: 0.15, minZoom: 0.2, maxZoom: 1.2 }}
+          
           panOnDrag={false}          
           panOnScroll={false}         
           zoomOnScroll={false}       

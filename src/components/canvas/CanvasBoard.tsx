@@ -1,4 +1,4 @@
-import { useMemo, useCallback, useEffect } from 'react';
+import { useMemo, useCallback, useEffect, useState } from 'react';
 import ReactFlow, { 
   Background,
   BackgroundVariant,
@@ -13,7 +13,7 @@ import SliderEdge from './edges/SliderEdge';
 import HoldNode from './nodes/HoldNode';
 import HitCircle from './nodes/HitCircle';
 import SliderNode from './nodes/SliderNode';
-import CameraController from './CameraController'; // <-- Importamos el controlador
+import CameraController from './CameraController';
 
 import { initialNodes, initialEdges, projectNodes, projectEdges } from '@/data/portfolioData';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
@@ -36,6 +36,16 @@ export default function CanvasBoard() {
     holdNode: HoldNode
   }), []);
   const edgeTypes = useMemo(() => ({ default: SliderEdge }), []);
+
+  // --- LÓGICA DE PARALLAX ---
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    // Desplazamiento sutil (max ~15px) para dar sensación 3D sin marear ni perder elementos
+    const x = (e.clientX / window.innerWidth - 0.5) * 15;
+    const y = (e.clientY / window.innerHeight - 0.5) * 15;
+    setMousePos({ x, y });
+  }, []);
 
   useEffect(() => {
     if (isProjectsUnlocked) {
@@ -61,43 +71,51 @@ export default function CanvasBoard() {
   }, [incrementCombo, setActiveProject, triggerParticleBurst, playHitSound]);
 
   return (
-    <div className="w-full h-full bg-background relative cursor-crosshair overflow-hidden">
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onNodeClick={handleNodeClick}
-        nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-        
-        // RESTRICCIÓN TOTAL: El usuario no puede mover el mapa
-        panOnDrag={false}          
-        panOnScroll={false}         
-        zoomOnScroll={false}       
-        zoomOnPinch={false}        
-        zoomOnDoubleClick={false}  
-        nodesDraggable={false}     
-        nodesConnectable={false}   
-        
-        proOptions={{ hideAttribution: true }} 
+    <div 
+      className="w-full h-full bg-background relative cursor-crosshair overflow-hidden"
+      onMouseMove={handleMouseMove}
+    >
+      <motion.div
+        className="w-full h-full"
+        animate={{ x: mousePos.x, y: mousePos.y }}
+        transition={{ type: "spring", stiffness: 40, damping: 25, mass: 0.5 }}
       >
-        <CameraController /> {/* <-- Inyectamos la lógica de cámara aquí */}
-        
-        <Background 
-          variant={BackgroundVariant.Dots} 
-          gap={24} 
-          size={2} 
-          color="#334155" 
-          style={{ backgroundColor: 'transparent' }} 
-        />
-      </ReactFlow>
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          onNodeClick={handleNodeClick}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+          
+          panOnDrag={false}          
+          panOnScroll={false}         
+          zoomOnScroll={false}       
+          zoomOnPinch={false}        
+          zoomOnDoubleClick={false}  
+          nodesDraggable={false}     
+          nodesConnectable={false}   
+          
+          proOptions={{ hideAttribution: true }} 
+        >
+          <CameraController /> 
+          
+          <Background 
+            variant={BackgroundVariant.Dots} 
+            gap={24} 
+            size={2} 
+            color="#334155" 
+            style={{ backgroundColor: 'transparent' }} 
+          />
+        </ReactFlow>
+      </motion.div>
 
       {isProjectsUnlocked && (
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 1.5 }} // Aparece después de que termina el zoom out
+          transition={{ duration: 0.5, delay: 1.5 }} 
           className="absolute bottom-12 right-12 flex items-center gap-3 text-pink-400 font-bold z-40 pointer-events-none drop-shadow-[0_0_10px_rgba(244,143,177,0.8)]"
         >
           <span className="uppercase tracking-widest text-sm bg-slate-900/80 px-4 py-2 rounded-full border border-pink-400/30 backdrop-blur-sm">

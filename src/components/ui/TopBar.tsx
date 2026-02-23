@@ -8,59 +8,52 @@ export default function TopBar() {
   const setBgVolume = usePortfolioStore((state) => state.setBgVolume);
 
   return (
-    <header className="h-14 bg-slate-900/60 backdrop-blur-md border border-white/10 flex items-center justify-between px-6 z-40 shadow-[0_0_30px_rgba(0,0,0,0.5)] rounded-full gap-8">
-      
-      {/* IZQUIERDA: Logo / Status */}
-      <div className="flex items-center gap-4">
-        <div className="w-3 h-3 rounded-full bg-green-400 animate-pulse shadow-[0_0_10px_rgba(74,222,128,0.8)]"></div>
-        <span className="font-mono text-xs uppercase tracking-widest text-slate-300">
-          System <span className="text-white font-bold">Online</span>
-        </span>
+<header className="absolute top-6 right-6 bg-slate-900/50 backdrop-blur-xl border border-white/10 flex items-center gap-6 px-6 py-3 z-40 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.3)]">      
+      {/* IZQUIERDA: Enlaces Profesionales */}
+      <div className="flex items-center gap-6">
+        <a href="https://github.com/tu-usuario" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white text-[11px] font-bold uppercase tracking-widest transition-colors">
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/tu-usuario" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-[#A7FFEB] text-[11px] font-bold uppercase tracking-widest transition-colors">
+          LinkedIn
+        </a>
+        <div className="h-3 w-px bg-white/20"></div>
+        <a href="/cv.pdf" download className="text-pink-400 hover:text-pink-300 text-[11px] font-bold uppercase tracking-widest transition-colors flex items-center gap-1">
+          Descargar CV <span className="text-lg leading-none">↓</span>
+        </a>
       </div>
 
-      {/* DERECHA: Reproductor de Audio Integrado */}
-      <div className="flex items-center gap-6 bg-black/20 px-6 py-2 rounded-full border border-white/5">
-        
-        {/* Ecualizador Visual (Palpita con la música) */}
-        <div className="flex items-end gap-1 h-4">
-          {[1, 2, 3, 4].map((i) => (
-            <motion.div
-              key={i}
-              className="w-1 bg-pink-400 rounded-t-sm"
-              animate={{ 
-                height: isBgPlaying ? ["20%", "100%", "40%", "80%", "20%"] : "20%" 
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 0.5 + (i * 0.1), // Desfasaje para que parezca aleatorio
-                ease: "easeInOut"
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Botón Play/Pause */}
-        <button 
-          onClick={toggleBgMusic}
-          className="text-white hover:text-pink-400 transition-colors font-bold text-sm tracking-wider w-16 text-left"
-        >
-          {isBgPlaying ? 'PAUSE' : 'PLAY'}
-        </button>
-
-        {/* Slider de Volumen */}
-        <div className="flex items-center gap-2 group">
-          <span className="text-xs text-slate-500 group-hover:text-pink-300 transition-colors">VOL</span>
+      {/* DERECHA: Reproductor y Estado */}
+      <div className="flex items-center gap-6">
+        {/* Slider de Volumen Sutil */}
+        <div className="hidden md:flex items-center gap-2 group">
+          <span className="text-[9px] text-slate-500 group-hover:text-pink-300 font-bold tracking-widest transition-colors uppercase">Vol</span>
           <input 
-            type="range" 
-            min="0" 
-            max="1" 
-            step="0.01" 
-            value={bgVolume}
+            type="range" min="0" max="1" step="0.01" value={bgVolume}
             onChange={(e) => setBgVolume(parseFloat(e.target.value))}
-            className="w-24 h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-pink-400"
+            className="w-16 h-1 bg-slate-800 rounded-full appearance-none cursor-pointer accent-pink-400"
           />
         </div>
 
+        {/* Reproductor Visual */}
+        <div 
+          onClick={toggleBgMusic}
+          className="flex items-center gap-3 bg-white/5 hover:bg-white/10 px-4 py-1.5 rounded-full border border-white/10 cursor-pointer transition-colors"
+        >
+          <div className="flex items-end gap-[2px] h-3">
+            {[1, 2, 3, 4].map((i) => (
+              <motion.div
+                key={i}
+                className="w-[3px] bg-pink-400 rounded-t-sm"
+                animate={{ height: isBgPlaying ? ["20%", "100%", "30%", "80%", "20%"] : "20%" }}
+                transition={{ repeat: Infinity, duration: 0.4 + (i * 0.1), ease: "easeInOut" }}
+              />
+            ))}
+          </div>
+          <span className="text-white font-bold text-[10px] tracking-widest uppercase">
+            {isBgPlaying ? 'BGM On' : 'BGM Off'}
+          </span>
+        </div>
       </div>
     </header>
   );

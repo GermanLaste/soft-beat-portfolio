@@ -1,49 +1,48 @@
 import type { Node, Edge } from 'reactflow';
 
-// --- NODOS INICIALES (Más compactos) ---
+// --- NODOS INICIALES (Escalados para máxima visibilidad) ---
 export const initialNodes: Node[] = [
   {
     id: 'sobre-mi',
     type: 'hitCircle',
-    position: { x: 50, y: 150 }, // Arriba a la izquierda
-    data: { label: 'Sobre Mí', projectId: 'about', size: 220, color: '#FFD1DC' }, // Rosa
+    position: { x: -150, y: 50 }, // Desplazado a la izquierda
+    data: { label: 'Sobre Mí', projectId: 'about', size: 320, color: '#FFD1DC' }, // Rosa pastel
   },
   {
     id: 'contacto',
     type: 'hitCircle',
-    position: { x: 50, y: 450 }, // Abajo a la izquierda
-    data: { label: 'Contacto', projectId: 'contact', size: 220, color: '#E0F2F1' }, // Menta
+    position: { x: -50, y: 500 }, // Abajo a la izquierda
+    data: { label: 'Contacto', projectId: 'contact', size: 280, color: '#E0F2F1' }, // Menta pastel
   },
   {
     id: 'proyectos-slider',
     type: 'sliderNode',
-    position: { x: 350, y: 300 }, // En el centro, uniendo los dos
-    // Le pasamos un color Lavanda para que el slider combine
-    data: { label: 'Proyectos', targetId: 'proj-tubit', color: '#E1BEE7' }, 
+    position: { x: 350, y: 300 }, // Centro-derecha
+    data: { label: 'Proyectos', targetId: 'proj-tubit', color: '#E1BEE7' }, // Lavanda
   }
 ];
 
 export const initialEdges: Edge[] = [];
 
-// --- NODOS REVELADOS (Más cerca del centro) ---
+// --- NODOS REVELADOS (Proyectos) ---
 export const projectNodes: Node[] = [
   {
     id: 'proj-tubit',
     type: 'hitCircle',
-    position: { x: 750, y: 150 }, // Cerca del slider
-    data: { label: 'Tubit.PC', projectId: 'tubit', size: 180, color: '#F8BBD0' }, // Rosa oscuro pastel
+    position: { x: 850, y: 100 }, 
+    data: { label: 'Tubit.PC', projectId: 'tubit', size: 200, color: '#F8BBD0' }, 
   },
   {
     id: 'proj-electro',
     type: 'hitCircle',
-    position: { x: 750, y: 450 },
-    data: { label: 'ElectroViale', projectId: 'electro', size: 180, color: '#FFF59D' }, // Amarillo pastel
+    position: { x: 800, y: 450 },
+    data: { label: 'ElectroViale', projectId: 'electro', size: 200, color: '#FFF59D' }, 
   },
   {
     id: 'proj-rtek',
     type: 'hitCircle',
-    position: { x: 1050, y: 300 }, // Cierra la constelación en punta
-    data: { label: 'Rtek Dev', projectId: 'rtek', size: 240, color: '#A7FFEB' }, // Menta fuerte
+    position: { x: 1200, y: 280 }, 
+    data: { label: 'Rtek Dev', projectId: 'rtek', size: 260, color: '#A7FFEB' }, 
   }
 ];
 

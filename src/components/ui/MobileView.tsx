@@ -1,4 +1,3 @@
-// src/components/ui/MobileView.tsx
 import { MY_PROJECTS, projectsInfo } from '@/data/portfolioData';
 
 export default function MobileView() {
@@ -21,7 +20,6 @@ export default function MobileView() {
           {about.description}
         </p>
 
-        {/* 🚀 NUEVO: AVISO DE EXPERIENCIA DE ESCRITORIO */}
         <div className="bg-pink-500/10 border border-pink-500/30 rounded-xl p-4 flex items-start gap-3 shadow-lg">
           <span className="text-lg leading-none mt-0.5">✨</span>
           <div>
@@ -40,11 +38,11 @@ export default function MobileView() {
             <a href="https://github.com/GermanLaste" target="_blank" rel="noreferrer" className="flex-1 bg-slate-900 border border-slate-800 text-center py-3 rounded-xl text-slate-300 font-bold text-xs uppercase tracking-wider active:bg-slate-800">
               GitHub
             </a>
-            <a href="https://linkedin.com/in/german-laste/" target="_blank" rel="noreferrer" className="flex-1 bg-slate-900 border border-slate-800 text-center py-3 rounded-xl text-[#A7FFEB] font-bold text-xs uppercase tracking-wider active:bg-slate-800">
+            <a href="https://www.linkedin.com/in/german-laste/" target="_blank" rel="noreferrer" className="flex-1 bg-slate-900 border border-slate-800 text-center py-3 rounded-xl text-[#A7FFEB] font-bold text-xs uppercase tracking-wider active:bg-slate-800">
               LinkedIn
             </a>
           </div>
-          <a href="/cv.pdf" download className="w-full bg-pink-500 text-white text-center py-3.5 rounded-xl font-black uppercase tracking-widest text-xs shadow-lg active:scale-95 transition-transform">
+          <a href="/CV-GermánLaste.pdf_2025_11_28.pdf" download className="w-full bg-pink-500 text-white text-center py-3.5 rounded-xl font-black uppercase tracking-widest text-xs shadow-lg active:scale-95 transition-transform">
             Descargar CV ↓
           </a>
         </div>

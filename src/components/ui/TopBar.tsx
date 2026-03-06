@@ -8,17 +8,17 @@ export default function TopBar() {
   const setBgVolume = usePortfolioStore((state) => state.setBgVolume);
 
   return (
-<header className="absolute top-6 right-6 bg-slate-900/50 backdrop-blur-xl border border-white/10 flex items-center gap-6 px-6 py-3 z-40 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.3)]">      
+    <header className="absolute top-6 right-6 bg-slate-900/50 backdrop-blur-xl border border-white/10 flex items-center gap-6 px-6 py-3 z-40 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.3)]">      
       {/* IZQUIERDA: Enlaces Profesionales */}
       <div className="flex items-center gap-6">
-        <a href="https://github.com/tu-usuario" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white text-[11px] font-bold uppercase tracking-widest transition-colors">
+        <a href="https://github.com/GermanLaste" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white text-[11px] font-bold uppercase tracking-widest transition-colors">
           GitHub
         </a>
-        <a href="https://linkedin.com/in/tu-usuario" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-[#A7FFEB] text-[11px] font-bold uppercase tracking-widest transition-colors">
+        <a href="https://www.linkedin.com/in/german-laste/" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-[#A7FFEB] text-[11px] font-bold uppercase tracking-widest transition-colors">
           LinkedIn
         </a>
         <div className="h-3 w-px bg-white/20"></div>
-        <a href="/cv.pdf" download className="bg-pink-400 hover:bg-pink-300 text-white text-[11px] font-black uppercase tracking-widest transition-all duration-300 flex items-center gap-2 px-6 py-2.5 rounded-full shadow-[0_4px_15px_rgba(244,143,177,0.4)] hover:shadow-[0_6px_25px_rgba(244,143,177,0.7)] hover:-translate-y-1">
+        <a href="/CV-GermánLaste.pdf_2025_11_28.pdf" download className="bg-pink-400 hover:bg-pink-300 text-white text-[11px] font-black uppercase tracking-widest transition-all duration-300 flex items-center gap-2 px-6 py-2.5 rounded-full shadow-[0_4px_15px_rgba(244,143,177,0.4)] hover:shadow-[0_6px_25px_rgba(244,143,177,0.7)] hover:-translate-y-1">
           Descargar CV <span className="text-lg leading-none font-normal">↓</span>
         </a>
       </div>

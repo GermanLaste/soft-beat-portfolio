@@ -24,7 +24,7 @@ export default function HUD() {
     <div className="w-full h-full bg-slate-950/30 backdrop-blur-sm border-r border-white/10 z-30 flex flex-col justify-between p-8 pointer-events-auto shadow-[10px_0_30px_rgba(0,0,0,0.3)]">
       
       {/* HEADER: Identidad (Player Profile) */}
-      <div className="space-y-6"> {/* Cambié space-y-4 a space-y-6 para que respire más */}
+      <div className="space-y-6">
         <div>
           <h1 className="text-4xl font-black text-white tracking-tighter drop-shadow-md">German Laste</h1>
           <div className="flex items-center gap-3 mt-1">
@@ -37,12 +37,10 @@ export default function HUD() {
         <div className="grid grid-cols-2 gap-2">
           <div className="bg-white/5 border border-white/10 rounded-lg p-3">
             <p className="text-slate-500 text-[9px] font-bold uppercase tracking-widest">Stack Principal</p>
-            {/* UX: Texto más blanco y grueso para mejor contraste */}
             <p className="text-slate-100 text-sm font-extrabold mt-1 tracking-wide drop-shadow-sm">React & Node.js</p>
           </div>
           <div className="bg-white/5 border border-white/10 rounded-lg p-3">
             <p className="text-slate-500 text-[9px] font-bold uppercase tracking-widest">Especialidad</p>
-            {/* UX: Mantenemos el acento cyan brillante */}
             <p className="text-[#A7FFEB] text-sm font-extrabold mt-1 tracking-wide drop-shadow-sm">Automatización</p>
           </div>
         </div>
@@ -59,7 +57,7 @@ export default function HUD() {
               GitHub
             </a>
             <a 
-              href="https://linkedin.com/in/germanlaste" 
+              href="https://www.linkedin.com/in/german-laste/" 
               target="_blank" 
               rel="noreferrer" 
               className="flex-1 bg-slate-800/80 hover:bg-[#A7FFEB]/10 text-slate-300 hover:text-[#A7FFEB] text-center py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors border border-slate-700/50"
@@ -68,7 +66,7 @@ export default function HUD() {
             </a>
           </div>
           <a 
-            href="/cv.pdf" 
+            href="/CV-GermánLaste.pdf_2025_11_28.pdf" 
             download 
             className="w-full bg-pink-400 hover:bg-pink-300 text-white text-center py-3 rounded-xl font-black uppercase tracking-widest text-xs transition-all shadow-[0_4px_15px_rgba(244,143,177,0.3)] hover:shadow-[0_6px_20px_rgba(244,143,177,0.6)] hover:-translate-y-1"
           >

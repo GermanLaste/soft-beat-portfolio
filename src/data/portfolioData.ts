@@ -45,11 +45,11 @@ export const MY_PROJECTS = [
     id: 'rtek',
     title: 'Rtek Dev',
     subtitle: 'Agencia de Software',
-    description: 'Plataforma de servicios B2B enfocada en automatización de procesos y creación de herramientas digitales a medida para empresas.',
+    description: 'Plataforma de servicios B2B enfocada en automatización de procesos y creación de herramientas digitales a medida para empresas. Cuenta con dominio propio adquirido y se encuentra desplegado en la nube.',
     color: '#A7FFEB', // Menta
-    tags: ['Next.js', 'TypeScript', 'Prisma'],
-    link: null,
-    github: null,
+    tags: ['JavaScript', 'Tailwind CSS'],
+    link: 'https://rtek.online/',
+    github: 'https://github.com/GermanLaste/rtek-web',
     size: 260
   }
 ];

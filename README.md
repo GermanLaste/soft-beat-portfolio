@@ -1,43 +1,50 @@
-# Astro Starter Kit: Minimal
+# German Laste · Portfolio
+
+[Ver el portfolio](https://portfolio-germanlaste.vercel.app/) · [Proyectos](https://portfolio-germanlaste.vercel.app/#proyectos) · [Contacto](https://portfolio-germanlaste.vercel.app/#contacto)
+
+![Buenos Aires al atardecer en pixel art](src/assets/ciudad.png)
+
+Portfolio en español construido con Astro. Hilván y TuBit incluyen capturas y enlaces al código que resuelve un problema concreto. La versión mini de Web Synth se puede tocar desde la portada con el teclado, el mouse o la pantalla táctil.
+
+## Editar
+
+Para cambiar el contenido, empezá por [src/data/portfolioData.ts](src/data/portfolioData.ts).
+
+| Qué querés cambiar | Dónde editar |
+| --- | --- |
+| Nombre, presentación, ubicación y contacto | `profile` |
+| Tarjetas y fichas de los proyectos | `featured` |
+| Enlaces adicionales | `moreProjects` |
+| Menú, orden de las secciones y pie | `src/pages/index.astro` |
+| Portada y botones | `src/components/Hero.astro` |
+| Capturas y contenido interactivo de las fichas | `src/components/Projects.astro` |
+| Colores y tamaños | `src/styles/global.css` |
+| Gato, reloj, menú y portapapeles | `src/scripts/main.js` |
+| Mini sintetizador | `src/scripts/synth.js` y `src/styles/synth.css` |
+| Dominio y vista previa para redes | `astro.config.mjs` y `src/layouts/Layout.astro` |
+
+Los identificadores de los proyectos vinculan las tarjetas con sus fichas. Si cambiás `web-synth`, revisá también el botón de la portada. La ilustración `src/assets/talleres.png` tiene tres franjas y cada tarjeta selecciona la suya mediante el campo `art`.
+
+## Probar en tu computadora
+
+Con Node.js 24 y npm, abrí la terminal en la carpeta del proyecto y ejecutá estos comandos.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Abrí la dirección local que muestra la terminal. Guardá los cambios en los archivos fuente para verlos en el navegador.
 
-## 🚀 Project Structure
+## Compilar y revisar
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+La compilación genera el sitio estático en `dist/` y optimiza las imágenes. Los archivos de `dist/` se regeneran en cada compilación. En Vercel, el proyecto usa Astro con el directorio de salida `dist`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Antes de publicar, probá el menú en celular, las tres fichas, el teclado del synth, el enlace de contacto y la copia del correo.
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Las tipografías se sirven localmente. Sus licencias están en [public/fonts](public/fonts). Las capturas corresponden a [Hilván](https://github.com/GermanLaste/Hilvan-Open) y [TuBit](https://github.com/GermanLaste/tubit.web).

@@ -1,160 +1,74 @@
-// src/data/portfolioData.ts
-import type { Node, Edge } from 'reactflow';
-
-// ============================================================================
-// 1. LA FÁBRICA DE PROYECTOS (El único lugar que vas a editar a partir de ahora)
-// ============================================================================
-// ============================================================================
-// 1. LA FÁBRICA DE PROYECTOS (El único lugar que vas a editar a partir de ahora)
-// ============================================================================
-export const MY_PROJECTS = [
-  {
-    id: 'tubit',
-    title: 'Tubit.PC',
-    subtitle: 'E-Commerce & Servicios',
-    description: 'Plataforma web integral para mi marca de servicio técnico de PC. Arquitectura construida para ser ultrarrápida, SEO-friendly y con una estética limpia.',
-    color: '#F8BBD0', // Rosa oscuro
-    tags: ['Astro', 'React', 'Tailwind CSS'],
-    link: 'https://tubit-web.vercel.app/', // Reemplazar con dominio real si tienes
-    github: 'https://github.com/GermanLaste/tubit.web',
-    size: 200
-  },
-  {
-    id: 'electro',
-    title: 'ElectroViale',
-    subtitle: 'Landing Page Corporativa',
-    description: 'Sitio web profesional desarrollado para un negocio de servicios eléctricos. Optimizado para captar clientes en dispositivos móviles con animaciones fluidas.',
-    color: '#FFF59D', // Amarillo pastel
-    tags: ['Astro', 'Tailwind CSS', 'Framer Motion'],
-    link: 'https://electroviale.com', // Reemplazar con dominio real si tienes
-    github: 'https://github.com/GermanLaste/ElectroViale',
-    size: 200
-  },
-  {
-    id: 'anime',
-    title: 'AnimeTierList',
-    subtitle: 'El sucesor de TierMaker',
-    description: 'Aplicación Full-Stack diseñada para superar las limitaciones de TierMaker. Soluciona el tedioso problema de la carga manual de imágenes consumiendo la API de Jikan (MyAnimeList) en tiempo real. Incluye un sistema drag-and-drop fluido y base de datos (Supabase) para guardar y compartir tus Tier Lists.',
-    color: '#B39DDB', // Violeta pastel
-    tags: ['React', 'Supabase', 'Jikan API', '@dnd-kit'],
-    link: 'https://animetierlist.vercel.app/', // Reemplazar con tu dominio real
-    github: 'https://github.com/GermanLaste/AnimeTierList',
-    size: 230
-  },
-  {
-    id: 'rtek',
-    title: 'Rtek Dev',
-    subtitle: 'Agencia de Software',
-    description: 'Plataforma de servicios B2B enfocada en automatización de procesos y creación de herramientas digitales a medida para empresas. Cuenta con dominio propio adquirido y se encuentra desplegado en la nube.',
-    color: '#A7FFEB', // Menta
-    tags: ['JavaScript', 'Tailwind CSS'],
-    link: 'https://rtek.online/',
-    github: 'https://github.com/GermanLaste/rtek-web',
-    size: 260
-  }
-];
-
-// ============================================================================
-// 2. GENERADOR AUTOMÁTICO DE NODOS VISUALES (React Flow)
-// ============================================================================
-
-export const initialNodes: Node[] = [
-  {
-    id: 'sobre-mi',
-    type: 'hitCircle',
-    position: { x: -150, y: 50 }, 
-    data: { 
-      label: 'Sobre Mí', projectId: 'about', size: 320, color: '#FFD1DC',
-      subtitle: 'Especialista en Automatización & Desarrollo Web' 
-    },
-    zIndex: 100
-  },
-  {
-    id: 'contacto',
-    type: 'hitCircle',
-    position: { x: -50, y: 500 }, 
-    data: { 
-      label: 'Contacto', projectId: 'contact', size: 280, color: '#E0F2F1',
-      subtitle: '¿Hablamos?'
-    }, 
-    zIndex: 100
-  },
-  {
-    id: 'proyectos-slider',
-    type: 'sliderNode',
-    position: { x: 350, y: 300 }, 
-    data: { label: 'Proyectos', targetId: `proj-${MY_PROJECTS[0].id}`, color: '#E1BEE7' }, 
-    zIndex: 100
-  }
-];
-
-// 🚀 MAGIA: Calcula posiciones en grilla (Columnas) automáticamente
-export const projectNodes: Node[] = MY_PROJECTS.map((proj, index) => {
-  const column = Math.floor(index / 2); // 0, 0, 1, 1, 2, 2...
-  const row = index % 2; // 0, 1, 0, 1...
-
-  const xPos = 750 + (column * 450); // Cada columna se mueve 450px a la derecha
-  const yPos = 80 + (row * 400) + (column * 70); // Desfase vertical en escalera
-
-  return {
-    id: `proj-${proj.id}`,
-    type: 'hitCircle',
-    position: { x: xPos, y: yPos },
-    data: { 
-      label: proj.title, 
-      projectId: proj.id, 
-      size: proj.size, 
-      color: proj.color,
-      subtitle: proj.subtitle 
-    }, 
-    zIndex: 100
-  };
-});
-
-export const projectEdges: Edge[] = MY_PROJECTS.map((proj, index) => {
-  // Los primeros dos proyectos se conectan a la raíz. Los demás se conectan a la columna anterior.
-  const sourceId = index < 2 ? 'proyectos-slider' : `proj-${MY_PROJECTS[index - 2].id}`;
-  const targetId = `proj-${proj.id}`;
-
-  return { 
-    // Ahora el ID es único y describe exactamente la conexión (ej: edge-proyectos-slider-to-proj-tubit)
-    id: `edge-${sourceId}-to-${targetId}`, 
-    source: sourceId, 
-    target: targetId, 
-    animated: true, 
-    style: { stroke: proj.color, strokeWidth: 4 } 
-  };
-});
-
-// ============================================================================
-// 3. BASE DE DATOS DEL MODAL Y PREVIEW (Generada dinámicamente)
-// ============================================================================
-
-// Nodos estáticos
-const staticInfo = {
-  about: { 
-    title: "Sobre Mí", 
-    subtitle: "Especialista en Automatización & Desarrollo Web", 
-    description: "Soy un desarrollador apasionado por crear interfaces inmersivas y sistemas eficientes. Me especializo en ecosistemas JavaScript/TypeScript y disfruto resolviendo problemas complejos de automatización y rendimiento.",
-    tags: ["React", "Node.js", "Python", "Automatización"], 
-    color: "#FFD1DC" 
-  },
-  contact: { 
-    title: "Contacto", 
-    subtitle: "¿Hablamos?", 
-    description: "Actualmente estoy disponible para nuevos desafíos, proyectos freelance o posiciones a tiempo completo. ¡Conectemos a través de LinkedIn o envíame un correo!",
-    color: "#E0F2F1", 
-    tags: ["german.laste@email.com", "LinkedIn", "GitHub"] // Cambia tu correo si quieres
-  }
+// Contenido del portfolio. Los cambios se reflejan en las tarjetas y las fichas.
+export const profile = {
+  name: "German Laste",
+  role: "Full Stack Developer",
+  email: "german.laste777@gmail.com",
+  github: "https://github.com/GermanLaste",
+  linkedin: "https://www.linkedin.com/in/german-laste/",
+  city: "Buenos Aires, AR",
+  timeZone: "America/Argentina/Buenos_Aires",
+  intro: "Con mis apps podés trazar un molde desde una foto o convertir tu teclado en un sintetizador.",
+  about: [
+    "Soy German, desarrollador full stack. Me gusta mirar cómo trabaja alguien y encontrar el paso que le cuesta tiempo o le genera dudas.",
+    "Cuando alguien deja una notebook en el taller, ¿cómo recordás si trajo el cargador o qué archivos quiere conservar? En TuBit, esos detalles quedan anotados en la orden desde el primer minuto.",
+    "Trabajo con JavaScript y TypeScript, desde la interfaz en React hasta la lógica del servidor y los datos en PostgreSQL. También me gusta experimentar con el sonido y los gráficos en el navegador.",
+  ],
+  contact: "Si tenés un proyecto en mente o querés sumarme a tu equipo, escribime.",
+  description: "Portfolio de German Laste. Conocé Hilván, TuBit y Web Synth, y tocá un sintetizador desde el navegador.",
 };
 
-// 🚀 MAGIA: Combina la info estática con el mapeo de tus proyectos
-export const projectsInfo: Record<string, any> = {
-  ...staticInfo,
-  ...MY_PROJECTS.reduce((acc, proj) => {
-    acc[proj.id] = proj; // Transforma el array en un objeto indexado por ID
-    return acc;
-  }, {} as Record<string, any>)
-};
+export const featured = [
+  {
+    id: "hilvan",
+    name: "Hilván",
+    art: "sewing",
+    stack: ["JavaScript", "SVG", "DXF"],
+    summary: "Un editor de moldería para trazar piezas, ajustar curvas y comparar costuras antes de cortar la tela.",
+    repo: "Hilvan-Open",
+    live: { text: "Abrir Hilván", url: "https://hilvan-open.vercel.app/app/" },
+    intro: "Podés empezar con una foto, abrir un archivo DXF o elegir una base. El editor funciona en el navegador y permite trabajar sin cuenta.",
+    heading: "¿Qué pasa con el puño si ensanchás la manga?",
+    before: "Hilván",
+    link: { text: "recalcula el puño", path: "fuente/ajuste-costuras.js#L253-L321" },
+    after: "para mantener la proporción entre las piezas. Si el ajuste deforma el contorno, te avisa antes de aplicarlo.",
+  },
+  {
+    id: "tubit",
+    name: "TuBit Técnico",
+    art: "pc",
+    stack: ["Astro", "React", "Supabase"],
+    summary: "Una orden acompaña a cada equipo desde la consulta por WhatsApp hasta el informe de entrega.",
+    repo: "tubit.web",
+    live: { text: "Visitar TuBit", url: "https://tubit-tecnico.netlify.app/" },
+    intro: "El sitio público ayuda al cliente a preparar la consulta. En la app del taller, el técnico registra el equipo, las pruebas y la entrega bajo un mismo folio.",
+    heading: "Una orden, incluso si se corta internet",
+    before: "Si el servidor guarda la orden pero el teléfono pierde la respuesta, el técnico puede reintentar.",
+    link: { text: "PostgreSQL verifica los datos", path: "supabase/migrations/014_integridad.sql#L85-L122" },
+    after: "y devuelve la misma orden si coinciden. Si algo cambió, avisa del conflicto.",
+  },
+  {
+    id: "web-synth",
+    name: "Web Synth",
+    art: "keys",
+    stack: ["React", "TypeScript", "Web Audio"],
+    summary: "Un sintetizador polifónico para tocar con el teclado, ver la onda de sonido y guardar tus propios ajustes.",
+    repo: "web-synth",
+    intro: "Probá esta versión mini del sintetizador.",
+    before: "En el proyecto completo, el motor de audio administra varias voces a la vez. Podés visualizar la onda en tiempo real, guardar tus ajustes y volver a cargarlos.",
+  },
+];
 
-export const initialEdges: Edge[] = [];
+export const moreProjects = [
+  {
+    name: "YomiPrice",
+    repo: "YomiPrice",
+    summary: "Comparador de precios de manga por edición y tienda",
+    stack: ["Next.js", "Supabase"],
+  },
+  {
+    name: "Anime Tier List",
+    repo: "AnimeTierList",
+    summary: "Rankings de anime con búsqueda y guardado en la nube",
+    stack: ["React", "Jikan API"],
+  },
+];

@@ -1,0 +1,38 @@
+---
+import { profile } from "../data/portfolioData";
+---
+<section id="inicio" class="hero" aria-labelledby="title">
+  <div class="scene">
+    <div class="sky" aria-hidden="true">
+      {Array.from({length: 8}, () => <i></i>)}
+    </div>
+    <button id="cat" aria-label="Acariciar al gato"><span aria-live="polite"></span></button>
+  </div>
+  <div class="wrap heroInner">
+    <div class="intro">
+      <div class="hello">
+        <svg aria-hidden="true"><use href="#invader" /></svg> Hola, soy
+      </div>
+      <h1 id="title">{profile.name}<span>.</span></h1>
+      <div class="role">{profile.role}<span class="cursor" aria-hidden="true">_</span></div>
+      <p>{profile.intro}</p>
+      <div class="actions">
+        <a class="primary" href="#proyectos">Ver proyectos <svg><use href="#arrow" /></svg></a>
+        <a class="social" target="_blank" rel="noopener" href={profile.github} aria-label="GitHub" title="GitHub">
+          <svg><use href="#gh" /></svg>
+        </a>
+        <a class="social" target="_blank" rel="noopener" href={profile.linkedin} aria-label="LinkedIn" title="LinkedIn">
+          <svg><use href="#li" /></svg>
+        </a>
+      </div>
+    </div>
+    <div class="status">
+      <div class="clock">
+        <svg aria-hidden="true"><use href="#pin" /></svg>{profile.city} <b>·</b> <time data-zone={profile.timeZone}></time>
+      </div>
+      <button class="play" data-open="web-synth" aria-haspopup="dialog">
+        <svg><use href="#note" /></svg>Tocar synth
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,45 +1,44 @@
 ---
-// src/layouts/Layout.astro
-import '../styles/global.css';
+import { getImage } from "astro:assets";
+import city from "../assets/ciudad.png";
+import Icons from "../components/Icons.astro";
+import { profile } from "../data/portfolioData";
+import "../styles/global.css";
+import "../styles/synth.css";
 
-interface Props {
-  title: string;
-  // Agregamos una prop opcional para la descripción
-  description?: string; 
-}
-
-const { 
-  title, 
-  // Descripción por defecto rica en palabras clave
-  description = "Portfolio de German Laste, Full-Stack Developer especializado en React, Node.js y Automatización. Descubre mis proyectos interactivos y soluciones web." 
-} = Astro.props;
+const title = `${profile.name} · ${profile.role}`;
+const canonical = new URL("/", Astro.site);
+const background = await getImage({ src: city, format: "webp", quality: 93 });
+const preview = await getImage({ src: city, width: 1200, format: "jpeg", quality: 90 });
+const shareImage = new URL(preview.src, canonical);
 ---
-
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"/> 
-    
-    <meta name="description" content={description} />
-    <meta name="author" content="German Laste" />
-    <meta name="keywords" content="Desarrollador, Web, Full-Stack, React, Node.js, Astro, Automatización, Portfolio" />
-<meta name="theme-color" content="#020617" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tu-dominio.com/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://tu-dominio.com/Banner.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/sounds/hit-sound.mp3" as="audio" />
-    <link rel="preload" href="/sounds/bg-music.mp3" as="audio" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#070820" />
     <title>{title}</title>
+    <meta name="author" content={profile.name} />
+    <meta name="description" content={profile.description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.description} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="Un desarrollador y su gato miran el atardecer sobre Buenos Aires en pixel art." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={shareImage} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={background.src} as="image" fetchpriority="high" />
+    <link rel="preload" href="/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body class="antialiased">
+  <body style={`--city: url("${background.src}")`}>
+    <Icons />
+    <a class="skip" href="#proyectos">Saltar a los proyectos</a>
     <slot />
+    <script src="../scripts/main.js"></script>
   </body>
 </html>

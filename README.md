@@ -1,15 +1,15 @@
-# Germán Laste · Soporte técnico y desarrollo
+# Germán Laste · Desarrollador full stack
 
 [Ver el portfolio](https://portfolio-germanlaste.vercel.app/) · [Proyectos](https://portfolio-germanlaste.vercel.app/#proyectos) · [Contacto](https://portfolio-germanlaste.vercel.app/#contacto)
 
 ![Buenos Aires al atardecer en pixel art](src/assets/ciudad.png)
 
-Trabajo en armado y reparación de PC y desarrollo aplicaciones. En [TuBit](https://github.com/GermanLaste/tubit.web) reuní esas dos áreas en un sistema para talleres. En el portfolio podés ver cómo se registra una reparación, probar Web Synth o revisar el código de los proyectos.
+Desarrollo aplicaciones web con React, TypeScript, Node.js y PostgreSQL. En [TuBit](https://portfolio-germanlaste.vercel.app/#tubit) resolví cómo evitar órdenes de reparación duplicadas. En [Hilván](https://portfolio-germanlaste.vercel.app/#hilvan) programé el ajuste de costuras entre piezas de un molde.
 
 ### Currículum
 
+- Desarrollo full stack en [español](https://portfolio-germanlaste.vercel.app/cv/desarrollo/) e [inglés](https://portfolio-germanlaste.vercel.app/cv/desarrollo/en/).
 - Soporte técnico IT en [español](https://portfolio-germanlaste.vercel.app/cv/) e [inglés](https://portfolio-germanlaste.vercel.app/cv/en/).
-- Desarrollo de aplicaciones en [español](https://portfolio-germanlaste.vercel.app/cv/desarrollo/) e [inglés](https://portfolio-germanlaste.vercel.app/cv/desarrollo/en/).
 
 Cada versión tiene texto legible sin JavaScript y un PDF descargable de una página.
 
@@ -35,7 +35,7 @@ Para cambiar el contenido, empezá por [src/data/portfolioData.ts](src/data/port
 | Series, niveles y ranking | `src/components/AnimeTierList.astro`, `src/scripts/tier-list.js` y `src/styles/tier-list.css` |
 | Dominio y vista previa para redes | `astro.config.mjs` y `src/layouts/Layout.astro` |
 
-Los identificadores de los proyectos vinculan las tarjetas con sus fichas. Si cambiás `web-synth`, revisá también el botón de la portada. TuBit e Hilván usan capturas de los repositorios. Las miniaturas de las demos usan `src/assets/talleres.png` y `src/assets/anime.png`.
+Los identificadores de los proyectos vinculan las tarjetas con sus fichas. El botón de descarga de la portada usa el PDF de desarrollo en español. TuBit e Hilván usan capturas de los repositorios. Las miniaturas de las demos usan `src/assets/talleres.png` y `src/assets/anime.png`.
 
 Los PDF en `public/` son copias estáticas. Al editar el perfil o los CV, abrí cada versión HTML, imprimí en A4 sin encabezados ni pies de página y reemplazá el archivo correspondiente. Revisá que conserve una sola página, el orden de lectura y los enlaces. Al cambiar el dominio, actualizá también `public/robots.txt` y `public/sitemap.xml`.
 
@@ -59,6 +59,6 @@ npm run preview
 
 La compilación genera el sitio estático en `dist/` y optimiza las imágenes. Los archivos de `dist/` se regeneran en cada compilación. En Vercel, el proyecto usa Astro con el directorio de salida `dist`.
 
-Antes de publicar, probá el menú en celular, las cuatro fichas, el teclado del synth, la persistencia del ranking, el enlace de contacto y la copia del correo.
+Antes de publicar, probá la descarga del CV de desarrollo, el menú en celular, las cuatro fichas, el teclado del synth, la persistencia del ranking, el enlace de contacto y la copia del correo.
 
 Las tipografías se sirven localmente. Sus licencias están en [public/fonts](public/fonts). Las capturas corresponden a [Hilván](https://github.com/GermanLaste/Hilvan-Open) y [TuBit](https://github.com/GermanLaste/tubit.web).

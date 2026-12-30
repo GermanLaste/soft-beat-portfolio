@@ -7,7 +7,7 @@ import { profile } from "../data/portfolioData";
 import "../styles/global.css";
 import "../styles/synth.css";
 
-const title = `${profile.name} · Soporte técnico IT y desarrollo de aplicaciones`;
+const title = `${profile.name} · ${profile.role} en Buenos Aires`;
 const canonical = new URL("/", Astro.site);
 const background = await getImage({ src: city, format: "webp", quality: 93 });
 const preview = await getImage({ src: city, width: 1200, format: "jpeg", quality: 90 });
@@ -23,12 +23,6 @@ const shareImage = new URL(preview.src, canonical);
     <meta name="author" content={profile.name} />
     <meta name="description" content={profile.description} />
     <ProfileSchema />
-    <noscript>
-      <style is:global>
-        .play, .menu, .more, #cat, #copy, .clock b, .clock time { display: none; }
-        .project-actions { padding-top: 16px; }
-      </style>
-    </noscript>
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />

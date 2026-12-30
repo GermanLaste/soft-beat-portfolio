@@ -2,19 +2,20 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import Projects from "../components/Projects.astro";
+import { resume, support } from "../data/resume";
 import { profile, skills } from "../data/portfolioData";
 ---
 <Layout>
   <header class="wrap">
     <a href="#inicio" aria-label={`${profile.name}, inicio`} class="logo"><span>&lt;</span>GL<span>/&gt;</span></a>
+    <a class="mobile-cv" href="/cv/desarrollo/">Ver CV</a>
+    <button class="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav aria-label="Navegación principal" id="nav">
       <a href="#proyectos">Proyectos</a>
       <a href="#sobre-mi">Sobre mí</a>
-      <a href="#cv">Ver CV</a>
+      <a href="#cv">Currículum</a>
       <a class="contactLink" href="#contacto">Contacto <svg><use href="#upRight" /></svg></a>
     </nav>
-    <a class="mobile-cv" href="#cv">Ver CV</a>
-    <button class="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span></span></button>
   </header>
   <main>
     <Hero />
@@ -37,13 +38,13 @@ import { profile, skills } from "../data/portfolioData";
       <h2 id="cv-title">Currículum</h2>
       <div class="cv-options">
         {[
-          { role: "Soporte técnico IT", url: "/cv/", pdf: "German-Laste-Soporte-IT.pdf" },
-          { role: "Desarrollo de aplicaciones", url: "/cv/desarrollo/", pdf: "German-Laste-Desarrollo.pdf" },
-        ].map(({role, url, pdf}) => (
+          { role: "Desarrollo full stack", url: "/cv/desarrollo/", pdf: resume.es.pdf, english: "Full stack developer resume in English" },
+          { role: "Soporte técnico IT", url: "/cv/", pdf: support.es.pdf, english: "IT support resume in English" },
+        ].map(({role, url, pdf, english}) => (
           <div class="cv-option">
             <h3><a href={url}>{role} <span>→</span></a></h3>
             <a href={`/${pdf}`} download aria-label={`Descargar CV de ${role} en PDF`}>Descargar PDF ↓</a>
-            <a href={url + "en/"} lang="en" aria-label={role === "Soporte técnico IT" ? "IT support resume in English" : "Application development resume in English"}>English</a>
+            <a href={url + "en/"} lang="en" aria-label={english}>English</a>
           </div>
         ))}
       </div>

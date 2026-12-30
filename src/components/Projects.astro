@@ -9,8 +9,8 @@ import intake from "../assets/recepcion.png";
 import report from "../assets/informe.png";
 import { profile, featured, moreProjects } from "../data/portfolioData";
 
-const artwork = await getImage({ src: art, format: "webp", quality: 91 });
-const animeArt = await getImage({ src: anime, format: "webp", quality: 91 });
+const artwork = await getImage({ src: art, width: 720, format: "webp", quality: 86 });
+const animeArt = await getImage({ src: anime, width: 400, format: "webp", quality: 86 });
 ---
 <section class="work wrap" id="proyectos" aria-labelledby="projects">
   <div class="sectionHead">
@@ -34,24 +34,24 @@ const animeArt = await getImage({ src: anime, format: "webp", quality: 91 });
           <div class:list={["art", project.art]} aria-hidden="true"></div>
         )}
         <div class="card-copy">
-        <h3>{project.name}</h3>
-        <p>{project.summary}</p>
-        <span class="stack">{project.stack.join(" · ")}</span>
-        <div class="project-actions">
-          <button class="more" data-open={project.id} aria-haspopup="dialog">
-            {project.action} <span>→</span>
-          </button>
-          {project.live && <noscript><a href={project.live.url}>{project.live.text}</a></noscript>}
-          <a href={`${profile.github}/${project.repo}`} target="_blank" rel="noopener" aria-label={`Código de ${project.name} en GitHub`}>Código ↗</a>
-        </div>
+          <h3>{project.name}</h3>
+          <p>{project.summary}</p>
+          <span class="stack">{project.stack.join(" · ")}</span>
+          <div class="project-actions">
+            <button class="more" aria-label={project.live ? project.action + " de " + project.name : project.action} data-open={project.id} aria-haspopup="dialog">
+              {project.action} <span>→</span>
+            </button>
+            {project.live && <a href={project.live.url} target="_blank" rel="noopener" aria-label={project.live.text + " de " + project.name}>{project.live.text} ↗</a>}
+            <a href={`${profile.github}/${project.repo}`} target="_blank" rel="noopener" aria-label={`Código de ${project.name} en GitHub`}>Código ↗</a>
+          </div>
         </div>
       </article>
     ))}
   </div>
   <div class="others">
     {moreProjects.map((project) => (
-      <a href={`${profile.github}/${project.repo}`} target="_blank" rel="noopener">
-        <strong>{project.name}</strong>
+      <a href={`${profile.github}/${project.repo}/blob/main/${project.source}`} target="_blank" rel="noopener">
+        <strong>{project.name} <span>· Código</span></strong>
         <span>{project.summary}</span>
         <small>{project.stack.join(" · ")}</small>
         <svg><use href="#upRight" /></svg>
@@ -68,16 +68,6 @@ const animeArt = await getImage({ src: anime, format: "webp", quality: 91 });
       <button class="close" aria-label="Cerrar">×</button>
       <h2 id={label}>{project.name}</h2>
       <p>{project.intro}</p>
-      {project.id === "hilvan" && (
-        <Image class="desk" src={desk} alt="Mesa de trabajo de Hilván con las piezas de una campera y sus medidas" quality={93} />
-      )}
-      {project.id === "tubit" && (
-        <div class="screens" tabindex="0" role="group" aria-label="Capturas de TuBit">
-          <Image src={counter} alt="Catálogo del mostrador" quality={92} />
-          <Image src={intake} alt="Recepción del equipo y accesorios" quality={92} />
-          <Image src={report} alt="Informe para el cliente" quality={92} />
-        </div>
-      )}
       {project.id === "web-synth" && <div id="synth"></div>}
       {project.id === "anime-tier-list" && <AnimeTierList />}
       {project.heading && <h3>{project.heading}</h3>}
@@ -90,6 +80,7 @@ const animeArt = await getImage({ src: anime, format: "webp", quality: 91 });
           </Fragment>
         )}
       </p>
+      {project.id === "tubit" && <p class="private-note">El sitio público es para clientes. Más abajo podés ver el panel privado del taller.</p>}
       <div class="links">
         {project.live && (
           <a class="primary" href={project.live.url} target="_blank" rel="noopener">
@@ -100,6 +91,30 @@ const animeArt = await getImage({ src: anime, format: "webp", quality: 91 });
           <svg><use href="#gh" /></svg> {project.live ? "Ver código" : `Ver código de ${project.name}`}
         </a>
       </div>
+      {project.id === "tubit" && (
+        <Fragment>
+          <h3>Panel privado del taller</h3>
+          <p>Abrí una captura para verla en detalle.</p>
+          <div class="screens" tabindex="0" role="group" aria-label="Capturas de TuBit">
+            {[
+              { image: counter, label: "Mostrador" },
+              { image: intake, label: "Recepción" },
+              { image: report, label: "Informe" },
+            ].map(({ image, label }) => (
+              <a href={image.src} target="_blank" rel="noopener" aria-label={"Ampliar captura de " + label}>
+                {label} ↗
+                <Image src={image} alt={label} quality={92} />
+              </a>
+            ))}
+          </div>
+        </Fragment>
+      )}
+      {project.id === "hilvan" && (
+        <a class="zoom" href={desk.src} target="_blank" rel="noopener">
+          Ampliar captura ↗
+          <Image class="desk" src={desk} alt="Mesa de trabajo de Hilván con las piezas de una campera y sus medidas" quality={93} />
+        </a>
+      )}
     </dialog>
   );
 })}

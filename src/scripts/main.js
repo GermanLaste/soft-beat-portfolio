@@ -8,6 +8,9 @@ menu.addEventListener("click", () => toggleMenu(!nav.classList.contains("open"))
 document.addEventListener("click", (e) => {
   if (!menu.contains(e.target)) toggleMenu(false);
 });
+document.addEventListener("focusin", (e) => {
+  if (!nav.contains(e.target) && !menu.contains(e.target)) toggleMenu(false);
+});
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && nav.classList.contains("open")) {
     toggleMenu(false);

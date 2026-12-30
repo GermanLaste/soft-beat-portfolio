@@ -13,7 +13,7 @@ const root = Astro.site!;
 const path = development ? "/cv/desarrollo/" : "/cv/";
 const esURL = new URL(path, root);
 const enURL = new URL(path + "en/", root);
-const tools = development ? skills.slice(1).map(group =>
+const tools = development ? skills.map(group =>
   [group.label === "Pruebas y herramientas" ? cv.tools : group.label, group.items.join(", ")]
 ) : tech.tools;
 ---
@@ -32,7 +32,7 @@ const tools = development ? skills.slice(1).map(group =>
     <link rel="alternate" type="application/pdf" href={`/${version.pdf}`} />
   </head>
   <body>
-    <nav>
+    <nav aria-label={spanish ? "Opciones del CV" : "Resume options"}>
       <a href="/">← {cv.back}</a>
       <a href={spanish ? path + "en/" : path} lang={spanish ? "en" : "es"}>{spanish ? "English" : "Español"}</a>
       <a class="pdf" href={`/${version.pdf}`} download>{cv.download} ↓</a>
@@ -58,7 +58,7 @@ const tools = development ? skills.slice(1).map(group =>
       {development ? projects.map(item => (
         <section>
           <h3>
-            <a href={`${profile.github}/${item.project.repo}`}>{item.project.name}</a>
+            <a href={`${profile.github}/${item.project.repo}${"source" in item.project ? "/blob/main/" + item.project.source : ""}`}>{item.project.name}</a>
             {" · "}{item[lang].title} <span>({item.year})</span>
           </h3>
           {item[lang].details.map(point => <p>{point}</p>)}

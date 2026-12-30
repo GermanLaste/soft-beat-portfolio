@@ -7,7 +7,7 @@ export const projects = [
     es: {
       title: "Sistema de gestión de reparaciones",
       details: [
-        "Desarrollé el panel del taller con React y una API en Node.js y Astro. Con PostgreSQL evité que un reintento de carga duplicara una orden de reparación.",
+        "Desarrollé el panel del taller con React y una API en Node.js y Astro. Implementé operaciones idempotentes en PostgreSQL para evitar órdenes duplicadas al reintentar un envío.",
         "Separé las órdenes activas del historial paginado. En una prueba con 10.000 órdenes ficticias y 20 activas, la respuesta inicial ocupó 5.495 bytes de JSON sin comprimir.",
       ],
     },
@@ -25,7 +25,7 @@ export const projects = [
     es: {
       title: "Editor de moldería de código abierto",
       details: [
-        "Programé un editor en JavaScript y SVG con 124 moldes base e importación de archivos DXF. Implementé el cálculo de curvas para ajustar una manga y su puño sin perder la proporción entre las piezas.",
+        "Programé un editor en JavaScript y SVG con 124 moldes base e importación de archivos DXF. Calculé las curvas de la manga y el puño para ajustar ambas piezas sin perder la proporción.",
       ],
     },
     en: {
@@ -57,7 +57,7 @@ export const projects = [
     es: {
       title: "Comparador de precios de manga",
       details: [
-        "Conecté Next.js con la API GraphQL de AniList y Supabase para buscar títulos y comparar precios por edición y tienda.",
+        "Integré la API GraphQL de AniList y Supabase en Next.js para buscar títulos y comparar precios por edición y tienda.",
       ],
     },
     en: {
@@ -87,8 +87,8 @@ export const projects = [
 
 export const resume = {
   es: {
-    role: "Desarrollador de aplicaciones | Full Stack Developer",
-    summary: "Desarrollador full stack con experiencia práctica en armado y reparación de PC. Desarrollo aplicaciones con React, TypeScript, Node.js y PostgreSQL. En TuBit llevé al navegador la recepción, el diagnóstico y la entrega de equipos.",
+    role: "Desarrollador full stack",
+    summary: "Desarrollo aplicaciones web con React, TypeScript, Node.js y PostgreSQL. Creé TuBit para gestionar reparaciones de PC e Hilván para editar moldes y ajustar costuras en el navegador.",
     summaryLabel: "Perfil profesional",
     educationLabel: "Formación",
     education: [
@@ -106,7 +106,7 @@ export const resume = {
   },
   en: {
     role: "Full Stack Developer",
-    summary: "Full stack developer with a background in PC assembly and repair. I build web applications with React, TypeScript, Node.js and PostgreSQL. For TuBit, I built a system to track devices from intake through diagnosis and pickup.",
+    summary: "I build web applications with React, TypeScript, Node.js and PostgreSQL. I created TuBit to track PC repairs and Hilván to edit sewing patterns and adjust seam lengths in the browser.",
     summaryLabel: "Professional summary",
     educationLabel: "Education",
     education: [

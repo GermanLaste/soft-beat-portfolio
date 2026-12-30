@@ -14,21 +14,37 @@ const animeArt = await getImage({ src: anime, format: "webp", quality: 91 });
 ---
 <section class="work wrap" id="proyectos" aria-labelledby="projects">
   <div class="sectionHead">
-    <h2 id="projects">Proyectos<span>.</span></h2>
-    <div class="lives" aria-hidden="true">
-      {Array.from({length: 3}, () => <svg><use href="#heart" /></svg>)}
-    </div>
+    <h2 id="projects">Proyectos</h2>
+    <a class="all-code" href={profile.github} target="_blank" rel="noopener">GitHub <svg><use href="#upRight" /></svg></a>
   </div>
   <div class="grid" style={`--art: url("${artwork.src}"); --anime-art: url("${animeArt.src}")`}>
     {featured.map((project) => (
       <article class={project.art}>
-        <div class:list={["art", project.art]} aria-hidden="true"></div>
+        {project.id === "tubit" ? (
+          <div class="preview workshop">
+            <Image src={counter} alt="Mostrador de TuBit" quality={92} />
+            <Image src={intake} alt="Carga de la orden" quality={92} />
+            <Image src={report} alt="Informe de reparación" quality={92} />
+          </div>
+        ) : project.id === "hilvan" ? (
+          <div class="preview pattern">
+            <Image src={desk} alt="Ajuste de manga y puño en Hilván" quality={93} />
+          </div>
+        ) : (
+          <div class:list={["art", project.art]} aria-hidden="true"></div>
+        )}
+        <div class="card-copy">
         <h3>{project.name}</h3>
         <p>{project.summary}</p>
         <span class="stack">{project.stack.join(" · ")}</span>
-        <button class="more" data-open={project.id} aria-haspopup="dialog" aria-label={`Ver ${project.name}`}>
-          {project.action ?? "Ver proyecto"} <span>→</span>
-        </button>
+        <div class="project-actions">
+          <button class="more" data-open={project.id} aria-haspopup="dialog">
+            {project.action} <span>→</span>
+          </button>
+          {project.live && <noscript><a href={project.live.url}>{project.live.text}</a></noscript>}
+          <a href={`${profile.github}/${project.repo}`} target="_blank" rel="noopener" aria-label={`Código de ${project.name} en GitHub`}>Código ↗</a>
+        </div>
+        </div>
       </article>
     ))}
   </div>
@@ -50,7 +66,7 @@ const animeArt = await getImage({ src: anime, format: "webp", quality: 91 });
   return (
     <dialog id={project.id} aria-labelledby={label}>
       <button class="close" aria-label="Cerrar">×</button>
-      <h2 id={label}>{project.name}<span>.</span></h2>
+      <h2 id={label}>{project.name}</h2>
       <p>{project.intro}</p>
       {project.id === "hilvan" && (
         <Image class="desk" src={desk} alt="Mesa de trabajo de Hilván con las piezas de una campera y sus medidas" quality={93} />

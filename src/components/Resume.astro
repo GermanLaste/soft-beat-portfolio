@@ -1,0 +1,120 @@
+---
+import { profile, skills } from "../data/portfolioData";
+import { resume, projects, support } from "../data/resume";
+
+interface Props { lang: "es" | "en"; development?: boolean }
+const { lang, development = false } = Astro.props;
+const cv = resume[lang];
+const tech = support[lang];
+const version = development ? cv : tech;
+const spanish = lang === "es";
+const title = profile.name + " - " + version.role + (spanish ? " - CV" : " - Resume");
+const root = Astro.site!;
+const path = development ? "/cv/desarrollo/" : "/cv/";
+const esURL = new URL(path, root);
+const enURL = new URL(path + "en/", root);
+const tools = development ? skills.slice(1).map(group =>
+  [group.label === "Pruebas y herramientas" ? cv.tools : group.label, group.items.join(", ")]
+) : tech.tools;
+---
+<!doctype html>
+<html lang={spanish ? "es-AR" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={version.summary} />
+    <meta name="author" content={profile.name} />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="canonical" href={spanish ? esURL : enURL} />
+    <link rel="alternate" hreflang="es" href={esURL} />
+    <link rel="alternate" hreflang="en" href={enURL} />
+    <link rel="alternate" type="application/pdf" href={`/${version.pdf}`} />
+  </head>
+  <body>
+    <nav>
+      <a href="/">← {cv.back}</a>
+      <a href={spanish ? path + "en/" : path} lang={spanish ? "en" : "es"}>{spanish ? "English" : "Español"}</a>
+      <a class="pdf" href={`/${version.pdf}`} download>{cv.download} ↓</a>
+    </nav>
+    <main>
+      <h1>{profile.name}</h1>
+      <p class="role">{version.role}</p>
+      <div class="contact">
+        <p>Buenos Aires, Argentina <span> · </span> <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <p><a href={profile.github}>github.com/GermanLaste</a> <span> · </span>
+          <a href={profile.linkedin}>linkedin.com/in/german-laste</a> <span> · </span>
+          <a href={root}>{root.host}</a></p>
+      </div>
+      <h2>{cv.summaryLabel}</h2>
+      <p>{version.summary}</p>
+      {!development && <Fragment>
+        <h2>{tech.heading}</h2>
+        {tech.areas.map(([label, text]) => <section><h3>{label}</h3><p>{text}</p></section>)}
+      </Fragment>}
+      <h2>{cv.skills}</h2>
+      {tools.map(([label, items]) => <p><strong>{label}</strong>{" — "}{items}</p>)}
+      <h2>{development ? cv.projects : tech.projectHeading}</h2>
+      {development ? projects.map(item => (
+        <section>
+          <h3>
+            <a href={`${profile.github}/${item.project.repo}`}>{item.project.name}</a>
+            {" · "}{item[lang].title} <span>({item.year})</span>
+          </h3>
+          {item[lang].details.map(point => <p>{point}</p>)}
+        </section>
+      )) : <section><h3><a href={profile.github + "/tubit.web"}>{tech.project}</a></h3><p>{tech.description}</p></section>}
+      <h2>{cv.educationLabel}</h2>
+      {cv.education.map(point => <p>{point}</p>)}
+      <h2>{cv.languageLabel}</h2>
+      <p>{cv.languages}</p>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #172435; background:#eeeef5; }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; max-width: 900px; line-height:1.5; }
+  main { background:white; padding:clamp(24px,6vw,72px); margin-bottom:40px; border-top:5px solid #1e4a79; }
+  nav { display:flex; align-items:center; gap:16px; padding:18px 0; font-size:15px; }
+  nav a:first-child { margin-right:auto; }
+  nav a { font-weight:bold; text-decoration:none; }
+  a { color:#154d79; text-underline-offset:3px; }
+  a:hover { color:#a3411d; text-decoration:underline; }
+  .pdf { background:#172945; padding:10px 16px; border-radius:5px; color:white; }
+  .pdf:hover { background:#284167; color:white; }
+  h1,h2,h3,p { margin:0; }
+  h1 { font-size:2.6em; line-height:1.1; letter-spacing:-.035em; }
+  .role { font-weight:600; color:#154d79; font-size:1.3em; margin:.15em 0 .3em; }
+  .contact { font-size:.94em; }
+  h2 { color:#1e4a79; font-size:1.16em; line-height:1.25; margin:1.25em 0 .5em; border-bottom:1px solid #b6c4d4; padding-bottom:.25em; }
+  h3 { font-size:1.05em; margin-bottom:.18em; }
+  h3 span { color:#435569; font-weight:400; }
+  section + section { margin-top:.92em; }
+  p + p { margin-top:.22em; }
+  @media screen and (max-width:920px) { nav { padding:16px; } }
+  @media screen and (max-width:760px) {
+    nav { gap:10px; font-size:14px; flex-wrap:wrap; }
+    .pdf {padding:8px 10px;}
+    .contact a { display:block; overflow-wrap:anywhere; line-height:1.8; }
+    .contact span {display:none;}
+    h1 {font-size:2.2em;}
+  }
+  @page { size:A4; margin:14mm 16mm; }
+  @media print {
+    :root {background:white; font-size:10.6pt;}
+    body {max-width:none; line-height:1.31;}
+    main {padding:0; border:none; margin:0;}
+    nav {display:none;}
+    a {text-decoration:none;}
+    h1 {font-size:25pt;}
+    .role {font-size:13.5pt; margin:2pt 0 5pt;}
+    h2 {font-size:12pt; margin:10pt 0 5pt; padding-bottom:2pt; break-after:avoid;}
+    h3 {font-size:11pt; margin-bottom:1.5pt;}
+    p + p {margin-top:2pt;}
+    section {break-inside:avoid;}
+    section + section {margin-top:7pt;}
+    .contact {font-size:10pt;}
+  }
+</style>

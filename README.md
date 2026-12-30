@@ -1,10 +1,17 @@
-# German Laste · Portfolio
+# Germán Laste · Soporte técnico y desarrollo
 
 [Ver el portfolio](https://portfolio-germanlaste.vercel.app/) · [Proyectos](https://portfolio-germanlaste.vercel.app/#proyectos) · [Contacto](https://portfolio-germanlaste.vercel.app/#contacto)
 
 ![Buenos Aires al atardecer en pixel art](src/assets/ciudad.png)
 
-Portfolio en español construido con Astro. Hilván y TuBit incluyen capturas y enlaces al código que resuelve un problema concreto. La versión mini de Web Synth se puede tocar desde la portada con el teclado, el mouse o la pantalla táctil.
+Trabajo en armado y reparación de PC y desarrollo aplicaciones. En [TuBit](https://github.com/GermanLaste/tubit.web) reuní esas dos áreas en un sistema para talleres. En el portfolio podés ver cómo se registra una reparación, probar Web Synth o revisar el código de los proyectos.
+
+### Currículum
+
+- Soporte técnico IT en [español](https://portfolio-germanlaste.vercel.app/cv/) e [inglés](https://portfolio-germanlaste.vercel.app/cv/en/).
+- Desarrollo de aplicaciones en [español](https://portfolio-germanlaste.vercel.app/cv/desarrollo/) e [inglés](https://portfolio-germanlaste.vercel.app/cv/desarrollo/en/).
+
+Cada versión tiene texto legible sin JavaScript y un PDF descargable de una página.
 
 En [Anime Tier List](https://portfolio-germanlaste.vercel.app/#anime-tier-list) podés clasificar seis series arrastrándolas o eligiendo una serie y una fila. También podés seleccionar una serie con Enter y pulsar S, A, B, C o D. Esta demo guarda el ranking en el navegador, sin cuentas ni conexión a Supabase. El enlace abre la demo con los datos locales de cada visitante.
 
@@ -15,6 +22,8 @@ Para cambiar el contenido, empezá por [src/data/portfolioData.ts](src/data/port
 | Qué querés cambiar | Dónde editar |
 | --- | --- |
 | Nombre, presentación, ubicación y contacto | `profile` |
+| Habilidades visibles y datos estructurados | `skills` y `src/components/ProfileSchema.astro` |
+| Contenido y estilos de los CV | `src/data/resume.ts` y `src/components/Resume.astro` |
 | Tarjetas y fichas de los proyectos | `featured` |
 | Enlaces adicionales | `moreProjects` |
 | Menú, orden de las secciones y pie | `src/pages/index.astro` |
@@ -26,7 +35,9 @@ Para cambiar el contenido, empezá por [src/data/portfolioData.ts](src/data/port
 | Series, niveles y ranking | `src/components/AnimeTierList.astro`, `src/scripts/tier-list.js` y `src/styles/tier-list.css` |
 | Dominio y vista previa para redes | `astro.config.mjs` y `src/layouts/Layout.astro` |
 
-Los identificadores de los proyectos vinculan las tarjetas con sus fichas. Si cambiás `web-synth`, revisá también el botón de la portada. Las primeras tres tarjetas usan franjas de `src/assets/talleres.png`. Anime Tier List usa `src/assets/anime.png`.
+Los identificadores de los proyectos vinculan las tarjetas con sus fichas. Si cambiás `web-synth`, revisá también el botón de la portada. TuBit e Hilván usan capturas de los repositorios. Las miniaturas de las demos usan `src/assets/talleres.png` y `src/assets/anime.png`.
+
+Los PDF en `public/` son copias estáticas. Al editar el perfil o los CV, abrí cada versión HTML, imprimí en A4 sin encabezados ni pies de página y reemplazá el archivo correspondiente. Revisá que conserve una sola página, el orden de lectura y los enlaces. Al cambiar el dominio, actualizá también `public/robots.txt` y `public/sitemap.xml`.
 
 ## Probar en tu computadora
 

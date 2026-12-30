@@ -138,16 +138,7 @@ nav a {
   position: relative;
   text-shadow: 0 1px 5px #060621;
 }
-nav .home {
-  color: var(--accent);
-}
-.home:after {
-  position: absolute;
-  content: "";
-  height: 3px;
-  background: currentColor;
-  inset: auto 0 -5px;
-}
+.mobile-cv { display: none; }
 .contactLink,
 .play {
   display: inline-flex;
@@ -360,17 +351,11 @@ h1 {
 }
 .role {
   color: var(--accent);
-  font-size: clamp(46px, 4.4vw, 77px);
+  font-size: clamp(40px, 3.9vw, 70px);
   margin-top: 6px;
 }
-.cursor {
-  animation: blink 1.2s steps(1) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
+.role::after { content: ""; display: inline-block; width: .36em; height: .08em; background: currentColor; margin-left: .05em; animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% {opacity:0} }
 .intro p {
   max-width: 26em;
   width: 37vw;
@@ -481,61 +466,93 @@ h2 {
   font-size: clamp(65px, 6.5vw, 110px);
   letter-spacing: -0.015em;
 }
-.lives {
-  display: flex;
-  gap: 7px;
-  color: #ff7a77;
-}
-.lives svg {
-  width: 22px;
-  height: 20px;
+
+.all-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font: 400 15px var(--mono);
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.8vw;
-}
-@media (min-width: 881px) and (max-width: 1179px) {
-  .work .grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 45px 30px;
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(38px, 4.4vw, 76px) clamp(28px, 3vw, 58px);
 }
 article {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: start;
-  position: relative;
   --tint: var(--accent);
 }
-article.pc {
-  --tint: #77dddb;
+article.pc { --tint: #77dddb; }
+article.keys { --tint: #d59dff; }
+article.anime { --tint: #ff99af; }
+.card-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
-article.keys {
-  --tint: #d59dff;
+.preview {
+  aspect-ratio: 1.85;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  border-radius: 8px;
 }
-article.anime {
-  --tint: #ff99af;
+.workshop {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4%;
+  padding-top: 5%;
+  background: linear-gradient(135deg,#135856,#237976);
+}
+.workshop img {
+  width: 26%;
+  height: auto;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 0 3px 18px #011e2370;
+}
+.workshop img:nth-of-type(2) { margin-top: 4%; }
+.pattern {
+  border: 1px solid #36365c;
+  background: #1d314b;
+  align-items: flex-start;
+}
+.pattern img { width: 100%; height: auto; }
+article:is(.anime, .keys) {
+  flex-direction: row;
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
 }
 .art {
-  aspect-ratio: 2/1;
+  width: 24%;
+  aspect-ratio: 1;
+  align-self: flex-start;
+  border-radius: 6px;
+  background: var(--art) center bottom / 200% 300% no-repeat;
+}
+.art.anime { background: var(--anime-art) center / cover no-repeat; }
+article:is(.anime, .keys) h3 {margin-top: 0;}
+.project-actions {
+  display: flex;
   width: 100%;
-  border-radius: 7px;
-  background: var(--art) center top/100% 300% no-repeat;
-  transition: transform 0.25s;
+  gap: 8px 22px;
+  align-items: baseline;
+  flex-wrap: wrap;
 }
-.art.pc {
-  background-position: center;
+.project-actions a {
+  position: relative;
+  z-index: 1;
+  font: 400 14px var(--mono);
+  color: var(--light);
 }
-.art.keys {
-  background-position: center bottom;
-}
-.art.anime {
-  background: var(--anime-art) center / cover no-repeat;
-}
-article:hover .art {
-  transform: translateY(-5px);
-}
+.project-actions a:hover { color: var(--white); text-decoration: underline; }
+.more {text-align: left;}
+.more:focus-visible:after {outline: 2px solid var(--tint); outline-offset: 8px; border-radius: 6px;}
+
 h3 {
   font-size: clamp(25px, 2vw, 34px);
   line-height: 1.15;
@@ -608,33 +625,47 @@ small {
   background: #10102a;
   padding: clamp(70px, 8vw, 125px) 0;
 }
+
 .split {
   display: grid;
-  grid-template-columns: 4fr 6fr;
-  gap: 32px;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(32px,7vw,124px);
 }
-.bio p,
-.contact p {
-  font-size: clamp(18px, 1.5vw, 24px);
+.bio h2 {margin-bottom: 30px}
+.bio p,.contact p {
+  font-size: clamp(17px,1.28vw,22px);
   text-wrap: pretty;
 }
-.bio p:first-child {
+.bio p:first-of-type {
   color: var(--white);
-  font-size: clamp(23px, 1.85vw, 32px);
-  font-weight: 550;
-  line-height: 1.38;
+  font-size: clamp(20px,1.6vw,27px);
+  line-height: 1.4;
 }
-.bio p + p {
-  margin-top: 22px;
+.bio p + p {margin-top: 18px;}
+.tools h3 {margin-top: 10px;}
+.tools dl {margin: 1.5em 0;}
+.tools dl div {border-top: 1px solid #353551; padding: 14px 0;}
+.tools dt {color: var(--accent); font: 400 14px/1.5 var(--mono);}
+.tools dd {margin: 6px 0 0;}
+.resumes {
+  padding: clamp(54px,6vw,90px) 0;
+  border-bottom: 1px solid var(--line);
 }
+.cv-options {display:grid; grid-template-columns: 1fr 1fr; gap: 34px; margin-top:32px;}
+.cv-option {border-top:1px solid var(--line);}
+.cv-option h3 {margin:22px 0 16px;}
+.cv-option span {color: var(--accent);}
+.cv-option > a {font: 400 15px var(--mono); display:inline-block; margin:5px 24px 5px 0; text-underline-offset:5px; text-decoration: underline;}
+@media(max-width:760px) {
+  .cv-options {grid-template-columns:auto;}
+  .cv-option h3 {font-size:22px;}
+  .resumes h2 {font-size:clamp(48px,14vw,72px);}
+}
+
 .contact {
   text-align: center;
 }
-.alien {
-  width: 53px;
-  height: 44px;
-  margin: 0 auto 20px;
-}
+
 .contact p {
   margin: 20px auto 26px;
   max-width: 38em;
@@ -786,9 +817,15 @@ dialog h3 {
   .others a {
     grid-template-columns: 1.3fr 2.4fr 1fr auto;
   }
-  .grid {
-    gap: 24px;
-  }
+  .grid {gap: 42px 26px; }
+}
+@media (min-width:681px) and (max-width:1060px), (max-width:465px) {
+  article:is(.anime, .keys) {display:block;}
+  .art {width: 90px; height: 65px; float:right; margin:0 0 10px 14px;}
+  .card-copy {display:block;}
+  .card-copy h3 {font-size: 25px;}
+  .project-actions {font-size: 15px;gap: 6px 14px;}
+  .art.keys { background-size: 145% 300%; }
 }
 @media (max-width: 880px) {
   :root {
@@ -817,7 +854,7 @@ dialog h3 {
     font-size: min(15vw, 117px);
   }
   .role {
-    font-size: min(7.6vw, 60px);
+    font-size: min(6.7vw, 55px);
   }
   .status {
     bottom: 22px;
@@ -910,9 +947,7 @@ dialog h3 {
     background: transparent;
     border: 0;
   }
-  .home:after {
-    display: none;
-  }
+  .mobile-cv { display:block; margin:0 20px 0 auto; color:var(--accent); font-weight:600; }
   .heroInner {
     padding-top: clamp(99px, 14svh, 145px);
     padding-bottom: clamp(340px, 47svh, 515px);
@@ -942,7 +977,7 @@ dialog h3 {
     text-shadow: 0 3px 0 #493772;
   }
   .role {
-    font-size: 9.6vw;
+    font-size: 7.85vw;
     margin-top: 2px;
   }
   .intro p {
@@ -991,15 +1026,14 @@ dialog h3 {
     padding-block: 65px;
   }
   .sectionHead {
+    justify-content: space-between;
     margin-bottom: 33px;
     gap: 17px;
   }
   .sectionHead h2 {
     font-size: 14vw;
   }
-  .lives svg {
-    width: 18px;
-  }
+  .all-code {font-size:13px;}
   .others {
     margin-top: 40px;
   }

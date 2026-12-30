@@ -2,17 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import Projects from "../components/Projects.astro";
-import { profile } from "../data/portfolioData";
+import { profile, skills } from "../data/portfolioData";
 ---
 <Layout>
   <header class="wrap">
     <a href="#inicio" aria-label={`${profile.name}, inicio`} class="logo"><span>&lt;</span>GL<span>/&gt;</span></a>
     <nav aria-label="Navegación principal" id="nav">
-      <a class="home" href="#inicio">Inicio</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#sobre-mi">Sobre mí</a>
+      <a href="#cv">Ver CV</a>
       <a class="contactLink" href="#contacto">Contacto <svg><use href="#upRight" /></svg></a>
     </nav>
+    <a class="mobile-cv" href="#cv">Ver CV</a>
     <button class="menu" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span></span></button>
   </header>
   <main>
@@ -20,13 +21,35 @@ import { profile } from "../data/portfolioData";
     <Projects />
     <section class="bio" id="sobre-mi">
       <div class="wrap split">
-        <h2>Sobre mí<span>.</span></h2>
-        <div>{profile.about.map((paragraph) => <p>{paragraph}</p>)}</div>
+        <div>
+          <h2>Sobre mí</h2>
+          {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="tools">
+          <h3>Habilidades técnicas</h3>
+          <dl>{skills.map(group => (
+            <div><dt>{group.label}</dt><dd>{group.items.join(", ")}</dd></div>
+          ))}</dl>
+        </div>
+      </div>
+    </section>
+    <section id="cv" class="resumes wrap" aria-labelledby="cv-title">
+      <h2 id="cv-title">Currículum</h2>
+      <div class="cv-options">
+        {[
+          { role: "Soporte técnico IT", url: "/cv/", pdf: "German-Laste-Soporte-IT.pdf" },
+          { role: "Desarrollo de aplicaciones", url: "/cv/desarrollo/", pdf: "German-Laste-Desarrollo.pdf" },
+        ].map(({role, url, pdf}) => (
+          <div class="cv-option">
+            <h3><a href={url}>{role} <span>→</span></a></h3>
+            <a href={`/${pdf}`} download aria-label={`Descargar CV de ${role} en PDF`}>Descargar PDF ↓</a>
+            <a href={url + "en/"} lang="en" aria-label={role === "Soporte técnico IT" ? "IT support resume in English" : "Application development resume in English"}>English</a>
+          </div>
+        ))}
       </div>
     </section>
     <section class="contact wrap" id="contacto">
-      <svg class="alien" aria-hidden="true"><use href="#invader" /></svg>
-      <h2>¿Hablamos<span>?</span></h2>
+      <h2>Contacto</h2>
       <p>{profile.contact}</p>
       <div class="mail">
         <a href={`mailto:${profile.email}`}>{profile.email}</a>

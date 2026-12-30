@@ -6,6 +6,8 @@
 
 Portfolio en español construido con Astro. Hilván y TuBit incluyen capturas y enlaces al código que resuelve un problema concreto. La versión mini de Web Synth se puede tocar desde la portada con el teclado, el mouse o la pantalla táctil.
 
+En [Anime Tier List](https://portfolio-germanlaste.vercel.app/#anime-tier-list) podés clasificar seis series arrastrándolas o eligiendo una serie y una fila. También podés seleccionar una serie con Enter y pulsar S, A, B, C o D. Esta demo guarda el ranking en el navegador, sin cuentas ni conexión a Supabase. El enlace abre la demo con los datos locales de cada visitante.
+
 ## Editar
 
 Para cambiar el contenido, empezá por [src/data/portfolioData.ts](src/data/portfolioData.ts).
@@ -21,9 +23,10 @@ Para cambiar el contenido, empezá por [src/data/portfolioData.ts](src/data/port
 | Colores y tamaños | `src/styles/global.css` |
 | Gato, reloj, menú y portapapeles | `src/scripts/main.js` |
 | Mini sintetizador | `src/scripts/synth.js` y `src/styles/synth.css` |
+| Series, niveles y ranking | `src/components/AnimeTierList.astro`, `src/scripts/tier-list.js` y `src/styles/tier-list.css` |
 | Dominio y vista previa para redes | `astro.config.mjs` y `src/layouts/Layout.astro` |
 
-Los identificadores de los proyectos vinculan las tarjetas con sus fichas. Si cambiás `web-synth`, revisá también el botón de la portada. La ilustración `src/assets/talleres.png` tiene tres franjas y cada tarjeta selecciona la suya mediante el campo `art`.
+Los identificadores de los proyectos vinculan las tarjetas con sus fichas. Si cambiás `web-synth`, revisá también el botón de la portada. Las primeras tres tarjetas usan franjas de `src/assets/talleres.png`. Anime Tier List usa `src/assets/anime.png`.
 
 ## Probar en tu computadora
 
@@ -45,6 +48,6 @@ npm run preview
 
 La compilación genera el sitio estático en `dist/` y optimiza las imágenes. Los archivos de `dist/` se regeneran en cada compilación. En Vercel, el proyecto usa Astro con el directorio de salida `dist`.
 
-Antes de publicar, probá el menú en celular, las tres fichas, el teclado del synth, el enlace de contacto y la copia del correo.
+Antes de publicar, probá el menú en celular, las cuatro fichas, el teclado del synth, la persistencia del ranking, el enlace de contacto y la copia del correo.
 
 Las tipografías se sirven localmente. Sus licencias están en [public/fonts](public/fonts). Las capturas corresponden a [Hilván](https://github.com/GermanLaste/Hilvan-Open) y [TuBit](https://github.com/GermanLaste/tubit.web).

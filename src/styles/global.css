@@ -492,8 +492,14 @@ h2 {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.2vw;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.8vw;
+}
+@media (min-width: 881px) and (max-width: 1179px) {
+  .work .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 45px 30px;
+  }
 }
 article {
   display: flex;
@@ -508,6 +514,9 @@ article.pc {
 article.keys {
   --tint: #d59dff;
 }
+article.anime {
+  --tint: #ff99af;
+}
 .art {
   aspect-ratio: 2/1;
   width: 100%;
@@ -520,6 +529,9 @@ article.keys {
 }
 .art.keys {
   background-position: center bottom;
+}
+.art.anime {
+  background: var(--anime-art) center / cover no-repeat;
 }
 article:hover .art {
   transform: translateY(-5px);

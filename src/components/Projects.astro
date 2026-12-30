@@ -1,6 +1,8 @@
 ---
 import { getImage, Image } from "astro:assets";
 import art from "../assets/talleres.png";
+import anime from "../assets/anime.png";
+import AnimeTierList from "./AnimeTierList.astro";
 import desk from "../assets/mesa-nocturna.png";
 import counter from "../assets/mostrador.png";
 import intake from "../assets/recepcion.png";
@@ -8,6 +10,7 @@ import report from "../assets/informe.png";
 import { profile, featured, moreProjects } from "../data/portfolioData";
 
 const artwork = await getImage({ src: art, format: "webp", quality: 91 });
+const animeArt = await getImage({ src: anime, format: "webp", quality: 91 });
 ---
 <section class="work wrap" id="proyectos" aria-labelledby="projects">
   <div class="sectionHead">
@@ -16,7 +19,7 @@ const artwork = await getImage({ src: art, format: "webp", quality: 91 });
       {Array.from({length: 3}, () => <svg><use href="#heart" /></svg>)}
     </div>
   </div>
-  <div class="grid" style={`--art: url("${artwork.src}")`}>
+  <div class="grid" style={`--art: url("${artwork.src}"); --anime-art: url("${animeArt.src}")`}>
     {featured.map((project) => (
       <article class={project.art}>
         <div class:list={["art", project.art]} aria-hidden="true"></div>
@@ -24,7 +27,7 @@ const artwork = await getImage({ src: art, format: "webp", quality: 91 });
         <p>{project.summary}</p>
         <span class="stack">{project.stack.join(" · ")}</span>
         <button class="more" data-open={project.id} aria-haspopup="dialog" aria-label={`Ver ${project.name}`}>
-          {project.id === "web-synth" ? "Probar synth" : "Ver proyecto"} <span>→</span>
+          {project.action ?? "Ver proyecto"} <span>→</span>
         </button>
       </article>
     ))}
@@ -60,6 +63,7 @@ const artwork = await getImage({ src: art, format: "webp", quality: 91 });
         </div>
       )}
       {project.id === "web-synth" && <div id="synth"></div>}
+      {project.id === "anime-tier-list" && <AnimeTierList />}
       {project.heading && <h3>{project.heading}</h3>}
       <p>
         {project.before}

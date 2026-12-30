@@ -14,7 +14,7 @@ export const profile = {
     "Trabajo con JavaScript y TypeScript, desde la interfaz en React hasta la lógica del servidor y los datos en PostgreSQL. También me gusta experimentar con el sonido y los gráficos en el navegador.",
   ],
   contact: "Si tenés un proyecto en mente o querés sumarme a tu equipo, escribime.",
-  description: "Portfolio de German Laste. Conocé Hilván, TuBit y Web Synth, y tocá un sintetizador desde el navegador.",
+  description: "Portfolio de German Laste. Conocé Hilván y TuBit, tocá el sintetizador o armá tu Anime Tier List en el navegador.",
 };
 
 export const featured = [
@@ -50,11 +50,25 @@ export const featured = [
     id: "web-synth",
     name: "Web Synth",
     art: "keys",
+    action: "Probar synth",
     stack: ["React", "TypeScript", "Web Audio"],
     summary: "Un sintetizador polifónico para tocar con el teclado, ver la onda de sonido y guardar tus propios ajustes.",
     repo: "web-synth",
     intro: "Probá esta versión mini del sintetizador.",
     before: "En el proyecto completo, el motor de audio administra varias voces a la vez. Podés visualizar la onda en tiempo real, guardar tus ajustes y volver a cargarlos.",
+  },
+  {
+    id: "anime-tier-list",
+    name: "Anime Tier List",
+    art: "anime",
+    action: "Armar ranking",
+    stack: ["React", "dnd kit", "Jikan API"],
+    summary: "¿Qué anime pondrías en el nivel S? Ordená seis series y volvé a tu ranking cuando quieras.",
+    repo: "AnimeTierList",
+    intro: "Probá la versión mini. Arrastrá una serie o seleccionala y elegí una fila. El nivel S es el más alto.",
+    before: "En la app original usé Jikan para buscar portadas y Supabase para compartir listas. El",
+    link: { text: "guardado local", path: "src/hooks/useTierList.js#L42-L47" },
+    after: "permite retomar el ranking después de cerrar la pestaña.",
   },
 ];
 
@@ -64,11 +78,5 @@ export const moreProjects = [
     repo: "YomiPrice",
     summary: "Comparador de precios de manga por edición y tienda",
     stack: ["Next.js", "Supabase"],
-  },
-  {
-    name: "Anime Tier List",
-    repo: "AnimeTierList",
-    summary: "Rankings de anime con búsqueda y guardado en la nube",
-    stack: ["React", "Jikan API"],
   },
 ];

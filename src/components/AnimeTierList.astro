@@ -1,0 +1,39 @@
+---
+import "../styles/tier-list.css";
+const tiers = [["S", "#ffd071"], ["A", "#ff8a91"], ["B", "#ffab7e"], ["C", "#72dcc0"], ["D", "#adabf6"]];
+// Pequeñas ilustraciones independientes de Jikan y de la conexión a internet.
+const series = [
+  { id: "naruto", name: "Naruto", color: "#ffc177", icon: "M1 1h3v2h2v3h4V4h2V2h3v3h-2v2h-3v3h2v2h2v3h-3v-2H9v-3H6v2H4v2H1v-3h2V9h3V6H4V4H1ZM7 7v2h2V7Z" },
+  { id: "one-piece", name: "One Piece", color: "#ffe181", icon: "M5 3h6v1h1v2h1v2H3V6h1V4h1ZM3 9h10v1h2v1h1v1h-2v1H2v-1H0v-1h1v-1h2Z" },
+  { id: "death-note", name: "Death Note", color: "#b4c9e6", icon: "M3 1h11v13H3v-1H2V2h1ZM4 12v1h9v-1ZM7 3v2H5v1h2v4h1V6h2V5H8V3Z" },
+  { id: "sailor-moon", name: "Sailor Moon", color: "#ffafce", icon: "M6 1h3v1H7v2H6v4h1v1h1v1h5V9h2v2h-1v1h-1v1h-2v1H5v-1H3v-2H2V9H1V6h1V4h1V3h1V2h2Zm6 1h1v2h2v1h-2v2h-1V5h-2V4h2Z" },
+  { id: "dragon-ball", name: "Dragon Ball", color: "#ff9466", icon: "M5 1h6v1h2v2h1v2h1v5h-1v2h-2v1h-2v1H6v-1H4v-1H2v-2H1V6h1V4h1V2h2Zm2 3v2H4v2h2v3h1v-1h2v1h1V8h2V6H9V4Z" },
+  { id: "frieren", name: "Frieren", color: "#95eddb", icon: "M7 1h2v3h2v2h3v2h-3v2H9v4H7v-4H5V8H2V6h3V4h2ZM1 1h2v2H1zm11 11h3v3h-3Z" },
+];
+---
+<div class="tier-demo">
+  <div class="tier-toolbar">
+    <span class="tier-count" aria-live="polite">0 / {series.length} ubicadas</span>
+    <button class="tier-reset" type="button" disabled>Reiniciar</button>
+  </div>
+  <div class="tier-row tier-bank" data-rank="bank">
+    <button class="tier-zone" type="button" aria-label="Volver a pendientes">Pendientes</button>
+    <div class="tier-items">
+      {series.map(({id, name, color, icon}) => (
+        <button class="tier-chip" type="button" data-series={id} aria-pressed="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true" style={`color: ${color}`}>
+            <path fill-rule="evenodd" d={icon} />
+          </svg>{name}
+        </button>
+      ))}
+    </div>
+  </div>
+  {tiers.map(([rank, tint]) => (
+    <div class="tier-row" data-rank={rank} style={`--rank-color: ${tint}`}>
+      <button class="tier-zone" type="button" aria-label={`Nivel ${rank}`}>{rank}</button>
+      <div class="tier-items"></div>
+    </div>
+  ))}
+  <div class="tier-feedback" role="status"></div>
+</div>
+<script src="../scripts/tier-list.js"></script>

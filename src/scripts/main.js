@@ -22,6 +22,9 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
   });
 });
 document.querySelectorAll("dialog").forEach((modal) => {
+  modal.addEventListener("close", () => {
+    if (location.hash === "#" + modal.id) history.replaceState(null, "", "#proyectos");
+  });
   modal.querySelector(".close").addEventListener("click", () => modal.close());
   modal.addEventListener("click", (e) => {
     if (e.target !== modal) return;
@@ -29,6 +32,18 @@ document.querySelectorAll("dialog").forEach((modal) => {
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
   });
 });
+// Permite compartir una ficha concreta sin obligar a buscarla en la grilla.
+function openLinkedProject() {
+  const modal = document.getElementById(location.hash.slice(1));
+  if (modal?.tagName !== "DIALOG" || modal.open) return;
+  const trigger = document.querySelector(`article [data-open="${modal.id}"]`);
+  document.getElementById("proyectos").scrollIntoView({ behavior: "instant" });
+  trigger?.focus({ preventScroll: true });
+  modal.showModal();
+  modal.scrollTop = 0;
+}
+openLinkedProject();
+window.addEventListener("hashchange", openLinkedProject);
 const clock = document.querySelector("time");
 const buenosAires = new Intl.DateTimeFormat("es-AR", {
   hour: "2-digit",

@@ -1,7 +1,7 @@
 ---
-import { getImage, Image } from "astro:assets";
-import art from "../assets/talleres.png";
-import anime from "../assets/anime.png";
+import { Image } from "astro:assets";
+import synth from "../assets/web-synth.png";
+import ranking from "../assets/anime-tier-list.png";
 import AnimeTierList from "./AnimeTierList.astro";
 import desk from "../assets/mesa-nocturna.png";
 import counter from "../assets/mostrador.png";
@@ -9,16 +9,20 @@ import intake from "../assets/recepcion.png";
 import report from "../assets/informe.png";
 import { profile, featured, moreProjects } from "../data/portfolioData";
 
-const artwork = await getImage({ src: art, width: 720, format: "webp", quality: 86 });
-const animeArt = await getImage({ src: anime, width: 400, format: "webp", quality: 86 });
+const captures = {
+  "web-synth": { image: synth, alt: "Web Synth con cinco notas activas, osciloscopio y espectro de frecuencias" },
+  "anime-tier-list": { image: ranking, alt: "Anime Tier List con cinco series en las filas S y A junto al buscador" },
+};
 ---
 <section class="work wrap" id="proyectos" aria-labelledby="projects">
   <div class="sectionHead">
     <h2 id="projects">Proyectos</h2>
     <a class="all-code" href={profile.github} target="_blank" rel="noopener">GitHub <svg><use href="#upRight" /></svg></a>
   </div>
-  <div class="grid" style={`--art: url("${artwork.src}"); --anime-art: url("${animeArt.src}")`}>
-    {featured.map((project) => (
+  <div class="grid">
+    {featured.map((project) => {
+      const capture = captures[project.id as keyof typeof captures];
+      return (
       <article class={project.art}>
         {project.id === "tubit" ? (
           <div class="preview workshop">
@@ -31,7 +35,9 @@ const animeArt = await getImage({ src: anime, width: 400, format: "webp", qualit
             <Image src={desk} alt="Ajuste de manga y puño en Hilván" quality={93} />
           </div>
         ) : (
-          <div class:list={["art", project.art]} aria-hidden="true"></div>
+          <div class="preview pattern">
+            <Image src={capture.image} alt={capture.alt} width={1200} quality={92} />
+          </div>
         )}
         <div class="card-copy">
           <h3>{project.name}</h3>
@@ -46,7 +52,8 @@ const animeArt = await getImage({ src: anime, width: 400, format: "webp", qualit
           </div>
         </div>
       </article>
-    ))}
+      );
+    })}
   </div>
   <div class="others">
     {moreProjects.map((project) => (
@@ -62,6 +69,7 @@ const animeArt = await getImage({ src: anime, width: 400, format: "webp", qualit
 
 {featured.map((project) => {
   const repo = `${profile.github}/${project.repo}`;
+  const capture = captures[project.id as keyof typeof captures];
   const label = project.id + "-title";
   return (
     <dialog id={project.id} aria-labelledby={label}>
@@ -108,6 +116,12 @@ const animeArt = await getImage({ src: anime, width: 400, format: "webp", qualit
             ))}
           </div>
         </Fragment>
+      )}
+      {capture && (
+        <a class="zoom" href={capture.image.src} target="_blank" rel="noopener">
+          Ampliar captura de la aplicación completa ↗
+          <Image class="desk" src={capture.image} alt={capture.alt} width={1200} quality={92} />
+        </a>
       )}
       {project.id === "hilvan" && (
         <a class="zoom" href={desk.src} target="_blank" rel="noopener">

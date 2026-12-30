@@ -530,21 +530,6 @@ article.anime { --tint: #ff99af; }
   align-items: flex-start;
 }
 .pattern img { width: 100%; height: auto; }
-article:is(.anime, .keys) {
-  flex-direction: row;
-  gap: 20px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-.art {
-  width: 24%;
-  aspect-ratio: 1;
-  align-self: flex-start;
-  border-radius: 6px;
-  background: var(--art) center bottom / 200% 300% no-repeat;
-}
-.art.anime { background: var(--anime-art) center / cover no-repeat; }
-article:is(.anime, .keys) h3 {margin-top: 0;}
 .project-actions {
   display: flex;
   width: 100%;
@@ -842,12 +827,9 @@ dialog h3 {
   .grid {gap: 42px 26px; }
 }
 @media (min-width:681px) and (max-width:1060px), (max-width:465px) {
-  article:is(.anime, .keys) {display:block;}
-  .art {width: 90px; height: 65px; float:right; margin:0 0 10px 14px;}
   .card-copy {display:block;}
   .card-copy h3 {font-size: 25px;}
   .project-actions {font-size: 15px;gap: 6px 14px;}
-  .art.keys { background-size: 145% 300%; }
 }
 @media (max-width: 880px) {
   :root {

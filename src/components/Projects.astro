@@ -3,7 +3,8 @@ import { Image } from "astro:assets";
 import synth from "../assets/web-synth.png";
 import ranking from "../assets/anime-tier-list.png";
 import AnimeTierList from "./AnimeTierList.astro";
-import desk from "../assets/mesa-nocturna.png";
+import desk from "../assets/hilvan-buzo.png";
+import seams from "../assets/hilvan-costuras.png";
 import counter from "../assets/mostrador.png";
 import intake from "../assets/recepcion.png";
 import report from "../assets/informe.png";
@@ -32,7 +33,7 @@ const captures = {
           </div>
         ) : project.id === "hilvan" ? (
           <div class="preview pattern">
-            <Image src={desk} alt="Ajuste de manga y puño en Hilván" quality={93} />
+            <Image src={desk} alt="Hilván con el molde de un buzo y el boceto de su bolsillo de 38 cm" width={1200} quality={93} />
           </div>
         ) : (
           <div class="preview pattern">
@@ -47,7 +48,7 @@ const captures = {
             <button class="more" aria-label={project.live ? project.action + " de " + project.name : project.action} data-open={project.id} aria-haspopup="dialog">
               {project.action} <span>→</span>
             </button>
-            {project.live && <a href={project.live.url} target="_blank" rel="noopener" aria-label={project.live.text + " de " + project.name}>{project.live.text} ↗</a>}
+            {project.live && <a class:list={{ complete: !!capture }} href={project.live.url} target="_blank" rel="noopener" aria-label={project.live.text + " de " + project.name}>{project.live.text} ↗</a>}
             <a href={`${profile.github}/${project.repo}`} target="_blank" rel="noopener" aria-label={`Código de ${project.name} en GitHub`}>Código ↗</a>
           </div>
         </div>
@@ -124,9 +125,9 @@ const captures = {
         </a>
       )}
       {project.id === "hilvan" && (
-        <a class="zoom" href={desk.src} target="_blank" rel="noopener">
+        <a class="zoom" href={seams.src} target="_blank" rel="noopener">
           Ampliar captura ↗
-          <Image class="desk" src={desk} alt="Mesa de trabajo de Hilván con las piezas de una campera y sus medidas" quality={93} />
+          <Image class="desk" src={seams} width={1200} alt="Hilván compara las medidas de la manga y el puño antes y después del ajuste" quality={93} />
         </a>
       )}
     </dialog>

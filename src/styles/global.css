@@ -545,6 +545,7 @@ article.anime { --tint: #ff99af; }
   font: 400 14px var(--mono);
   color: var(--light);
 }
+.project-actions a.complete { color: var(--tint); }
 .project-actions a:hover { color: var(--white); text-decoration: underline; }
 .more {text-align: left;}
 .more:focus-visible:after {outline: 2px solid var(--tint); outline-offset: 8px; border-radius: 6px;}

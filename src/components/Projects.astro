@@ -35,6 +35,11 @@ const captures = {
           <div class="preview pattern">
             <Image src={desk} alt="Hilván con el molde de un buzo y el boceto de su bolsillo de 38 cm" width={1200} quality={93} />
           </div>
+        ) : project.id === "capy-wars" ? (
+          <div class="preview">
+            <img src="/capy-wars.png" width="390" height="700" loading="lazy" alt="Capibaras y gansos compiten por el islote en Capy Wars" />
+            <span aria-hidden="true">▶ 0:20</span>
+          </div>
         ) : (
           <div class="preview pattern">
             <Image src={capture.image} alt={capture.alt} width={1200} quality={92} />
@@ -76,6 +81,11 @@ const captures = {
     <dialog id={project.id} aria-labelledby={label}>
       <button class="close" aria-label="Cerrar">×</button>
       <h2 id={label}>{project.name}</h2>
+      {project.id === "capy-wars" && (
+        <video class="match" controls playsinline preload="none" width="720" height="1280" poster="/capy-wars.png" src="/capy-wars.mp4" aria-label="Capy Wars, 20 segundos de juego sin audio. Dos equipos disputan la isla y luego enfrentan al cocodrilo.">
+          <a href="/capy-wars.mp4">Ver la partida en MP4</a>
+        </video>
+      )}
       <p>{project.intro}</p>
       {project.id === "web-synth" && <div id="synth"></div>}
       {project.id === "anime-tier-list" && <AnimeTierList />}

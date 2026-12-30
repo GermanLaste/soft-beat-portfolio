@@ -26,6 +26,7 @@ document.querySelectorAll("[data-open]").forEach((btn) => {
 });
 document.querySelectorAll("dialog").forEach((modal) => {
   modal.addEventListener("close", () => {
+    modal.querySelector("video")?.pause();
     if (location.hash === "#" + modal.id) history.replaceState(null, "", "#proyectos");
   });
   modal.querySelector(".close").addEventListener("click", () => modal.close());

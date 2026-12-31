@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import tecnokit from "../assets/tecnokit.png";
 import synth from "../assets/web-synth.png";
 import ranking from "../assets/anime-tier-list.png";
 import AnimeTierList from "./AnimeTierList.astro";
@@ -11,6 +12,7 @@ import report from "../assets/informe.png";
 import { profile, featured, moreProjects } from "../data/portfolioData";
 
 const captures = {
+  tecnokit: { image: tecnokit, alt: "Inicio de TecnoKit con búsqueda por falla y accesos a Rufus, CrystalDiskInfo y CPU-Z" },
   "web-synth": { image: synth, alt: "Web Synth con cinco notas activas, osciloscopio y espectro de frecuencias" },
   "anime-tier-list": { image: ranking, alt: "Ranking con portadas en las filas S, A y B y resultados de búsqueda de Dandadan" },
 };

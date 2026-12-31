@@ -6,6 +6,8 @@
 
 Desarrollo aplicaciones web con React, TypeScript, Node.js y PostgreSQL. En [TuBit](https://portfolio-germanlaste.vercel.app/#tubit) resolví cómo evitar órdenes de reparación duplicadas. En [Hilván](https://portfolio-germanlaste.vercel.app/#hilvan) programé el ajuste de costuras entre piezas de un molde.
 
+En [TecnoKit](https://portfolio-germanlaste.vercel.app/#tecnokit) podés buscar herramientas por síntoma y probar el equipo en el navegador. El [generador de la versión portátil](https://github.com/GermanLaste/tecnokit/blob/main/portatil.js) reúne las guías, el catálogo y los scripts en un HTML que se abre sin Internet.
+
 ### Currículum
 
 - Desarrollo full stack en [español](https://portfolio-germanlaste.vercel.app/cv/desarrollo/) e [inglés](https://portfolio-germanlaste.vercel.app/cv/desarrollo/en/).

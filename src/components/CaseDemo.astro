@@ -1,0 +1,131 @@
+---
+interface Props { id: "tubit" | "hilvan" }
+const { id } = Astro.props;
+---
+{id === "tubit" ? (
+  <section class="experiment retry" aria-label="Simulación local de reintentos">
+    <div class="legend">Simulación local · API de órdenes</div>
+    <p>El taller guardó la orden, pero el celular perdió la respuesta. ¿Qué pasa si la enviás otra vez?</p>
+    <div class="stats" role="status" aria-atomic="true">
+      <div><span>Intentos</span><b id="attempts">1</b></div>
+      <div><span>Órdenes</span><b id="orders">1</b></div>
+      <div><span>Respuesta</span><b id="reply">Sin conexión</b></div>
+    </div>
+    <label class="option"><input type="checkbox" id="reuse" checked /> Reutilizar el identificador original</label>
+    <div class="controls">
+      <button id="retry">Reintentar</button>
+      <button id="restart">Reiniciar</button>
+    </div>
+  </section>
+) : (
+  <section class="experiment" aria-label="Ejemplo de ajuste proporcional">
+    <div class="legend">Ajuste proporcional · SVG</div>
+    <svg viewBox="0 0 340 130" aria-hidden="true">
+      <g fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.5">
+        <path id="sleeve" transform="translate(94 0)" d="M-77 8 H77 L55 91 H-55 Z"/>
+        <rect id="cuff" x="207" y="51" width="98" height="40" />
+        <path stroke-dasharray="4 3" d="M39 8V101 M149 8V101 M207 42V101 M305 42V101" opacity=".55"/>
+      </g>
+      <g text-anchor="middle" fill="currentColor" font-size="13">
+        <text x="94" y="52">Manga</text>
+        <text x="256" y="76">Puño</text>
+        <text x="94" y="120" id="sleeve-width">231 mm</text>
+        <text x="256" y="120" id="cuff-width">205,8 mm</text>
+      </g>
+    </svg>
+    <label for="scale">Ancho de la boca de la manga</label>
+    <output for="scale" id="delta">+5 %</output>
+    <input type="range" min="-20" max="20" value="5" id="scale" />
+    <small>Las líneas punteadas marcan las medidas originales de 220 mm y 196 mm.</small>
+  </section>
+)}
+
+<script>
+  const reuse = document.querySelector<HTMLInputElement>("#reuse")!;
+  const reply = document.getElementById("reply")!;
+  const attempts = document.getElementById("attempts")!;
+  const orders = document.getElementById("orders")!;
+  // El primer envío llegó al servidor simulado. Sólo se perdió la respuesta.
+  const records = new Map([[1, 101]]);
+  let count = 1;
+  function resetOrder() {
+    records.clear();
+    records.set(1, 101);
+    count = 1;
+    reuse.checked = true;
+    attempts.textContent = orders.textContent = "1";
+    reply.textContent = "Sin conexión";
+  }
+  document.getElementById("retry")!.addEventListener("click", () => {
+    count += 1;
+    const requestId = reuse.checked ? 1 : count;
+    const existing = records.has(requestId);
+    if (!existing) records.set(requestId, 101 + records.size);
+    attempts.textContent = String(count);
+    orders.textContent = String(records.size);
+    reply.textContent = (existing ? "Misma #" : "Nueva #") + records.get(requestId);
+  });
+  document.getElementById("restart")!.addEventListener("click", resetOrder);
+  document.getElementById("tubit")!.addEventListener("close", resetOrder);
+
+  const scale = document.querySelector<HTMLInputElement>("#scale")!;
+  const mm = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 });
+  function updatePattern() {
+    const percent = scale.valueAsNumber;
+    const factor = 1 + percent / 100;
+    const half = 55 * factor;
+    const cuff = document.getElementById("cuff")!;
+    cuff.setAttribute("x", String(256 - 49 * factor));
+    cuff.setAttribute("width", String(98 * factor));
+    document.getElementById("sleeve")!.setAttribute("d", "M-77 8 H77 L" + half + " 91 H-" + half + " Z");
+    const widths = [220, 196].map(width => mm.format(width * factor) + " mm");
+    document.getElementById("sleeve-width")!.textContent = widths[0];
+    document.getElementById("cuff-width")!.textContent = widths[1];
+    const delta = (percent > 0 ? "+" : "") + percent + " %";
+    document.getElementById("delta")!.textContent = delta;
+    scale.setAttribute("aria-valuetext", delta + ", manga " + widths[0] + ", puño " + widths[1]);
+  }
+  scale.addEventListener("input", updatePattern);
+  updatePattern();
+</script>
+
+<style>
+  .experiment {
+    --ink:var(--accent);
+    margin:22px 0;
+    padding:clamp(14px,3vw,24px);
+    background:#08091f;
+    border:1px solid #38395f;
+    border-radius:10px;
+    font-size:16px;
+  }
+  .retry { --ink:#7ae4ce; }
+  .legend,output,b { color:var(--ink); font:400 14px/1.5 var(--mono); }
+  .legend { margin-bottom:12px; }
+  .stats { display:grid; grid-template-columns:1fr 1fr 1.8fr; gap:8px; margin-bottom:16px; }
+  .stats span,small { color:var(--light); font-size:14px; }
+  b { display:block; font-size:clamp(14px,3.6vw,21px); }
+  input { accent-color:var(--ink); cursor:pointer; }
+  .option,.controls { display:flex; align-items:center; gap:10px; }
+  .option { padding:8px 0; cursor:pointer; }
+  .option input { width:19px; height:19px; flex:none; margin:0; }
+  .controls { margin-top:12px; flex-wrap:wrap; }
+  button { padding:10px 14px; font-weight:700; border-radius:5px; }
+  #retry { background:var(--ink); color:#08091f; }
+  #retry:hover { background:var(--white); }
+  svg {
+    width:100%;
+    height:auto;
+    max-height:200px;
+    color:var(--ink);
+    background:radial-gradient(#383551 1px,transparent 1px) center/16px 16px;
+    margin:12px auto 18px;
+  }
+  output { display:inline-block; margin-left:8px; }
+  #scale { display:block; width:100%; margin:0; height:44px; }
+  @media(max-width:400px) {
+    .experiment { font-size:14px; padding:12px; }
+    .stats span { font-size:12px; }
+    button { padding:10px; }
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import CaseDemo from "./CaseDemo.astro";
 import { Image } from "astro:assets";
 import tecnokit from "../assets/tecnokit.png";
 import synth from "../assets/web-synth.png";
@@ -22,57 +23,69 @@ const captures = {
     <h2 id="projects">Proyectos</h2>
     <a class="all-code" href={profile.github} target="_blank" rel="noopener">GitHub <svg><use href="#upRight" /></svg></a>
   </div>
-  <div class="grid">
-    {featured.map((project) => {
-      const capture = captures[project.id as keyof typeof captures];
-      return (
-      <article class={project.art}>
-        {project.id === "tubit" ? (
-          <div class="preview workshop">
-            <Image src={counter} alt="Mostrador de TuBit" quality={92} />
-            <Image src={intake} alt="Carga de la orden" quality={92} />
-            <Image src={report} alt="Informe de reparación" quality={92} />
+  {["spotlight", "secondary", "compact"].map(layout => (
+    <div class={layout}>
+      {layout === "secondary" && <h3 class="collection">Más proyectos</h3>}
+      {featured.filter(project => project.layout === layout).map(project => {
+        const capture = captures[project.id as keyof typeof captures];
+        return (
+          <article class={project.art}>
+            {project.id === "tubit" ? (
+              <div class="preview workshop">
+                <Image src={counter} alt="Mostrador de TuBit" quality={92} />
+                <Image src={intake} alt="Carga de la orden" quality={92} />
+                <Image src={report} alt="Informe de reparación" quality={92} />
+              </div>
+            ) : project.id === "hilvan" ? (
+              <div class="preview editor">
+                <Image src={desk} alt="Hilván con el molde de un buzo y el boceto de su bolsillo de 38 cm" width={1200} quality={93} />
+              </div>
+            ) : layout === "secondary" && (
+              <div class="preview">
+                <Image src={capture.image} alt={capture.alt} width={1200} quality={92} />
+              </div>
+            )}
+            <div class="card-copy">
+              {project.category && (
+                <div class="category">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+                    {project.id === "tubit" ? (
+                      <path fill-rule="evenodd" d="M5 1h6v3h4v10H1V4h4zM7 3v1h2V3zM2 7v1h5v2h2V8h5V7z"/>
+                    ) : (
+                      <path fill-rule="evenodd" d="M1 2h5v2h1v2h2V4h1V2h5v5h-5L9 8l5 6h-3L8 10l-3 4H2l5-6-1-1H1zM3 4v1h2V4zm8 0v1h2V4z"/>
+                    )}
+                  </svg>
+                  {project.category}
+                </div>
+              )}
+              <h3>{project.name}</h3>
+              <p>{project.summary}</p>
+              <span class="stack">{project.stack.join(" · ")}</span>
+              <div class="project-actions">
+                <button class="more" aria-label={project.action + " de " + project.name} data-open={project.id} aria-haspopup="dialog">
+                  {project.action} <span aria-hidden="true">→</span>
+                </button>
+                {project.live && <a href={project.live.url} target="_blank" rel="noopener" aria-label={project.live.text + " de " + project.name}>{project.live.text} ↗</a>}
+                <a href={profile.github + "/" + project.repo} target="_blank" rel="noopener" aria-label={"Código de " + project.name + " en GitHub"}>Código ↗</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+      {layout === "compact" && moreProjects.map(project => (
+        <article>
+          <div class="card-copy">
+            <h3>{project.name}</h3>
+            <p>{project.summary}</p>
+            <span class="stack">{project.stack.join(" · ")}</span>
+            <div class="project-actions">
+              <a href={profile.github + "/" + project.repo + "/blob/main/" + project.source} target="_blank" rel="noopener" aria-label={"Código de " + project.name + " en GitHub"}>Código ↗</a>
+            </div>
           </div>
-        ) : project.id === "hilvan" ? (
-          <div class="preview pattern">
-            <Image src={desk} alt="Hilván con el molde de un buzo y el boceto de su bolsillo de 38 cm" width={1200} quality={93} />
-          </div>
-        ) : project.id === "capy-wars" ? (
-          <div class="preview">
-            <img src="/capy-wars.png" width="390" height="700" loading="lazy" alt="Capibaras y gansos compiten por el islote en Capy Wars" />
-            <span aria-hidden="true">▶ 0:20</span>
-          </div>
-        ) : (
-          <div class="preview pattern">
-            <Image src={capture.image} alt={capture.alt} width={1200} quality={92} />
-          </div>
-        )}
-        <div class="card-copy">
-          <h3>{project.name}</h3>
-          <p>{project.summary}</p>
-          <span class="stack">{project.stack.join(" · ")}</span>
-          <div class="project-actions">
-            <button class="more" aria-label={project.live ? project.action + " de " + project.name : project.action} data-open={project.id} aria-haspopup="dialog">
-              {project.action} <span>→</span>
-            </button>
-            {project.live && <a class:list={{ complete: !!capture }} href={project.live.url} target="_blank" rel="noopener" aria-label={project.live.text + " de " + project.name}>{project.live.text} ↗</a>}
-            <a href={`${profile.github}/${project.repo}`} target="_blank" rel="noopener" aria-label={`Código de ${project.name} en GitHub`}>Código ↗</a>
-          </div>
-        </div>
-      </article>
-      );
-    })}
-  </div>
-  <div class="others">
-    {moreProjects.map((project) => (
-      <a href={`${profile.github}/${project.repo}/blob/main/${project.source}`} target="_blank" rel="noopener">
-        <strong>{project.name} <span>· Código</span></strong>
-        <span>{project.summary}</span>
-        <small>{project.stack.join(" · ")}</small>
-        <svg><use href="#upRight" /></svg>
-      </a>
-    ))}
-  </div>
+        </article>
+      ))}
+    </div>
+  ))}
 </section>
 
 {featured.map((project) => {
@@ -88,6 +101,7 @@ const captures = {
           <a href="/capy-wars.mp4">Ver la partida en MP4</a>
         </video>
       )}
+      {(project.id === "tubit" || project.id === "hilvan") && <CaseDemo id={project.id} />}
       <p>{project.intro}</p>
       {project.id === "web-synth" && <div id="synth"></div>}
       {project.id === "anime-tier-list" && <AnimeTierList />}
@@ -146,3 +160,153 @@ const captures = {
   );
 })}
 <script src="../scripts/synth.js"></script>
+
+<style>
+  article { --tint: var(--accent); position:relative; min-width:0; }
+  .pc { --tint:#7ae4ce; }
+  .keys { --tint:#d59dff; }
+  .tecnokit { --tint:#95bdff; }
+  .spotlight article {
+    display:grid;
+    grid-template-columns: 1.16fr 1fr;
+    align-items:center;
+    gap:clamp(32px,4.2vw,80px);
+  }
+  .spotlight .sewing {
+    grid-template-columns:1fr 1.16fr;
+    margin-top:clamp(48px,6vw,95px);
+  }
+  .sewing .preview { order:1; }
+  .preview {
+    position:relative;
+    overflow:hidden;
+    aspect-ratio:1.85;
+    border-radius:12px;
+    border:1px solid #ffffff24;
+  }
+  .preview img {
+    display:block;
+    width:100%;
+    height:auto;
+    transition:transform .35s ease;
+  }
+  .spotlight .preview {
+    aspect-ratio:1.49;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+      linear-gradient(90deg,#ffffff0e 1px, transparent 1px) center / 30px 30px,
+      linear-gradient(#ffffff0e 1px, transparent 1px) center / 30px 30px,
+      radial-gradient(ellipse at 50% 100%,var(--glow),var(--base));
+    box-shadow: inset 0 0 48px #05062136;
+  }
+  .workshop { --base:#10353e; --glow:#279887; gap:3%; }
+  .workshop img {
+    width:28%;
+    align-self:flex-start;
+    margin-top:13%;
+    border-radius:8px;
+    box-shadow:0 12px 28px #03162480;
+  }
+  .workshop img:nth-child(2) { margin-top:8%; }
+  .editor { --base:#412641; --glow:#c86850; }
+  .editor img { width:90%; border-radius:6px; box-shadow:0 12px 30px #190b26aa; }
+  .category,.stack,.project-actions a {
+    font:400 clamp(13px,1vw,16px)/1.6 var(--mono);
+  }
+  .category {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--tint);
+  }
+  .category svg { width:22px; height:22px; }
+  .spotlight h3 {
+    font-size:clamp(37px,3.5vw,62px);
+    margin:12px 0 16px;
+  }
+  article p { text-wrap:pretty; }
+  .stack { display:block; color:var(--tint); margin:18px 0 0; }
+  .project-actions {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:4px clamp(14px,1.45vw,26px);
+    margin-top:16px;
+  }
+  .project-actions a { position:relative; z-index:1; color:var(--light); padding:12px 0; }
+  .project-actions a:hover { color:var(--white); text-decoration:underline; text-underline-offset:5px; }
+  .more { font-weight:700; font-size:16px; padding:10px 0; }
+  .more span { color:var(--tint); margin-left:4px; }
+  .spotlight .more {
+    background:var(--tint);
+    padding:11px 16px;
+    border-radius:5px;
+    box-shadow:0 4px 0 color-mix(in srgb,var(--tint) 50%,#170e31);
+  }
+  .spotlight .more,.spotlight .more span { color:#0c1024; }
+  .more::after { position:absolute; inset:0; content:""; }
+  @media (hover:hover) {
+    .spotlight .more:hover { background:var(--white); }
+    .more:hover { color:var(--tint); }
+    article:has(.more:hover) .preview img { transform:scale(1.035); }
+    article:has(.more:hover) .workshop img { transform:translateY(-6%); }
+  }
+  .secondary {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px clamp(28px,3vw,54px);
+    margin:clamp(64px,7vw,120px) 0 38px;
+  }
+  .collection {
+    grid-column:1/-1;
+    display:flex;
+    gap:24px;
+    align-items:center;
+    margin:0;
+    font:400 clamp(38px,4vw,64px)/1 var(--pixel);
+    letter-spacing:-.01em;
+  }
+  .collection::after { content:""; height:1px; background:var(--line); flex:1; }
+  .secondary article,.secondary .card-copy { display:flex; flex-direction:column; }
+  .secondary .card-copy,.secondary p { flex:1; }
+  .compact article { border-top:1px solid var(--line); padding:24px 0; }
+  .compact .card-copy {
+    display:grid;
+    grid-template-columns:1fr 2.3fr 1.9fr;
+    gap:5px 24px;
+    align-items:center;
+  }
+  .compact h3 { font-size:21px; margin:0; grid-row:span 2; }
+  .compact p { font-size:16px; }
+  .compact .stack { margin:0; grid-column:2; font-size:13px; }
+  .compact .project-actions { margin:0; grid-area:1/3/3/4; justify-content:flex-end; }
+  .compact .more { font-size:15px; }
+  @media(max-width:1050px) {
+    .spotlight article, .spotlight .sewing { grid-template-columns:1fr 1fr; }
+    .project-actions { gap:4px 12px; }
+    .spotlight .more { padding:10px 12px; font-size:15px; }
+    .compact .card-copy { grid-template-columns:1fr 2fr 1.35fr; }
+  }
+  @media(max-width:850px) {
+    .spotlight article,.compact .card-copy { display:block; }
+    .spotlight .preview { aspect-ratio:1.85; margin-bottom:24px; }
+    .editor img { width:84%; }
+    .compact p { margin:8px 0; }
+    .compact .project-actions { margin-top:6px; justify-content:flex-start; }
+    .project-actions { column-gap:18px; }
+  }
+  @media(max-width:680px) {
+    .secondary { grid-template-columns:1fr; gap:32px; }
+    .spotlight .preview { aspect-ratio:1.5; }
+    .editor img { width:90%; }
+    .project-actions { column-gap:14px; }
+    .category,.project-actions a,.stack { font-size:13px; }
+    .spotlight .more { padding:9px 11px; font-size:14px; }
+    .compact article { padding:20px 0 10px; }
+  }
+  @media(max-width:410px) {
+    .spotlight .more { width:100%; margin-bottom:6px; }
+  }
+</style>

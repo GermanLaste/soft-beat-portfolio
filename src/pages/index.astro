@@ -29,7 +29,13 @@ import { profile, skills } from "../data/portfolioData";
         <div class="tools">
           <h3>Habilidades técnicas</h3>
           <dl>{skills.map(group => (
-            <div><dt>{group.label}</dt><dd>{group.items.join(", ")}</dd></div>
+            <div>
+              <dt>{group.label}</dt>
+              <dd>
+                {group.items.join(", ")}
+                <button class="example" data-open={group.example} aria-haspopup="dialog">{group.proof} →</button>
+              </dd>
+            </div>
           ))}</dl>
         </div>
       </div>
